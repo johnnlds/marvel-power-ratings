@@ -461,10 +461,10 @@ async function loadFightPortrait(c,side){
  if(fightImageCache.has(c.name)){const url=fightImageCache.get(c.name);if(url)show(url);else preview.innerHTML=`<div class="fight-preview-placeholder">Portrait unavailable.</div><strong>${safe(displayName(c))}</strong>`;return}
  try{
   const pagePath=new URL(c.url).pathname.split('/wiki/')[1];if(!pagePath)throw new Error('No source page');
-  const title=decodeURIComponent(pagePath.replace(/_/g,' '));let url='';
+  let title=decodeURIComponent(pagePath.replace(/_/g,' '));if(normalizeName(title)==='frankcastleearth616')title='Francis Castle (Earth-616)';let url='';
   if(normalizeName(title)==='danielrandearth616')url='https://static.wikia.nocookie.net/marveldatabase/images/6/6d/Deadly_Hands_of_K%27un-Lun_Vol_1_1_Undead_Iron_Fist_Variant_Textless.jpg/revision/latest?cb=20260529163019';
   else{
-   const api='https://marvel.fandom.com/api.php?'+new URLSearchParams({action:'query',prop:'pageimages',piprop:'thumbnail|original',pithumbsize:'1000',pilicense:'any',titles:title,format:'json',origin:'*'});
+   const api='https://marvel.fandom.com/api.php?'+new URLSearchParams({action:'query',prop:'pageimages',piprop:'thumbnail|original',pithumbsize:'1000',pilicense:'any',titles:title,redirects:'1',format:'json',origin:'*'});
    const response=await fetch(api);if(!response.ok)throw new Error('Image request failed');
    const data=await response.json(),page=Object.values(data?.query?.pages||{})[0];url=page?.original?.source||page?.thumbnail?.source||'';
    if(/no[_-]?image|missing[_-]?image|placeholder|default[_-]?avatar/i.test(url))url='';
