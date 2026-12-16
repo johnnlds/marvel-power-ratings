@@ -420,7 +420,16 @@ function fightOptions(){
 function renderFightSuggestions(side){
  const input=$('fightSearch'+side),box=$('fightSuggestions'+side),query=input.value.trim().toLowerCase();
  if(!query){box.classList.add('hidden');box.innerHTML='';return}
- const matches=characters.filter(c=>(displayName(c)+' '+c.name+' '+universe(c.name)).toLowerCase().includes(query)).sort((a,b)=>displayName(a).localeCompare(displayName(b))).slice(0,30);
+ // Filter using the raw indexed names first; only sort and format the small result set.
+ // Calling displayName() for every character can trigger expensive alias checks on large datasets.
+ const matches=[];
+ for(const c of characters){
+  if((c.name+' '+universe(c.name)).toLowerCase().includes(query)){
+   matches.push(c);
+   if(matches.length===30)break;
+  }
+ }
+ matches.sort((a,b)=>displayName(a).localeCompare(displayName(b)));
  box.innerHTML=matches.length?matches.map(c=>`<button type="button" class="fight-suggestion" data-fight-select="${side}" data-character="${safe(c.name)}">${safe(displayName(c))}<small>${safe(universe(c.name))}</small></button>`).join(''):'<div class="compare-no-results">No characters found.</div>';
  box.classList.remove('hidden');
 }
@@ -477,7 +486,7 @@ function fightResult(){
 function switchTab(tab){document.querySelectorAll('nav button[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===tab));$('nav').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('nav button[data-tab]').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
 $('navToggle').addEventListener('click',()=>$('nav').classList.toggle('open'));
-['1','2'].forEach(side=>{$('fightSearch'+side).addEventListener('input',()=>renderFightSuggestions(side));$('fightSearch'+side).addEventListener('focus',()=>renderFightSuggestions(side));$('fightSuggestions'+side).addEventListener('click',e=>{const item=e.target.closest('[data-fight-select]');if(item)chooseFightCharacter(side,item.dataset.character)})});document.addEventListener('click',e=>{if(!e.target.closest('.fight-picker'))['1','2'].forEach(side=>$('fightSuggestions'+side).classList.add('hidden'))});['1','2'].forEach(side=>{$('fightCharacter'+side).addEventListener('change',()=>{const name=$('fightCharacter'+side).value;if(name)chooseFightCharacter(side,name);else{$('fightSearch'+side).value='';$('fightPreview'+side).innerHTML='<div class="fight-preview-placeholder">Select a character to see their portrait.</div>';updateFightButton();$('fightResults').classList.add('hidden')}})});$('fightButton').addEventListener('click',fightResult);
+const fightSearchTimers={};['1','2'].forEach(side=>{$('fightSearch'+side).addEventListener('input',()=>{clearTimeout(fightSearchTimers[side]);fightSearchTimers[side]=setTimeout(()=>renderFightSuggestions(side),100)});$('fightSearch'+side).addEventListener('focus',()=>renderFightSuggestions(side));$('fightSuggestions'+side).addEventListener('click',e=>{const item=e.target.closest('[data-fight-select]');if(item)chooseFightCharacter(side,item.dataset.character)})});document.addEventListener('click',e=>{if(!e.target.closest('.fight-picker'))['1','2'].forEach(side=>$('fightSuggestions'+side).classList.add('hidden'))});['1','2'].forEach(side=>{$('fightCharacter'+side).addEventListener('change',()=>{const name=$('fightCharacter'+side).value;if(name)chooseFightCharacter(side,name);else{$('fightSearch'+side).value='';$('fightPreview'+side).innerHTML='<div class="fight-preview-placeholder">Select a character to see their portrait.</div>';updateFightButton();$('fightResults').classList.add('hidden')}})});$('fightButton').addEventListener('click',fightResult);
 $('discoverTotalMode').addEventListener('click',updateTotalMode);$('compareTotalMode').addEventListener('click',updateTotalMode);$('clearKept').addEventListener('click',clearKept);saveKept();let searchDebounce; $('search').addEventListener('input',()=>{clearTimeout(searchDebounce);searchDebounce=setTimeout(applySearch,90)});$('sort').addEventListener('change',applySearch);$('earth616Only').addEventListener('click',()=>{const button=$('earth616Only'),active=button.getAttribute('aria-pressed')!=='true';button.setAttribute('aria-pressed',String(active));button.classList.toggle('primary',active);applySearch()});
 $('prevPage').addEventListener('click',()=>{if(page>1){page--;renderCards();window.scrollTo({top:$('discover').offsetTop-80,behavior:'smooth'})}});
 $('nextPage').addEventListener('click',()=>{if(page<Math.ceil(filtered.length/PAGE_SIZE)){page++;renderCards();window.scrollTo({top:$('discover').offsetTop-80,behavior:'smooth'})}});
