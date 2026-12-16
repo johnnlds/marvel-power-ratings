@@ -457,6 +457,7 @@ function renderFightSuggestions(side){
 }
 function chooseFightCharacter(side,name){
  const c=characters.find(x=>x.name===name);if(!c)return;
+ $('fightPreview1').classList.remove('winner');$('fightPreview2').classList.remove('winner');
  $('fightCharacter'+side).value=c.name;
  const preview=$('fightPreview'+side);
  preview.innerHTML=`<div class="fight-image-status">Loading portrait…</div><strong>${safe(displayName(c))}</strong>`;
