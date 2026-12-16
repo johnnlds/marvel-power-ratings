@@ -420,11 +420,11 @@ function fightOptions(){
 function renderFightSuggestions(side){
  const input=$('fightSearch'+side),box=$('fightSuggestions'+side),query=input.value.trim().toLowerCase();
  if(!query){box.classList.add('hidden');box.innerHTML='';return}
- // Filter using the raw indexed names first; only sort and format the small result set.
- // Calling displayName() for every character can trigger expensive alias checks on large datasets.
- const matches=[];
+ // Match the Discover page: search the cached character names, current aliases, and former aliases.
+ const normalizedQuery=normalizeName(query),matches=[];
  for(const c of characters){
-  if((c.name+' '+universe(c.name)).toLowerCase().includes(query)){
+  const haystack=searchText(c);
+  if(haystack.includes(query)||normalizeName(haystack).includes(normalizedQuery)){
    matches.push(c);
    if(matches.length===30)break;
   }
