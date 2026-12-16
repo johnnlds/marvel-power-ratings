@@ -430,7 +430,7 @@ function fightResult(){
  let coin=null;if(!winner){coin=Math.random()<.5?'Character 1':'Character 2';winner=coin==='Character 1'?a:b;deciding='Coin flip'}
  const winnerIsA=winner===a;
  const rows=items=>items.map((x,i)=>`<tr><td>${i+1}</td><td><strong>${safe(fightStatLabel(x.own))}</strong></td><td>${safe(fightStatLabel(x.opponent))}</td><td>${x.ownScore}</td><td>${x.opponentScore}</td><td class="${x.point?'point':'no-point'}">${x.point?'✓ +1 point':'— 0 points'}</td></tr>`).join('');
- const rawRows=STATS.map(x=>`<tr><td>${safe(x.label)}</td><td>${score(a,x.key)}</td><td>${score(b,x.key)}</td></tr>`).join('');
+ const rawRows=STATS.map(x=>{const range=c=>{const lo=val(c,x.key,'min'),hi=val(c,x.key,'max');return lo===hi?String(hi):`${lo}–${hi} <small>(max ${hi} used)</small>`};return `<tr><td>${safe(x.label)}</td><td>${range(a)}</td><td>${range(b)}</td></tr>`}).join('');
  const firstDifference=tieSteps.findIndex(x=>x.a!==x.b);
  const tieRows=tieSteps.map((x,i)=>`<li><strong>${safe(x.label)}:</strong> ${safe(displayName(a))} ${x.a} · ${safe(displayName(b))} ${x.b}${x.a===x.b?' — tied':i===firstDifference?' — decides the winner':''}</li>`).join('');
  const coinText=coin?`<p class="fight-method">All five numeric comparisons were tied. The 50/50 coin flip selected ${safe(displayName(winner))} (${coin}).</p>`:'';
