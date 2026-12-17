@@ -523,20 +523,20 @@ const fightTestAvailableCharacters=()=>fightTest616Active()?characters.filter(c=
 function fightTestOptions(){
  const options=fightTestAvailableCharacters().slice().sort((a,b)=>displayName(a).localeCompare(displayName(b))||a.name.localeCompare(b.name));
  ['fightTestCharacter1','fightTestCharacter2'].forEach((id,index)=>{const select=$(id),previous=select.value;select.innerHTML='<option value="">Choose a character…</option>'+options.map(c=>`<option value="${safe(c.name)}">${safe(displayName(c))} · ${safe(universe(c.name))}</option>`).join('');if(previous&&options.some(c=>c.name===previous))select.value=previous;else if(previous){select.value='';$('fightTestPreview'+(index+1)).innerHTML='<div class="fight-preview-placeholder">Select a character to see their portrait.</div>'}});
- ['1','2'].forEach(side=>{const selected=$('fightTestCharacter'+side).value,c=characters.find(x=>x.name===selected);$('fightTestTrigger'+side).textContent=c?displayName(c)+' · '+universe(c.name):'Choose a character…';if(!$('fightTestPanel'+side).classList.contains('hidden'))renderFightCombo(side)});
- updateFightButton();
+ ['1','2'].forEach(side=>{const selected=$('fightTestCharacter'+side).value,c=characters.find(x=>x.name===selected);$('fightTestTrigger'+side).textContent=c?displayName(c)+' · '+universe(c.name):'Choose a character…';if(!$('fightTestPanel'+side).classList.contains('hidden'))fightTestRenderFightCombo(side)});
+ fightTestUpdateFightButton();
 }
-function renderFightCombo(side){
+function fightTestRenderFightCombo(side){
  const query=$('fightTestComboSearch'+side).value.trim(),normalized=normalizeName(query);
  let options=fightTestAvailableCharacters().slice();
  if(query)options=options.filter(c=>{const haystack=searchText(c);return haystack.toLowerCase().includes(query.toLowerCase())||normalizeName(haystack).includes(normalized)});
  if(query)options.sort((a,b)=>{const relevance=searchRelevance(a,query)-searchRelevance(b,query);return relevance||displayName(a).localeCompare(displayName(b))});
  $('fightTestComboOptions'+side).innerHTML=options.length?options.map(c=>'<button type="button" class="fight-combo-option" data-fight-combo-select="'+side+'" data-character="'+safe(c.name)+'">'+safe(displayName(c))+'<small>'+safe(universe(c.name))+'</small></button>').join(''):'<div class="fight-combo-empty">No matching characters.</div>';
 }
-function openFightCombo(side,open){
+function fightTestOpenFightCombo(side,open){
  const panel=$('fightTestPanel'+side),trigger=$('fightTestTrigger'+side);
  panel.classList.toggle('hidden',!open);trigger.setAttribute('aria-expanded',String(open));
- if(open){$('fightTestComboSearch'+side).value='';renderFightCombo(side);$('fightTestComboSearch'+side).focus()}
+ if(open){$('fightTestComboSearch'+side).value='';fightTestRenderFightCombo(side);$('fightTestComboSearch'+side).focus()}
 }
 function renderFightSuggestions(side){
  const input=$('fightSearch'+side),box=$('fightSuggestions'+side),query=input.value.trim().toLowerCase();
@@ -551,16 +551,16 @@ function renderFightSuggestions(side){
  box.innerHTML=ranked.length?ranked.map(c=>`<button type="button" class="fight-suggestion" data-fight-select="${side}" data-character="${safe(c.name)}">${safe(displayName(c))}<small>${safe(universe(c.name))}</small></button>`).join(''):'<div class="compare-no-results">No characters found.</div>';
  box.classList.remove('hidden');
 }
-function chooseFightCharacter(side,name){
+function fightTestChooseFightCharacter(side,name){
  const c=characters.find(x=>x.name===name);if(!c)return;
  $('fightTestPreview1').classList.remove('winner');$('fightTestPreview2').classList.remove('winner');
  $('fightTestCharacter'+side).value=c.name;
  const preview=$('fightTestPreview'+side);
  preview.innerHTML=`<strong>${safe(displayName(c))}</strong><div class="fight-image-status">Loading portrait…</div>`;
- loadFightPortrait(c,side);updateFightButton();
+ fightTestLoadFightPortrait(c,side);fightTestUpdateFightButton();
  $('fightTestResults').classList.add('hidden');
 }
-async function loadFightPortrait(c,side){
+async function fightTestLoadFightPortrait(c,side){
  const preview=$('fightTestPreview'+side),token=c.name;
  const show=url=>{if($('fightTestCharacter'+side).value!==token)return;preview.innerHTML=`<strong>${safe(displayName(c))}</strong><img alt="${safe(displayName(c))}" referrerpolicy="no-referrer">`;const img=preview.querySelector('img');img.src=url;img.onerror=()=>{if($('fightTestCharacter'+side).value===token)preview.innerHTML=`<strong>${safe(displayName(c))}</strong><div class="fight-preview-placeholder">Portrait unavailable.</div>`}};
  if(fightTestImageCache.has(c.name)){const url=fightTestImageCache.get(c.name);if(url)show(url);else preview.innerHTML=`<strong>${safe(displayName(c))}</strong><div class="fight-preview-placeholder">Portrait unavailable.</div>`;return}
@@ -577,7 +577,7 @@ async function loadFightPortrait(c,side){
   fightTestImageCache.set(c.name,url);if(url)show(url);else if($('fightTestCharacter'+side).value===token)preview.innerHTML=`<strong>${safe(displayName(c))}</strong><div class="fight-preview-placeholder">Portrait unavailable.</div>`;
  }catch(e){fightTestImageCache.set(c.name,'');if($('fightTestCharacter'+side).value===token)preview.innerHTML=`<strong>${safe(displayName(c))}</strong><div class="fight-preview-placeholder">Portrait unavailable.</div>`;console.warn('Fight portrait lookup failed',c.name,e)}
 }
-function updateFightButton(){const a=$('fightTestCharacter1').value,b=$('fightTestCharacter2').value;$('fightTestButton').disabled=!a||!b||a===b;$('fightTestHint').textContent=a&&b&&a===b?'Choose two different characters.':a&&b?'Ready to fight.':'Select two different characters.'}
+function fightTestUpdateFightButton(){const a=$('fightTestCharacter1').value,b=$('fightTestCharacter2').value;$('fightTestButton').disabled=!a||!b||a===b;$('fightTestHint').textContent=a&&b&&a===b?'Choose two different characters.':a&&b?'Ready to fight.':'Select two different characters.'}
 function fightResult(){
  const a=characters.find(c=>c.name===$('fightCharacter1').value),b=characters.find(c=>c.name===$('fightCharacter2').value);
  if(!a||!b||a===b)return;
@@ -650,19 +650,19 @@ function switchTab(tab){document.querySelectorAll('nav button[data-tab]').forEac
 document.querySelectorAll('nav button[data-tab]').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
 $('navToggle').addEventListener('click',()=>$('nav').classList.toggle('open'));
 ['1','2'].forEach(side=>{
- $('fightTrigger'+side).addEventListener('click',()=>openFightCombo(side,$('fightPanel'+side).classList.contains('hidden')));
- $('fightComboSearch'+side).addEventListener('input',()=>renderFightCombo(side));
- $('fightComboOptions'+side).addEventListener('click',event=>{const option=event.target.closest('[data-fight-combo-select]');if(!option)return;const select=$('fightCharacter'+side);select.value=option.dataset.character;select.dispatchEvent(new Event('change',{bubbles:true}));openFightCombo(side,false)});
- $('fightCharacter'+side).addEventListener('change',()=>{const name=$('fightCharacter'+side).value;if(name)chooseFightCharacter(side,name);else{$('fightPreview'+side).innerHTML='<div class="fight-preview-placeholder">Select a character to see their portrait.</div>';updateFightButton();$('fightResults').classList.add('hidden')}});
+ $('fightTrigger'+side).addEventListener('click',()=>fightTestOpenFightCombo(side,$('fightPanel'+side).classList.contains('hidden')));
+ $('fightComboSearch'+side).addEventListener('input',()=>fightTestRenderFightCombo(side));
+ $('fightComboOptions'+side).addEventListener('click',event=>{const option=event.target.closest('[data-fight-combo-select]');if(!option)return;const select=$('fightCharacter'+side);select.value=option.dataset.character;select.dispatchEvent(new Event('change',{bubbles:true}));fightTestOpenFightCombo(side,false)});
+ $('fightCharacter'+side).addEventListener('change',()=>{const name=$('fightCharacter'+side).value;if(name)fightTestChooseFightCharacter(side,name);else{$('fightPreview'+side).innerHTML='<div class="fight-preview-placeholder">Select a character to see their portrait.</div>';fightTestUpdateFightButton();$('fightResults').classList.add('hidden')}});
 });
-document.addEventListener('click',event=>{['1','2'].forEach(side=>{if(!$('fightPanel'+side).parentElement.contains(event.target))openFightCombo(side,false)})});$('fightButton').addEventListener('click',fightResult);$('fight616Only').addEventListener('click',()=>{const button=$('fight616Only'),active=button.getAttribute('aria-pressed')!=='true';button.setAttribute('aria-pressed',String(active));button.classList.toggle('primary',active);fightOptions();$('fightResults').classList.add('hidden')});
+document.addEventListener('click',event=>{['1','2'].forEach(side=>{if(!$('fightPanel'+side).parentElement.contains(event.target))fightTestOpenFightCombo(side,false)})});$('fightButton').addEventListener('click',fightResult);$('fight616Only').addEventListener('click',()=>{const button=$('fight616Only'),active=button.getAttribute('aria-pressed')!=='true';button.setAttribute('aria-pressed',String(active));button.classList.toggle('primary',active);fightOptions();$('fightResults').classList.add('hidden')});
 ['1','2'].forEach(side=>{
- $('fightTestTrigger'+side).addEventListener('click',()=>openFightCombo(side,$('fightTestPanel'+side).classList.contains('hidden')));
- $('fightTestComboSearch'+side).addEventListener('input',()=>renderFightCombo(side));
- $('fightTestComboOptions'+side).addEventListener('click',event=>{const option=event.target.closest('[data-fight-combo-select]');if(!option)return;const select=$('fightTestCharacter'+side);select.value=option.dataset.character;select.dispatchEvent(new Event('change',{bubbles:true}));openFightCombo(side,false)});
- $('fightTestCharacter'+side).addEventListener('change',()=>{const name=$('fightTestCharacter'+side).value;if(name)chooseFightCharacter(side,name);else{$('fightTestPreview'+side).innerHTML='<div class="fight-preview-placeholder">Select a character to see their portrait.</div>';updateFightButton();$('fightTestResults').classList.add('hidden')}});
+ $('fightTestTrigger'+side).addEventListener('click',()=>fightTestOpenFightCombo(side,$('fightTestPanel'+side).classList.contains('hidden')));
+ $('fightTestComboSearch'+side).addEventListener('input',()=>fightTestRenderFightCombo(side));
+ $('fightTestComboOptions'+side).addEventListener('click',event=>{const option=event.target.closest('[data-fight-combo-select]');if(!option)return;const select=$('fightTestCharacter'+side);select.value=option.dataset.character;select.dispatchEvent(new Event('change',{bubbles:true}));fightTestOpenFightCombo(side,false)});
+ $('fightTestCharacter'+side).addEventListener('change',()=>{const name=$('fightTestCharacter'+side).value;if(name)fightTestChooseFightCharacter(side,name);else{$('fightTestPreview'+side).innerHTML='<div class="fight-preview-placeholder">Select a character to see their portrait.</div>';fightTestUpdateFightButton();$('fightTestResults').classList.add('hidden')}});
 });
-document.addEventListener('click',event=>{['1','2'].forEach(side=>{if(!$('fightTestPanel'+side).parentElement.contains(event.target))openFightCombo(side,false)})});$('fightTestButton').addEventListener('click',fightTestResult);$('fightTest616Only').addEventListener('click',()=>{const button=$('fightTest616Only'),active=button.getAttribute('aria-pressed')!=='true';button.setAttribute('aria-pressed',String(active));button.classList.toggle('primary',active);fightTestOptions();$('fightTestResults').classList.add('hidden')});
+document.addEventListener('click',event=>{['1','2'].forEach(side=>{if(!$('fightTestPanel'+side).parentElement.contains(event.target))fightTestOpenFightCombo(side,false)})});$('fightTestButton').addEventListener('click',fightTestResult);$('fightTest616Only').addEventListener('click',()=>{const button=$('fightTest616Only'),active=button.getAttribute('aria-pressed')!=='true';button.setAttribute('aria-pressed',String(active));button.classList.toggle('primary',active);fightTestOptions();$('fightTestResults').classList.add('hidden')});
 $('discoverTotalMode').addEventListener('click',updateTotalMode);$('compareTotalMode').addEventListener('click',updateTotalMode);$('clearKept').addEventListener('click',clearKept);saveKept();let searchDebounce; $('search').addEventListener('input',()=>{clearTimeout(searchDebounce);searchDebounce=setTimeout(applySearch,90)});$('sort').addEventListener('change',applySearch);$('earth616Only').addEventListener('click',()=>{const button=$('earth616Only'),active=button.getAttribute('aria-pressed')!=='true';button.setAttribute('aria-pressed',String(active));button.classList.toggle('primary',active);applySearch()});
 $('prevPage').addEventListener('click',()=>{if(page>1){page--;renderCards();window.scrollTo({top:$('discover').offsetTop-80,behavior:'smooth'})}});
 $('nextPage').addEventListener('click',()=>{if(page<Math.ceil(filtered.length/PAGE_SIZE)){page++;renderCards();window.scrollTo({top:$('discover').offsetTop-80,behavior:'smooth'})}});
@@ -673,7 +673,7 @@ $('cards').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.t
 $('closeProfile').addEventListener('click',closeProfile);$('profileOverlay').addEventListener('click',e=>{if(e.target===$('profileOverlay'))closeProfile()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeProfile()});
 $('compareThis').addEventListener('click',()=>{if(!activeCharacter)return;switchTab('compare');if(!compareNames.includes(activeCharacter.name)){if(compareNames.length>=10)compareNames.pop();compareNames.unshift(activeCharacter.name)}renderCompare();closeProfile()});
 async function loadDataset(){const urls=['https://raw.githubusercontent.com/Johnnlds/marvel-power-ratings/main/marvel-powers-summary.json','https://cdn.jsdelivr.net/gh/Johnnlds/marvel-power-ratings@main/marvel-powers-summary.json',DATA_URL];let lastError;for(const url of urls){const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),20000);try{const response=await fetch(url,{signal:controller.signal,cache:'no-store',headers:{Accept:'application/json'}});if(!response.ok)throw new Error(`Dataset request failed (${response.status}) at ${url}`);const body=await response.text();if(/^\s*</.test(body))throw new Error(`Expected JSON but received HTML from ${url}. The file path may be returning a GitHub Pages error page.`);let rows;try{rows=JSON.parse(body)}catch(parseError){throw new Error(`Invalid JSON from ${url}: ${parseError.message}. Response begins: ${body.slice(0,100).replace(/\s+/g,' ')}`)}if(!Array.isArray(rows)||!rows.length||!rows[0].name||!('max Strength' in rows[0]))throw new Error(`The JSON from ${url} did not contain the expected character columns.`);return rows.map(r=>{const c={name:r.name,url:r.url||''};for(const s of STATS){c[`min ${s.key}`]=Number(r[`min ${s.key}`])||0;c[`max ${s.key}`]=Number(r[`max ${s.key}`])||0}return c}).filter(c=>c.name)}catch(err){lastError=err;console.error('Dataset source failed:',url,err)}finally{clearTimeout(timeout)}}throw lastError||new Error('All dataset sources failed')}
-async function init(){loadAliasIndex();try{const data=await loadDataset();characters=data;fightOptions();const totalCharsEl=$('totalChars');if(totalCharsEl)totalCharsEl.textContent=characters.length.toLocaleString();characters.forEach(c=>searchText(c));applySearch();const iron=characters.find(c=>normalizeName(baseName(c.name))==='iron man')||characters.find(c=>normalizeName(c.name).startsWith('iron man'));const thor=characters.find(c=>normalizeName(baseName(c.name))==='thor')||characters.find(c=>normalizeName(c.name).startsWith('thor'));if(iron)compareNames.push(iron.name);if(thor&&thor.name!==iron?.name)compareNames.push(thor.name);renderCompare()}catch(err){console.error(err);$('cards').innerHTML=`<div class="empty">Couldn't load the character dataset after trying all available sources.<br><br><span class="muted">Check your internet connection and reload. If the issue continues, the dataset host may be temporarily unavailable.</span><br><br><a href="${DATA_URL}" target="_blank" rel="noopener">Open source dataset ↗</a><br><br><button class="btn primary" type="button" onclick="location.reload()">Try again</button></div>`;$('discoverCount').textContent='Data unavailable'}}
+async function init(){loadAliasIndex();try{const data=await loadDataset();characters=data;fightOptions();fightTestOptions();const totalCharsEl=$('totalChars');if(totalCharsEl)totalCharsEl.textContent=characters.length.toLocaleString();characters.forEach(c=>searchText(c));applySearch();const iron=characters.find(c=>normalizeName(baseName(c.name))==='iron man')||characters.find(c=>normalizeName(c.name).startsWith('iron man'));const thor=characters.find(c=>normalizeName(baseName(c.name))==='thor')||characters.find(c=>normalizeName(c.name).startsWith('thor'));if(iron)compareNames.push(iron.name);if(thor&&thor.name!==iron?.name)compareNames.push(thor.name);renderCompare()}catch(err){console.error(err);$('cards').innerHTML=`<div class="empty">Couldn't load the character dataset after trying all available sources.<br><br><span class="muted">Check your internet connection and reload. If the issue continues, the dataset host may be temporarily unavailable.</span><br><br><a href="${DATA_URL}" target="_blank" rel="noopener">Open source dataset ↗</a><br><br><button class="btn primary" type="button" onclick="location.reload()">Try again</button></div>`;$('discoverCount').textContent='Data unavailable'}}
 init();
 })();
 </script>
