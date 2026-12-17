@@ -628,12 +628,12 @@ function fightTestResult(){
  const aChartWin=chartWin(ap,adp),bChartWin=chartWin(bp,bdp),aSixthWin=aChartWin&&!bChartWin,bSixthWin=bChartWin&&!aChartWin;
  const intel=compare(a,b,['Intelligence','Fighting_Skills','Strength','Durability']),speed=compare(a,b,['Speed','Strength','Fighting_Skills','Durability']);
  const raw=[
- {name:'Strength vs. Durability',adetail:label(as,strengthLabels)+' vs. '+label(bd,durabilityLabels),bdetail:label(bd,durabilityLabels)+' vs. '+label(as,strengthLabels),aw:as>bd,bw:bd>as},
- {name:'Durability vs. Strength',adetail:label(ad,durabilityLabels)+' vs. '+label(bs,strengthLabels),bdetail:label(bs,strengthLabels)+' vs. '+label(ad,durabilityLabels),aw:ad>bs,bw:bs>ad},
+ {name:'Strength vs. Durability',adetail:'Strength '+as+' vs. Durability '+bd,bdetail:'Durability '+bd+' vs. Strength '+as,aw:as>bd,bw:bd>as},
+ {name:'Durability vs. Strength',adetail:'Durability '+ad+' vs. Strength '+bs,bdetail:'Strength '+bs+' vs. Durability '+ad,aw:ad>bs,bw:bs>ad},
  {name:'Intelligence (Fighting Skills, Strength, Durability tiebreakers)',adetail:'INT '+ai+'; tiebreak: '+intel.key+' ('+intel.a+' vs. '+intel.b+')',bdetail:'INT '+bi+'; tiebreak: '+intel.key+' ('+intel.b+' vs. '+intel.a+')',aw:intel.winner==='A',bw:intel.winner==='B'},
  {name:'Speed (Strength, Fighting Skills, Durability tiebreakers)',adetail:'SPD '+asp+'; tiebreak: '+speed.key+' ('+speed.a+' vs. '+speed.b+')',bdetail:'SPD '+bsp+'; tiebreak: '+speed.key+' ('+speed.b+' vs. '+speed.a+')',aw:speed.winner==='A',bw:speed.winner==='B'},
  {name:'Energy Projection',adetail:'Energy Projection '+ae,bdetail:'Energy Projection '+be,aw:energyWin(ae,be),bw:energyWin(be,ae)},
- {name:'Strength / Fighting Skills vs. Durability / Fighting Skills',adetail:profileLabel(ap,strengthLabels)+' vs. '+profileLabel(adp,durabilityLabels)+' (profiles '+ap+' vs. '+adp+'a)',bdetail:profileLabel(bp,strengthLabels)+' vs. '+profileLabel(bdp,durabilityLabels)+' (profiles '+bp+' vs. '+bdp+'a)',aw:aSixthWin,bw:bSixthWin}
+ {name:'Strength / Fighting Skills vs. Durability / Fighting Skills',adetail:'Strength '+score(a,'Strength')+' / Fighting Skills '+score(a,'Fighting_Skills')+' (profile '+ap+') vs. Durability '+score(b,'Durability')+' / Fighting Skills '+score(b,'Fighting_Skills')+' (profile '+adp+'a)',bdetail:'Strength '+score(b,'Strength')+' / Fighting Skills '+score(b,'Fighting_Skills')+' (profile '+bp+') vs. Durability '+score(a,'Durability')+' / Fighting Skills '+score(a,'Fighting_Skills')+' (profile '+bdp+'a)',aw:aSixthWin,bw:bSixthWin}
  ];
  const pointsA=raw.reduce((n,x)=>n+(x.aw?1:0),0),pointsB=raw.reduce((n,x)=>n+(x.bw?1:0),0),totalA=total(a,'max'),totalB=total(b,'max');
  const sortedA=STATS.map(x=>score(a,x.key)).sort((x,y)=>y-x),sortedB=STATS.map(x=>score(b,x.key)).sort((x,y)=>y-x);
