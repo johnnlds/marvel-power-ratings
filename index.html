@@ -651,19 +651,23 @@ function switchTab(tab){document.querySelectorAll('nav button[data-tab]').forEac
 document.querySelectorAll('nav button[data-tab]').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
 $('navToggle').addEventListener('click',()=>$('nav').classList.toggle('open'));
 ['1','2'].forEach(side=>{
- $('fightTrigger'+side).addEventListener('click',()=>fightTestOpenFightCombo(side,$('fightPanel'+side).classList.contains('hidden')));
- $('fightComboSearch'+side).addEventListener('input',()=>fightTestRenderFightCombo(side));
- $('fightComboOptions'+side).addEventListener('click',event=>{const option=event.target.closest('[data-fight-combo-select]');if(!option)return;const select=$('fightCharacter'+side);select.value=option.dataset.character;select.dispatchEvent(new Event('change',{bubbles:true}));fightTestOpenFightCombo(side,false)});
- $('fightCharacter'+side).addEventListener('change',()=>{const name=$('fightCharacter'+side).value;if(name)fightTestChooseFightCharacter(side,name);else{$('fightPreview'+side).innerHTML='<div class="fight-preview-placeholder">Select a character to see their portrait.</div>';fightTestUpdateFightButton();$('fightResults').classList.add('hidden')}});
-});
-document.addEventListener('click',event=>{['1','2'].forEach(side=>{if(!$('fightPanel'+side).parentElement.contains(event.target))fightTestOpenFightCombo(side,false)})});$('fightButton').addEventListener('click',fightResult);$('fight616Only').addEventListener('click',()=>{const button=$('fight616Only'),active=button.getAttribute('aria-pressed')!=='true';button.setAttribute('aria-pressed',String(active));button.classList.toggle('primary',active);fightOptions();$('fightResults').classList.add('hidden')});
-['1','2'].forEach(side=>{
+ $('fightTrigger'+side).addEventListener('click',()=>openFightCombo(side,$('fightPanel'+side).classList.contains('hidden')));
+ $('fightComboSearch'+side).addEventListener('input',()=>renderFightCombo(side));
+ $('fightComboOptions'+side).addEventListener('click',event=>{const option=event.target.closest('[data-fight-combo-select]');if(!option)return;const select=$('fightCharacter'+side);select.value=option.dataset.character;select.dispatchEvent(new Event('change',{bubbles:true}));openFightCombo(side,false)});
+ $('fightCharacter'+side).addEventListener('change',()=>{const name=$('fightCharacter'+side).value;if(name)chooseFightCharacter(side,name);else{$('fightPreview'+side).innerHTML='<div class="fight-preview-placeholder">Select a character to see their portrait.</div>';updateFightButton();$('fightResults').classList.add('hidden')}});
  $('fightTestTrigger'+side).addEventListener('click',()=>fightTestOpenFightCombo(side,$('fightTestPanel'+side).classList.contains('hidden')));
  $('fightTestComboSearch'+side).addEventListener('input',()=>fightTestRenderFightCombo(side));
  $('fightTestComboOptions'+side).addEventListener('click',event=>{const option=event.target.closest('[data-fight-combo-select]');if(!option)return;const select=$('fightTestCharacter'+side);select.value=option.dataset.character;select.dispatchEvent(new Event('change',{bubbles:true}));fightTestOpenFightCombo(side,false)});
  $('fightTestCharacter'+side).addEventListener('change',()=>{const name=$('fightTestCharacter'+side).value;if(name)fightTestChooseFightCharacter(side,name);else{$('fightTestPreview'+side).innerHTML='<div class="fight-preview-placeholder">Select a character to see their portrait.</div>';fightTestUpdateFightButton();$('fightTestResults').classList.add('hidden')}});
 });
-document.addEventListener('click',event=>{['1','2'].forEach(side=>{if(!$('fightTestPanel'+side).parentElement.contains(event.target))fightTestOpenFightCombo(side,false)})});$('fightTestButton').addEventListener('click',fightTestResult);$('fightTest616Only').addEventListener('click',()=>{const button=$('fightTest616Only'),active=button.getAttribute('aria-pressed')!=='true';button.setAttribute('aria-pressed',String(active));button.classList.toggle('primary',active);fightTestOptions();$('fightTestResults').classList.add('hidden')});
+document.addEventListener('click',event=>{['1','2'].forEach(side=>{
+ if(!$('fightPanel'+side).parentElement.contains(event.target))openFightCombo(side,false);
+ if(!$('fightTestPanel'+side).parentElement.contains(event.target))fightTestOpenFightCombo(side,false);
+})});
+$('fightButton').addEventListener('click',fightResult);
+$('fight616Only').addEventListener('click',()=>{const button=$('fight616Only'),active=button.getAttribute('aria-pressed')!=='true';button.setAttribute('aria-pressed',String(active));button.classList.toggle('primary',active);fightOptions();$('fightResults').classList.add('hidden')});
+$('fightTestButton').addEventListener('click',fightTestResult);
+$('fightTest616Only').addEventListener('click',()=>{const button=$('fightTest616Only'),active=button.getAttribute('aria-pressed')!=='true';button.setAttribute('aria-pressed',String(active));button.classList.toggle('primary',active);fightTestOptions();$('fightTestResults').classList.add('hidden')});
 $('discoverTotalMode').addEventListener('click',updateTotalMode);$('compareTotalMode').addEventListener('click',updateTotalMode);$('clearKept').addEventListener('click',clearKept);saveKept();let searchDebounce; $('search').addEventListener('input',()=>{clearTimeout(searchDebounce);searchDebounce=setTimeout(applySearch,90)});$('sort').addEventListener('change',applySearch);$('earth616Only').addEventListener('click',()=>{const button=$('earth616Only'),active=button.getAttribute('aria-pressed')!=='true';button.setAttribute('aria-pressed',String(active));button.classList.toggle('primary',active);applySearch()});
 $('prevPage').addEventListener('click',()=>{if(page>1){page--;renderCards();window.scrollTo({top:$('discover').offsetTop-80,behavior:'smooth'})}});
 $('nextPage').addEventListener('click',()=>{if(page<Math.ceil(filtered.length/PAGE_SIZE)){page++;renderCards();window.scrollTo({top:$('discover').offsetTop-80,behavior:'smooth'})}});
