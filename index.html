@@ -34,7 +34,7 @@ main{padding-bottom:64px}.section{display:none}.section.active{display:block}.fi
 <header><div class="wrap top">
 <a class="brand" href="#" aria-label="Marvel Power Grids home"><span class="logo">M</span><span>MARVEL <span>POWER GRIDS</span></span></a>
 <button class="nav-toggle" id="navToggle" aria-label="Open navigation">☰</button>
-<nav id="nav"><button class="active" data-tab="discover">Discover</button><button data-tab="compare">Compare</button><button data-tab="fight">Fight</button><button data-tab="explained">Explained</button></nav>
+<nav id="nav"><button class="active" data-tab="discover">Discover</button><button data-tab="compare">Compare</button><button data-tab="fight">Fight</button><button data-tab="fightTest">Fight Test</button><button data-tab="explained">Explained</button></nav>
 </div></header>
 <div class="wrap">
 <main>
@@ -65,6 +65,19 @@ main{padding-bottom:64px}.section{display:none}.section.active{display:block}.fi
   <div class="fight-actions"><button class="btn primary" id="fightButton" type="button" disabled>Fight</button><span class="muted" id="fightHint">Select two different characters.</span></div>
  </div>
  <div id="fightResults" class="hidden"></div>
+</section>
+<section class="section" id="fightTest">
+ <div class="section-head"><div><h2>Fight Test</h2><p>Choose two characters to run a Power Grid matchup and see every comparison behind the result.</p></div></div>
+ <div class="panel fight-panel" style="margin-top:18px">
+  <div class="fight-actions" style="margin-bottom:16px"><button class="btn" id="fightTest616Only" type="button" aria-pressed="false">Earth-616 only</button><span class="muted">When active, the character pickers show only Earth-616 characters.</span></div>
+  <div class="fight-select-grid">
+   <div class="fight-picker" data-fight-side="1"><label class="field-label" for="fightTestCharacter1">Character 1</label><div class="fight-combo"><button type="button" class="fight-combo-trigger" id="fightTestTrigger1" aria-expanded="false">Choose a character…</button><div class="fight-combo-panel hidden" id="fightTestPanel1"><input type="search" class="fight-combo-search" id="fightTestComboSearch1" placeholder="Search characters or aliases…" autocomplete="off"><div class="fight-combo-options" id="fightTestComboOptions1"></div></div></div><select id="fightTestCharacter1" class="fight-dropdown hidden"><option value="">Choose a character…</option></select><div class="fight-character-preview" id="fightTestPreview1"><div class="fight-preview-placeholder">Select a character to see their portrait.</div></div></div>
+   <div class="fight-versus">VS</div>
+   <div class="fight-picker" data-fight-side="2"><label class="field-label" for="fightTestCharacter2">Character 2</label><div class="fight-combo"><button type="button" class="fight-combo-trigger" id="fightTestTrigger2" aria-expanded="false">Choose a character…</button><div class="fight-combo-panel hidden" id="fightTestPanel2"><input type="search" class="fight-combo-search" id="fightTestComboSearch2" placeholder="Search characters or aliases…" autocomplete="off"><div class="fight-combo-options" id="fightTestComboOptions2"></div></div></div><select id="fightTestCharacter2" class="fight-dropdown hidden"><option value="">Choose a character…</option></select><div class="fight-character-preview" id="fightTestPreview2"><div class="fight-preview-placeholder">Select a character to see their portrait.</div></div></div>
+  </div>
+  <div class="fight-actions"><button class="btn primary" id="fightTestButton" type="button" disabled>Fight Test</button><span class="muted" id="fightTestHint">Select two different characters.</span></div>
+ </div>
+ <div id="fightTestResults" class="hidden"></div>
 </section>
 <section class="section" id="explained">
  <div class="section-head"><div><h2>Power Grid explained</h2><p>What each of the six attributes measures and how the 1–7 ratings are defined.</p></div></div>
@@ -284,7 +297,7 @@ function sourceAliasInfo(c){if(sourceAliasCache.has(c.name))return sourceAliasCa
 const cleanAliasText=value=>String(value||'').replace(/\[[^\]]*\]/g,' ').replace(/\s+/g,' ').trim();
 function characterAliasTerms(c){const source=sourceAliasInfo(c),info=infoFor(c);const raw=[source?.currentAlias||info?.currentAlias||'',...(source?.formerAliases||[]),...(info?.aliases||[])];const parts=raw.join(' ').split(/\b(Impersonations|Other Aliases|Codenames|Editorial Names|Nicknames|Titles and Ranks)\s*:/gi);const out=[];let inImpersonations=false;for(let i=0;i<parts.length;i++){if(i%2===1){inImpersonations=parts[i].toLowerCase()==='impersonations';continue}if(!inImpersonations){const clean=cleanAliasText(parts[i]);if(clean&&!out.some(x=>normalizeName(x)===normalizeName(clean)))out.push(clean)}}return out}
 const searchCache=new Map();const searchText=c=>{if(searchCache.has(c.name))return searchCache.get(c.name);const source=sourceAliasInfo(c),info=infoFor(c);let sourceTitle='';try{sourceTitle=decodeURIComponent(new URL(c.url).pathname.split('/wiki/')[1]||'').replace(/_/g,' ')}catch{}const normalizedNames=[normalizeName(c.name),normalizeName(baseName(c.name)),normalizeName(sourceTitle)];const matchedEntries=CHARACTER_INFO.filter(entry=>[entry.key,...(entry.aliases||[])].some(alias=>{const a=normalizeName(alias);return a&&normalizedNames.some(n=>n===a||n.includes(a)||a.includes(n))}));const result=[c.name,baseName(c.name),sourceTitle,info?.key||'',...characterAliasTerms(c),...matchedEntries.flatMap(entry=>[entry.key,...(entry.aliases||[])])].join(' ').toLowerCase();searchCache.set(c.name,result);return result};
-async function loadAliasIndex(){try{const response=await fetch('./alias-index.json',{cache:'no-cache'});if(!response.ok)throw new Error('Alias index unavailable');const payload=await response.json();const entries=payload?.aliases||{};Object.keys(aliasIndex).forEach(k=>delete aliasIndex[k]);Object.assign(aliasIndex,entries);rebuildAliasNameIndex();searchCache.clear();displayNameCache.clear();characters.forEach(c=>searchText(c));fightOptions();applySearch();renderCompare();if($('compareSearch').value.trim())renderCompareSuggestions();if(activeCharacter){renderIndexedAliases(activeCharacter);$('profileName').textContent=displayName(activeCharacter)}console.info('Loaded source aliases for',Object.keys(aliasIndex).length,'characters')}catch(err){console.warn('Could not load the full alias index; curated aliases remain searchable.',err)}}
+async function loadAliasIndex(){try{const response=await fetch('./alias-index.json',{cache:'no-cache'});if(!response.ok)throw new Error('Alias index unavailable');const payload=await response.json();const entries=payload?.aliases||{};Object.keys(aliasIndex).forEach(k=>delete aliasIndex[k]);Object.assign(aliasIndex,entries);rebuildAliasNameIndex();searchCache.clear();displayNameCache.clear();characters.forEach(c=>searchText(c));fightOptions();fightTestOptions();applySearch();renderCompare();if($('compareSearch').value.trim())renderCompareSuggestions();if(activeCharacter){renderIndexedAliases(activeCharacter);$('profileName').textContent=displayName(activeCharacter)}console.info('Loaded source aliases for',Object.keys(aliasIndex).length,'characters')}catch(err){console.warn('Could not load the full alias index; curated aliases remain searchable.',err)}}
 function renderIndexedAliases(c){const source=sourceAliasInfo(c);if(!source)return false;const info=infoFor(c);$('profileRealName').textContent=baseName(c.name);$('profileName').textContent=displayName(c);$('profileCurrentAlias').textContent=source.currentAlias||info?.currentAlias||'No current alias listed on source page.';$('profileAliases').textContent=[...(source.formerAliases||[]),...(info?.aliases||[])].filter((value,i,all)=>value&&all.findIndex(other=>normalizeName(other)===normalizeName(value))===i).join(', ')||'No former aliases listed on source page.';return true}
 const universe=n=>(String(n||'').match(/\((Earth-[^)]+)\)\s*$/)||[])[1]||'Universe unspecified';
 const currentAliasFor=c=>cleanAliasText(sourceAliasInfo(c)?.currentAlias||infoFor(c)?.currentAlias||'');
@@ -504,6 +517,67 @@ async function loadFightPortrait(c,side){
  }catch(e){fightImageCache.set(c.name,'');if($('fightCharacter'+side).value===token)preview.innerHTML=`<strong>${safe(displayName(c))}</strong><div class="fight-preview-placeholder">Portrait unavailable.</div>`;console.warn('Fight portrait lookup failed',c.name,e)}
 }
 function updateFightButton(){const a=$('fightCharacter1').value,b=$('fightCharacter2').value;$('fightButton').disabled=!a||!b||a===b;$('fightHint').textContent=a&&b&&a===b?'Choose two different characters.':a&&b?'Ready to fight.':'Select two different characters.'}
+const fightTestImageCache=new Map();
+const fightTest616Active=()=> $('fightTest616Only').getAttribute('aria-pressed')==='true';
+const fightTestAvailableCharacters=()=>fightTest616Active()?characters.filter(c=>universe(c.name)==='Earth-616'):characters;
+function fightTestOptions(){
+ const options=fightTestAvailableCharacters().slice().sort((a,b)=>displayName(a).localeCompare(displayName(b))||a.name.localeCompare(b.name));
+ ['fightTestCharacter1','fightTestCharacter2'].forEach((id,index)=>{const select=$(id),previous=select.value;select.innerHTML='<option value="">Choose a character…</option>'+options.map(c=>`<option value="${safe(c.name)}">${safe(displayName(c))} · ${safe(universe(c.name))}</option>`).join('');if(previous&&options.some(c=>c.name===previous))select.value=previous;else if(previous){select.value='';$('fightTestPreview'+(index+1)).innerHTML='<div class="fight-preview-placeholder">Select a character to see their portrait.</div>'}});
+ ['1','2'].forEach(side=>{const selected=$('fightTestCharacter'+side).value,c=characters.find(x=>x.name===selected);$('fightTestTrigger'+side).textContent=c?displayName(c)+' · '+universe(c.name):'Choose a character…';if(!$('fightTestPanel'+side).classList.contains('hidden'))renderFightCombo(side)});
+ updateFightButton();
+}
+function renderFightCombo(side){
+ const query=$('fightTestComboSearch'+side).value.trim(),normalized=normalizeName(query);
+ let options=fightTestAvailableCharacters().slice();
+ if(query)options=options.filter(c=>{const haystack=searchText(c);return haystack.toLowerCase().includes(query.toLowerCase())||normalizeName(haystack).includes(normalized)});
+ if(query)options.sort((a,b)=>{const relevance=searchRelevance(a,query)-searchRelevance(b,query);return relevance||displayName(a).localeCompare(displayName(b))});
+ $('fightTestComboOptions'+side).innerHTML=options.length?options.map(c=>'<button type="button" class="fight-combo-option" data-fight-combo-select="'+side+'" data-character="'+safe(c.name)+'">'+safe(displayName(c))+'<small>'+safe(universe(c.name))+'</small></button>').join(''):'<div class="fight-combo-empty">No matching characters.</div>';
+}
+function openFightCombo(side,open){
+ const panel=$('fightTestPanel'+side),trigger=$('fightTestTrigger'+side);
+ panel.classList.toggle('hidden',!open);trigger.setAttribute('aria-expanded',String(open));
+ if(open){$('fightTestComboSearch'+side).value='';renderFightCombo(side);$('fightTestComboSearch'+side).focus()}
+}
+function renderFightSuggestions(side){
+ const input=$('fightSearch'+side),box=$('fightSuggestions'+side),query=input.value.trim().toLowerCase();
+ if(!query){box.classList.add('hidden');box.innerHTML='';return}
+ const normalizedQuery=normalizeName(query),matches=[];
+ for(const c of fightTestAvailableCharacters()){
+  const haystack=searchText(c);
+  if(haystack.includes(query)||normalizeName(haystack).includes(normalizedQuery))matches.push(c);
+ }
+ matches.sort((a,b)=>{const relevance=searchRelevance(a,query)-searchRelevance(b,query);return relevance||displayName(a).localeCompare(displayName(b))||a.name.localeCompare(b.name)});
+ const ranked=matches.slice(0,30);
+ box.innerHTML=ranked.length?ranked.map(c=>`<button type="button" class="fight-suggestion" data-fight-select="${side}" data-character="${safe(c.name)}">${safe(displayName(c))}<small>${safe(universe(c.name))}</small></button>`).join(''):'<div class="compare-no-results">No characters found.</div>';
+ box.classList.remove('hidden');
+}
+function chooseFightCharacter(side,name){
+ const c=characters.find(x=>x.name===name);if(!c)return;
+ $('fightTestPreview1').classList.remove('winner');$('fightTestPreview2').classList.remove('winner');
+ $('fightTestCharacter'+side).value=c.name;
+ const preview=$('fightTestPreview'+side);
+ preview.innerHTML=`<strong>${safe(displayName(c))}</strong><div class="fight-image-status">Loading portrait…</div>`;
+ loadFightPortrait(c,side);updateFightButton();
+ $('fightTestResults').classList.add('hidden');
+}
+async function loadFightPortrait(c,side){
+ const preview=$('fightTestPreview'+side),token=c.name;
+ const show=url=>{if($('fightTestCharacter'+side).value!==token)return;preview.innerHTML=`<strong>${safe(displayName(c))}</strong><img alt="${safe(displayName(c))}" referrerpolicy="no-referrer">`;const img=preview.querySelector('img');img.src=url;img.onerror=()=>{if($('fightTestCharacter'+side).value===token)preview.innerHTML=`<strong>${safe(displayName(c))}</strong><div class="fight-preview-placeholder">Portrait unavailable.</div>`}};
+ if(fightTestImageCache.has(c.name)){const url=fightTestImageCache.get(c.name);if(url)show(url);else preview.innerHTML=`<strong>${safe(displayName(c))}</strong><div class="fight-preview-placeholder">Portrait unavailable.</div>`;return}
+ try{
+  const pagePath=new URL(c.url).pathname.split('/wiki/')[1];if(!pagePath)throw new Error('No source page');
+  let title=decodeURIComponent(pagePath.replace(/_/g,' '));if(normalizeName(title)==='frankcastleearth616')title='Francis Castle (Earth-616)';let url='';
+  if(normalizeName(title)==='danielrandearth616')url='https://static.wikia.nocookie.net/marveldatabase/images/6/6d/Deadly_Hands_of_K%27un-Lun_Vol_1_1_Undead_Iron_Fist_Variant_Textless.jpg/revision/latest?cb=20260529163019';
+  else{
+   const api='https://marvel.fandom.com/api.php?'+new URLSearchParams({action:'query',prop:'pageimages',piprop:'thumbnail|original',pithumbsize:'1000',pilicense:'any',titles:title,redirects:'1',format:'json',origin:'*'});
+   const response=await fetch(api);if(!response.ok)throw new Error('Image request failed');
+   const data=await response.json(),page=Object.values(data?.query?.pages||{})[0];url=page?.original?.source||page?.thumbnail?.source||'';
+   if(/no[_-]?image|missing[_-]?image|placeholder|default[_-]?avatar/i.test(url))url='';
+  }
+  fightTestImageCache.set(c.name,url);if(url)show(url);else if($('fightTestCharacter'+side).value===token)preview.innerHTML=`<strong>${safe(displayName(c))}</strong><div class="fight-preview-placeholder">Portrait unavailable.</div>`;
+ }catch(e){fightTestImageCache.set(c.name,'');if($('fightTestCharacter'+side).value===token)preview.innerHTML=`<strong>${safe(displayName(c))}</strong><div class="fight-preview-placeholder">Portrait unavailable.</div>`;console.warn('Fight portrait lookup failed',c.name,e)}
+}
+function updateFightButton(){const a=$('fightTestCharacter1').value,b=$('fightTestCharacter2').value;$('fightTestButton').disabled=!a||!b||a===b;$('fightTestHint').textContent=a&&b&&a===b?'Choose two different characters.':a&&b?'Ready to fight.':'Select two different characters.'}
 function fightResult(){
  const a=characters.find(c=>c.name===$('fightCharacter1').value),b=characters.find(c=>c.name===$('fightCharacter2').value);
  if(!a||!b||a===b)return;
@@ -537,6 +611,41 @@ function fightResult(){
   <p class="fight-method">Method: all six attributes are checked independently for each character (12 comparisons total). A score equal to or 1–2 points higher earns 1 point; a score at least 3 points higher earns 2 points. If matchup points tie, tiebreakers are applied in order: total Power Grid score, then highest, second-highest, and third-highest individual attribute. A coin flip is used only if all numeric comparisons tie. Where the source lists a rating range, Fight uses the maximum recorded value for comparisons and tiebreakers.</p>
  </details>`;
 }
+function fightTestResult(){
+ const a=characters.find(c=>c.name===$('fightTestCharacter1').value),b=characters.find(c=>c.name===$('fightTestCharacter2').value);if(!a||!b||a===b)return;
+ const score=(c,key)=>val(c,key,'max'),strengthLabels=['Weak','Normal','Peak Human','Superhuman (800 lb–25 tons)','Superhuman (25–75 tons)','Superhuman (75–100 tons)','Incalculable'],durabilityLabels=['Weak','Normal','Enhanced','Regenerative','Bulletproof','Superhuman','Virtually Indestructible'],skillLabels=['Poor','Normal','Some Training','Experienced Fighter','Master of a Single Form of Combat','Master of Several Forms of Combat','Master of All Forms of Combat'];
+ const label=(n,arr)=>arr[n-1]||'Unknown';
+ const chart=['1-2','1-3','1-4,8','1-5,8-9','1-6,8-10,15','1-11,15-16','1-12,15-17,22','1-4,8-9','1-5,8-10','1-6,8-11,15','1-12,15-16','1-13,15-17,22','1-18,22-23','1-19,22-24,29','1-4,8-9','1-5,8-10','1-6,8-11,15','1-12,15-16','1-13,15-17,22','1-18,22-23','1-19,22-24,29','1-13,15-18,22-23','1-19,22-24','1-20,22-25,29','1-26,29-30','1-27,29-31,36','1-32,36-37','1-33,36-38,43','1-20,22-25,29-30','1-26,29-31','1-27,29-32,36','1-33,36-37','1-34,36-38,43','1-39,43-44','1-40,43-45','1-27,29-32,36-37','1-33,36-38','1-34,36-39,43','1-40,43-44','1-41,43-45','1-46','1-47','1-34,36-39,43-44','1-40,43-45','1-41,43-46','1-47','1-48','1-49','1-49'];
+ const defeats=chart.map(s=>{const set=new Set();s.split(',').forEach(p=>{const v=p.split('-').map(Number);for(let n=v[0];n<=(v[1]||v[0]);n++)set.add(n)});return set});
+ const profile=(c,key)=>(score(c,key)-1)*7+score(c,'Fighting_Skills');
+ const profileLabel=(n,arr)=>label(Math.floor((n-1)/7)+1,arr)+' / '+label((n-1)%7+1,skillLabels);
+ const chartWin=(sp,dp)=>defeats[sp-1].has(dp);
+ const compare=(x,y,keys)=>{for(const k of keys){const xv=score(x,k),yv=score(y,k);if(xv!==yv)return {winner:xv>yv?'A':'B',key:k,a:xv,b:yv}}return {winner:'tie',key:'All tied',a:score(x,keys[0]),b:score(y,keys[0])}};
+ const energyWin=(x,y)=>(x===7&&y<7)||((x>=3&&x<=6)&&y===2)||(x===2&&y===1);
+ const as=score(a,'Strength'),ad=score(a,'Durability'),bs=score(b,'Strength'),bd=score(b,'Durability');
+ const ai=score(a,'Intelligence'),bi=score(b,'Intelligence'),asp=score(a,'Speed'),bsp=score(b,'Speed'),ae=score(a,'Energy_Projection'),be=score(b,'Energy_Projection');
+ const ap=profile(a,'Strength'),bp=profile(b,'Strength'),adp=profile(b,'Durability'),bdp=profile(a,'Durability');
+ const intel=compare(a,b,['Intelligence','Fighting_Skills','Strength','Durability']),speed=compare(a,b,['Speed','Strength','Fighting_Skills','Durability']);
+ const raw=[
+ {name:'Strength vs. Durability',adetail:label(as,strengthLabels)+' vs. '+label(bd,durabilityLabels),bdetail:label(bd,durabilityLabels)+' vs. '+label(as,strengthLabels),aw:as>bd,bw:bd>as},
+ {name:'Durability vs. Strength',adetail:label(ad,durabilityLabels)+' vs. '+label(bs,strengthLabels),bdetail:label(bs,strengthLabels)+' vs. '+label(ad,durabilityLabels),aw:ad>bs,bw:bs>ad},
+ {name:'Intelligence (Fighting Skills, Strength, Durability tiebreakers)',adetail:'INT '+ai+'; tiebreak: '+intel.key+' ('+intel.a+' vs. '+intel.b+')',bdetail:'INT '+bi+'; tiebreak: '+intel.key+' ('+intel.b+' vs. '+intel.a+')',aw:intel.winner==='A',bw:intel.winner==='B'},
+ {name:'Speed (Strength, Fighting Skills, Durability tiebreakers)',adetail:'SPD '+asp+'; tiebreak: '+speed.key+' ('+speed.a+' vs. '+speed.b+')',bdetail:'SPD '+bsp+'; tiebreak: '+speed.key+' ('+speed.b+' vs. '+speed.a+')',aw:speed.winner==='A',bw:speed.winner==='B'},
+ {name:'Energy Projection',adetail:'Energy Projection '+ae,bdetail:'Energy Projection '+be,aw:energyWin(ae,be),bw:energyWin(be,ae)},
+ {name:'Strength / Fighting Skills vs. Durability / Fighting Skills',adetail:profileLabel(ap,strengthLabels)+' vs. '+profileLabel(adp,durabilityLabels)+' (profiles '+ap+' vs. '+adp+'a)',bdetail:profileLabel(bp,strengthLabels)+' vs. '+profileLabel(bdp,durabilityLabels)+' (profiles '+bp+' vs. '+bdp+'a)',aw:chartWin(ap,adp),bw:chartWin(bp,bdp)}
+ ];
+ const pointsA=raw.reduce((n,x)=>n+(x.aw?1:0),0),pointsB=raw.reduce((n,x)=>n+(x.bw?1:0),0),totalA=total(a,'max'),totalB=total(b,'max');
+ const sortedA=STATS.map(x=>score(a,x.key)).sort((x,y)=>y-x),sortedB=STATS.map(x=>score(b,x.key)).sort((x,y)=>y-x);
+ const ties=[{label:'Total Power Grid',a:totalA,b:totalB},{label:'Highest attribute',a:sortedA[0],b:sortedB[0]},{label:'Second-highest attribute',a:sortedA[1],b:sortedB[1]},{label:'Third-highest attribute',a:sortedA[2],b:sortedB[2]}];
+ let winner=null,reason='';if(pointsA!==pointsB){winner=pointsA>pointsB?a:b;reason='comparison points'}else{for(const t of ties){if(t.a!==t.b){winner=t.a>t.b?a:b;reason=t.label;break}}}
+ let coin=null;if(!winner){coin=Math.random()<.5?'A':'B';winner=coin==='A'?a:b;reason='coin flip'}
+ const isA=winner===a;$('fightTestPreview1').classList.toggle('winner',isA);$('fightTestPreview2').classList.toggle('winner',!isA);
+ const outcome=pointsA===pointsB?safe(displayName(winner))+' defeats '+safe(displayName(isA?b:a))+' through tie breaker':safe(displayName(winner))+' defeats '+safe(displayName(isA?b:a))+' '+Math.max(pointsA,pointsB)+' - '+Math.min(pointsA,pointsB);
+ const rows=raw.map((x,i)=>'<tr><td>'+(i+1)+'</td><td><strong>'+safe(x.name)+'</strong></td><td>'+safe(x.adetail)+'</td><td>'+safe(x.bdetail)+'</td><td class="'+(x.aw?'point':'no-point')+'">'+(x.aw?'✓ +1':'— 0')+'</td><td class="'+(x.bw?'point':'no-point')+'">'+(x.bw?'✓ +1':'— 0')+'</td></tr>').join('');
+ const tieHtml=pointsA===pointsB?'<div class="fight-work"><h3>Overall tiebreakers</h3><div class="fight-tiebreak-card fight-tiebreak-summary"><ol class="fight-tiebreak-steps">'+ties.map((t,i)=>'<li><strong>'+(i+1)+'. '+safe(t.label)+(reason===t.label?' — decisive':'')+':</strong> '+safe(displayName(a))+' '+t.a+' · '+safe(displayName(b))+' '+t.b+(reason===t.label?' — '+safe(displayName(winner))+' wins':'')+'</li>').join('')+'</ol>'+(coin?'<p class="fight-method">All numeric tiebreakers were tied. Coin flip selected '+safe(displayName(winner))+'.</p>':'')+'</div></div>':'';
+ $('fightTestResults').classList.remove('hidden');
+ $('fightTestResults').innerHTML='<div class="fight-verdict"><h3 class="fight-winner-announcement">'+outcome+'</h3></div><details class="panel fight-details"><summary>Fight Test Details</summary><div class="fight-work"><h3>Six comparisons</h3><p>Each comparison is worth one point. Attribute ranges use maximum recorded ratings. Intelligence and Speed use their ordered tiebreakers. Comparison six uses the supplied 49 × 49 profile chart.</p><div class="fight-table-wrap"><table class="fight-table"><thead><tr><th>#</th><th>Comparison</th><th>'+safe(displayName(a))+'</th><th>'+safe(displayName(b))+'</th><th>'+safe(displayName(a))+' point</th><th>'+safe(displayName(b))+' point</th></tr></thead><tbody>'+rows+'</tbody></table></div><div class="fight-side-grid"><div class="fight-side"><h4>'+safe(displayName(a))+'</h4><p class="fight-side-score">'+pointsA+' / 6 points</p></div><div class="fight-side"><h4>'+safe(displayName(b))+'</h4><p class="fight-side-score">'+pointsB+' / 6 points</p></div></div></div>'+tieHtml+'<p class="fight-method">If the six comparison points tie, the existing overall tiebreakers apply: total Power Grid, then highest, second-highest, and third-highest attribute; a coin flip resolves a complete tie. The chart is checked in each direction against the exact supplied profile rows.</p></details>';
+}
 function switchTab(tab){document.querySelectorAll('nav button[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===tab));$('nav').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('nav button[data-tab]').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
 $('navToggle').addEventListener('click',()=>$('nav').classList.toggle('open'));
@@ -547,6 +656,13 @@ $('navToggle').addEventListener('click',()=>$('nav').classList.toggle('open'));
  $('fightCharacter'+side).addEventListener('change',()=>{const name=$('fightCharacter'+side).value;if(name)chooseFightCharacter(side,name);else{$('fightPreview'+side).innerHTML='<div class="fight-preview-placeholder">Select a character to see their portrait.</div>';updateFightButton();$('fightResults').classList.add('hidden')}});
 });
 document.addEventListener('click',event=>{['1','2'].forEach(side=>{if(!$('fightPanel'+side).parentElement.contains(event.target))openFightCombo(side,false)})});$('fightButton').addEventListener('click',fightResult);$('fight616Only').addEventListener('click',()=>{const button=$('fight616Only'),active=button.getAttribute('aria-pressed')!=='true';button.setAttribute('aria-pressed',String(active));button.classList.toggle('primary',active);fightOptions();$('fightResults').classList.add('hidden')});
+['1','2'].forEach(side=>{
+ $('fightTestTrigger'+side).addEventListener('click',()=>openFightCombo(side,$('fightTestPanel'+side).classList.contains('hidden')));
+ $('fightTestComboSearch'+side).addEventListener('input',()=>renderFightCombo(side));
+ $('fightTestComboOptions'+side).addEventListener('click',event=>{const option=event.target.closest('[data-fight-combo-select]');if(!option)return;const select=$('fightTestCharacter'+side);select.value=option.dataset.character;select.dispatchEvent(new Event('change',{bubbles:true}));openFightCombo(side,false)});
+ $('fightTestCharacter'+side).addEventListener('change',()=>{const name=$('fightTestCharacter'+side).value;if(name)chooseFightCharacter(side,name);else{$('fightTestPreview'+side).innerHTML='<div class="fight-preview-placeholder">Select a character to see their portrait.</div>';updateFightButton();$('fightTestResults').classList.add('hidden')}});
+});
+document.addEventListener('click',event=>{['1','2'].forEach(side=>{if(!$('fightTestPanel'+side).parentElement.contains(event.target))openFightCombo(side,false)})});$('fightTestButton').addEventListener('click',fightTestResult);$('fightTest616Only').addEventListener('click',()=>{const button=$('fightTest616Only'),active=button.getAttribute('aria-pressed')!=='true';button.setAttribute('aria-pressed',String(active));button.classList.toggle('primary',active);fightTestOptions();$('fightTestResults').classList.add('hidden')});
 $('discoverTotalMode').addEventListener('click',updateTotalMode);$('compareTotalMode').addEventListener('click',updateTotalMode);$('clearKept').addEventListener('click',clearKept);saveKept();let searchDebounce; $('search').addEventListener('input',()=>{clearTimeout(searchDebounce);searchDebounce=setTimeout(applySearch,90)});$('sort').addEventListener('change',applySearch);$('earth616Only').addEventListener('click',()=>{const button=$('earth616Only'),active=button.getAttribute('aria-pressed')!=='true';button.setAttribute('aria-pressed',String(active));button.classList.toggle('primary',active);applySearch()});
 $('prevPage').addEventListener('click',()=>{if(page>1){page--;renderCards();window.scrollTo({top:$('discover').offsetTop-80,behavior:'smooth'})}});
 $('nextPage').addEventListener('click',()=>{if(page<Math.ceil(filtered.length/PAGE_SIZE)){page++;renderCards();window.scrollTo({top:$('discover').offsetTop-80,behavior:'smooth'})}});
