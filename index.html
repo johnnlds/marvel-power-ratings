@@ -538,7 +538,7 @@ function fightTestOpenFightCombo(side,open){
  panel.classList.toggle('hidden',!open);trigger.setAttribute('aria-expanded',String(open));
  if(open){$('fightTestComboSearch'+side).value='';fightTestRenderFightCombo(side);$('fightTestComboSearch'+side).focus()}
 }
-function renderFightSuggestions(side){
+function fightTestRenderFightSuggestions(side){
  const input=$('fightSearch'+side),box=$('fightSuggestions'+side),query=input.value.trim().toLowerCase();
  if(!query){box.classList.add('hidden');box.innerHTML='';return}
  const normalizedQuery=normalizeName(query),matches=[];
