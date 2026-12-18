@@ -612,7 +612,7 @@ function fightTestDraw(exclude=[]){
  return picked;
 }
 function fightTestStartPair(){
- fightTestCarry=null;fightTestCarryWins=0;
+ fightTestBusy=false;fightTestCarry=null;fightTestCarryWins=0;
  const a=fightTestDraw(),b=fightTestDraw(a?[a.name]:[]);
  if(!a||!b){$('fightTestCards').innerHTML='<p class="fight-guess-loading">Unable to draw two characters.</p>';return}
  fightTestCurrent=[a,b];fightTestRenderPair();
