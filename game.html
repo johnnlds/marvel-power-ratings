@@ -61,7 +61,7 @@ async function loadPic(c,forceGallery=false){
    const candidates=list.filter(x=>!/(logo|wordmark|icon|symbol|banner|header|cover|comic|issue|map|flag|team.?logo)/i.test(x.title));
    candidates.sort((a,b)=>{const score=x=>words.reduce((n,w)=>n+(x.title.toLowerCase().includes(w)?3:0),0);return score(b)-score(a)});
    const batch=candidates.slice(0,30);
-   if(batch.length){const info=await api({prop:'imageinfo',iiprop:'url',iiurlwidth:'1000',titles:batch.map(x=>x.title).join('|')});const images=Object.values(info?.query?.pages||{}).map(p=>p.imageinfo?.[0]).filter(Boolean);const scored=images.map(image=>({image,score:words.reduce((n,w)=>n+(image.title?.toLowerCase().includes(w)?3:0),0)})).sort((a,b)=>b.score-a.score);const best=scored.find(x=>usable(x.image.thumburl||x.image.url));url=best?.image.thumburl||best?.image.url||''}
+   if(batch.length){const info=await api({prop:'imageinfo',iiprop:'url',iiurlwidth:'1000',titles:batch.map(x=>x.title).join('|')});const images=Object.values(info?.query?.pages||{}).map(p=>({image:p.imageinfo?.[0],title:p.title||''})).filter(x=>x.image);const scored=images.map(item=>({image:item.image,score:words.reduce((n,w)=>n+(item.title.toLowerCase().includes(w)?3:0),0)})).sort((a,b)=>b.score-a.score);const best=scored.find(x=>usable(x.image.thumburl||x.image.url));url=best?.image.thumburl||best?.image.url||''}
   }
   if(usable(url)){pics.set(c.name,url);return url}
   return '';
