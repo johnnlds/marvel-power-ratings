@@ -598,6 +598,7 @@ function fightTestGameWinner(a,b){
  return Math.random()<.5?'A':'B';
 }
 function fightTestBreakdown(a,b,winner){
+ const label=c=>currentAliasFor(c)||baseName(c.name);
  const v=(c,k)=>Number(c['max '+k]||0),total=c=>STATS.reduce((sum,st)=>sum+v(c,st.key),0);
  const combatStat=(c,k)=>v(c,k)+(v(c,'Energy_Projection')===7&&['Strength','Durability','Speed'].includes(k)?Math.min(2,7-v(c,k)):0);
  const combatProf=(c,k)=>(combatStat(c,k)-1)*7+v(c,'Fighting_Skills');
@@ -606,9 +607,9 @@ function fightTestBreakdown(a,b,winner){
  const add=(label,pa,pb,detail)=>{scores.A+=pa;scores.B+=pb;rows.push({label,pa,pb,detail})};
  const as=combatStat(a,'Strength'),ad=combatStat(a,'Durability'),bs=combatStat(b,'Strength'),bd=combatStat(b,'Durability');
  const sA=as>=bd?award(as-bd):0,sB=bs>=ad?award(bs-ad):0;
- add('Strength vs. Durability',sA,sB,a.name+': Strength '+as+' vs. '+b.name+': Durability '+bd+'; '+b.name+': Strength '+bs+' vs. '+a.name+': Durability '+ad+'. Each side is scored independently.');
+ add('Strength vs. Durability',sA,sB,label(a)+': Strength '+as+' vs. '+label(b)+': Durability '+bd+'; '+label(b)+': Strength '+bs+' vs. '+label(a)+': Durability '+ad+'. Each side is scored independently.');
  const dA=ad>bs?award(ad-bs):0,dB=bd>as?award(bd-as):0;
- add('Durability vs. Strength',dA,dB,a.name+': Durability '+ad+' vs. '+b.name+': Strength '+bs+'; '+b.name+': Durability '+bd+' vs. '+a.name+': Strength '+as+'. Each side is scored independently.');
+ add('Durability vs. Strength',dA,dB,label(a)+': Durability '+ad+' vs. '+label(b)+': Strength '+bs+'; '+label(b)+': Durability '+bd+' vs. '+label(a)+': Strength '+as+'. Each side is scored independently.');
  const intel=compare(a,b,['Intelligence','Fighting_Skills','Strength','Durability']),ai=combatStat(a,'Intelligence'),bi=combatStat(b,'Intelligence');
  add('Intelligence',intel.side==='A'?(ai===bi?1:award(ai-bi)):0,intel.side==='B'?(ai===bi?1:award(bi-ai)):0,'Intelligence '+ai+'–'+bi+(ai===bi?'; tied, so compare Fighting Skills, then Strength, then Durability':'; higher Intelligence wins'));
  const speed=compare(a,b,['Speed','Strength','Fighting_Skills','Durability']),av=combatStat(a,'Speed'),bv=combatStat(b,'Speed');
@@ -618,8 +619,8 @@ function fightTestBreakdown(a,b,winner){
  add('Energy Projection',ew==='A'?ep:0,ew==='B'?ep:0,'Energy Projection '+ae+'–'+be+'; '+ed);
  const ca=fightTestDefeats[combatProf(a,'Strength')-1]?.has(combatProf(b,'Durability')),cb=fightTestDefeats[combatProf(b,'Strength')-1]?.has(combatProf(a,'Durability'));
  const pa=ca?(as>=bd+2&&v(a,'Fighting_Skills')>v(b,'Fighting_Skills')?2:1):0,pb=cb?(bs>=ad+2&&v(b,'Fighting_Skills')>v(a,'Fighting_Skills')?2:1):0;
- add('Strength / Durability matchup chart',pa,pb,pa||pb?'Chart result: '+a.name+' earns '+pa+'; '+b.name+' earns '+pb+' point(s).':'Neither character wins a matchup in the chart.');
- const scoreLine='Matchup points: '+a.name+' '+scores.A+' – '+scores.B+' '+b.name;
+ add('Strength / Durability matchup chart',pa,pb,pa||pb?'Chart result: '+label(a)+' earns '+pa+'; '+label(b)+' earns '+pb+' point(s).':'Neither character wins a matchup in the chart.');
+ const scoreLine='Matchup points: '+label(a)+' '+scores.A+' – '+scores.B+' '+label(b);
  let tieText='';
  if(scores.A===scores.B){
   const x=STATS.map(st=>combatStat(a,st.key)).sort((m,n)=>n-m),y=STATS.map(st=>combatStat(b,st.key)).sort((m,n)=>n-m);
@@ -628,7 +629,7 @@ function fightTestBreakdown(a,b,winner){
   tieText=decided?'Tiebreaker: '+decided[0]+' ('+decided[1]+'–'+decided[2]+') decides the winner.':'All numeric tiebreakers tied; the game used its random final tie-break.';
  }
  const statMarkup=(c)=>'<section class="fight-test-attribute-side"><h3>'+safe(displayName(c))+'</h3><table><tbody>'+STATS.map(st=>'<tr><th>'+safe(st.label)+'</th><td>'+v(c,st.key)+'</td></tr>').join('')+'<tr class="fight-test-attribute-total"><th>Total Power</th><td>'+total(c)+' / 42</td></tr></tbody></table></section>';
- const more=rows.map(r=>{const aWon=r.pa>0,bWon=r.pb>0;const result=aWon&&bWon?'Both score: '+r.pa+' / '+r.pb:aWon?a.name+' · +'+r.pa:bWon?b.name+' · +'+r.pb:'No points';const cls=aWon&&winner===a||bWon&&winner===b?'breakdown-win':aWon||bWon?'breakdown-loss':'';return '<div class="breakdown-row"><span>'+safe(r.label)+'</span><span class="breakdown-result '+cls+'">'+safe(result)+'</span><span class="breakdown-detail">'+safe(r.detail)+'</span></div>'}).join('')+'<div class="breakdown-row breakdown-total"><span>'+safe(scoreLine)+'</span><span class="breakdown-result">'+(winner===a?'Winner: '+safe(a.name):'Winner: '+safe(b.name))+'</span></div>'+(tieText?'<p class="breakdown-detail">'+safe(tieText)+'</p>':'');
+ const more=rows.map(r=>{const aWon=r.pa>0,bWon=r.pb>0;const result=aWon&&bWon?'Both score: '+r.pa+' / '+r.pb:aWon?label(a)+' · +'+r.pa:bWon?label(b)+' · +'+r.pb:'No points';const cls=aWon&&winner===a||bWon&&winner===b?'breakdown-win':aWon||bWon?'breakdown-loss':'';return '<div class="breakdown-row"><span>'+safe(r.label)+'</span><span class="breakdown-result '+cls+'">'+safe(result)+'</span><span class="breakdown-detail">'+safe(r.detail)+'</span></div>'}).join('')+'<div class="breakdown-row breakdown-total"><span>'+safe(scoreLine)+'</span><span class="breakdown-result">'+(winner===a?'Winner: '+safe(label(a)):'Winner: '+safe(label(b)))+'</span></div>'+(tieText?'<p class="breakdown-detail">'+safe(tieText)+'</p>':'');
  return '<div class="fight-test-attribute-grid">'+statMarkup(a)+statMarkup(b)+'</div><button type="button" class="btn fight-test-more-button" id="fightTestMoreInfo" aria-expanded="false">More info</button><div class="fight-test-more-info hidden" id="fightTestMoreInfoPanel"><h3>How matchups are determined</h3>'+more+'<p class="breakdown-detail">Each matchup checks six scoring categories. Strength vs. Durability and Durability vs. Strength are scored independently, so both characters can earn points in the same category. A 1–2 point advantage earns 1 point; a 3+ point advantage earns 2. Energy Projection has special rules for ratings 7 and 5–6 vs. 1–2. The Strength/Durability chart is also checked.</p>'+(tieText?'<p class="breakdown-detail">'+safe(tieText)+'</p>':'')+'</div>';
 }
 async function initFightTestPool(){
