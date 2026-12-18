@@ -635,7 +635,7 @@ async function initFightTestPool(){
  const urls=['https://raw.githubusercontent.com/Johnnlds/marvel-power-ratings/main/proposed-popular-600.csv','./proposed-popular-600.csv'];let csv='';
  for(const url of urls){try{const response=await fetch(url,{cache:'no-store'});if(response.ok){csv=await response.text();if(csv.trim())break}}catch(e){}}
  if(!csv)throw new Error('Could not load the game character list.');
- const names=new Set(csv.split(/\r?\n/).slice(1).map(line=>{const m=line.match(/^\d+,"((?:[^"]|"")*)"/);return m?m[1].replace(/""/g,'"'):''}).filter(Boolean));
+ const names=new Set(csv.split(/\r?\n/).slice(1).map(line=>{const m=line.match(/^\d+,(?:"((?:[^"]|"")*)"|([^,]*))(?:,|$)/);return m?(m[1]??m[2]).replace(/""/g,'"').trim():''}).filter(Boolean));
  fightTestPool=characters.filter(c=>names.has(c.name)&&/\(Earth-616\)\s*$/.test(c.name)&&STATS.every(st=>val(c,st.key,'max')>=1&&val(c,st.key,'max')<=7));
  if(fightTestPool.length<3)throw new Error('Not enough eligible Earth-616 characters in the game pool.');
 }
