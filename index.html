@@ -319,7 +319,7 @@ function sourceAliasInfo(c){if(sourceAliasCache.has(c.name))return sourceAliasCa
 const cleanAliasText=value=>String(value||'').replace(/\[[^\]]*\]/g,' ').replace(/\s+/g,' ').trim();
 function characterAliasTerms(c){const source=sourceAliasInfo(c),info=infoFor(c);const raw=[source?.currentAlias||info?.currentAlias||'',...(source?.formerAliases||[]),...(info?.aliases||[])];const parts=raw.join(' ').split(/\b(Impersonations|Other Aliases|Codenames|Editorial Names|Nicknames|Titles and Ranks)\s*:/gi);const out=[];let inImpersonations=false;for(let i=0;i<parts.length;i++){if(i%2===1){inImpersonations=parts[i].toLowerCase()==='impersonations';continue}if(!inImpersonations){const clean=cleanAliasText(parts[i]);if(clean&&!out.some(x=>normalizeName(x)===normalizeName(clean)))out.push(clean)}}return out}
 const searchCache=new Map();const searchText=c=>{if(searchCache.has(c.name))return searchCache.get(c.name);const source=sourceAliasInfo(c),info=infoFor(c);let sourceTitle='';try{sourceTitle=decodeURIComponent(new URL(c.url).pathname.split('/wiki/')[1]||'').replace(/_/g,' ')}catch{}const normalizedNames=[normalizeName(c.name),normalizeName(baseName(c.name)),normalizeName(sourceTitle)];const matchedEntries=CHARACTER_INFO.filter(entry=>[entry.key,...(entry.aliases||[])].some(alias=>{const a=normalizeName(alias);return a&&normalizedNames.some(n=>n===a||n.includes(a)||a.includes(n))}));const result=[c.name,baseName(c.name),sourceTitle,info?.key||'',...characterAliasTerms(c),...matchedEntries.flatMap(entry=>[entry.key,...(entry.aliases||[])])].join(' ').toLowerCase();searchCache.set(c.name,result);return result};
-async function loadAliasIndex(){try{const response=await fetch('./alias-index.json',{cache:'no-cache'});if(!response.ok)throw new Error('Alias index unavailable');const payload=await response.json();const entries=payload?.aliases||{};Object.keys(aliasIndex).forEach(k=>delete aliasIndex[k]);Object.assign(aliasIndex,entries);rebuildAliasNameIndex();searchCache.clear();displayNameCache.clear();characters.forEach(c=>searchText(c));fightOptions();fightTestOptions();applySearch();renderCompare();if($('compareSearch').value.trim())renderCompareSuggestions();if(activeCharacter){renderIndexedAliases(activeCharacter);$('profileName').textContent=displayName(activeCharacter)}console.info('Loaded source aliases for',Object.keys(aliasIndex).length,'characters')}catch(err){console.warn('Could not load the full alias index; curated aliases remain searchable.',err)}}
+async function loadAliasIndex(){try{const response=await fetch('./alias-index.json',{cache:'no-cache'});if(!response.ok)throw new Error('Alias index unavailable');const payload=await response.json();const entries=payload?.aliases||{};Object.keys(aliasIndex).forEach(k=>delete aliasIndex[k]);Object.assign(aliasIndex,entries);rebuildAliasNameIndex();searchCache.clear();displayNameCache.clear();characters.forEach(c=>searchText(c));fightOptions();applySearch();renderCompare();if($('compareSearch').value.trim())renderCompareSuggestions();if(activeCharacter){renderIndexedAliases(activeCharacter);$('profileName').textContent=displayName(activeCharacter)}console.info('Loaded source aliases for',Object.keys(aliasIndex).length,'characters')}catch(err){console.warn('Could not load the full alias index; curated aliases remain searchable.',err)}}
 function renderIndexedAliases(c){const source=sourceAliasInfo(c);if(!source)return false;const info=infoFor(c);$('profileRealName').textContent=baseName(c.name);$('profileName').textContent=displayName(c);$('profileCurrentAlias').textContent=source.currentAlias||info?.currentAlias||'No current alias listed on source page.';$('profileAliases').textContent=[...(source.formerAliases||[]),...(info?.aliases||[])].filter((value,i,all)=>value&&all.findIndex(other=>normalizeName(other)===normalizeName(value))===i).join(', ')||'No former aliases listed on source page.';return true}
 const universe=n=>(String(n||'').match(/\((Earth-[^)]+)\)\s*$/)||[])[1]||'Universe unspecified';
 const currentAliasFor=c=>cleanAliasText(sourceAliasInfo(c)?.currentAlias||infoFor(c)?.currentAlias||'');
@@ -539,67 +539,6 @@ async function loadFightPortrait(c,side){
  }catch(e){fightImageCache.set(c.name,'');if($('fightCharacter'+side).value===token)preview.innerHTML=`<strong>${safe(displayName(c))}</strong><div class="fight-preview-placeholder">Portrait unavailable.</div>`;console.warn('Fight portrait lookup failed',c.name,e)}
 }
 function updateFightButton(){const a=$('fightCharacter1').value,b=$('fightCharacter2').value;$('fightButton').disabled=!a||!b||a===b;$('fightHint').textContent=a&&b&&a===b?'Choose two different characters.':a&&b?'Ready to fight.':'Select two different characters.'}
-const fightTestImageCache=new Map();
-const fightTest616Active=()=> $('fightTest616Only').getAttribute('aria-pressed')==='true';
-const fightTestAvailableCharacters=()=>fightTest616Active()?characters.filter(c=>universe(c.name)==='Earth-616'):characters;
-function fightTestOptions(){
- const options=fightTestAvailableCharacters().slice().sort((a,b)=>displayName(a).localeCompare(displayName(b))||a.name.localeCompare(b.name));
- ['fightTestCharacter1','fightTestCharacter2'].forEach((id,index)=>{const select=$(id),previous=select.value;select.innerHTML='<option value="">Choose a character…</option>'+options.map(c=>`<option value="${safe(c.name)}">${safe(displayName(c))} · ${safe(universe(c.name))}</option>`).join('');if(previous&&options.some(c=>c.name===previous))select.value=previous;else if(previous){select.value='';$('fightTestPreview'+(index+1)).innerHTML='<div class="fight-preview-placeholder">Select a character to see their portrait.</div>'}});
- ['1','2'].forEach(side=>{const selected=$('fightTestCharacter'+side).value,c=characters.find(x=>x.name===selected);$('fightTestTrigger'+side).textContent=c?displayName(c)+' · '+universe(c.name):'Choose a character…';if(!$('fightTestPanel'+side).classList.contains('hidden'))fightTestRenderFightCombo(side)});
- fightTestUpdateFightButton();
-}
-function fightTestRenderFightCombo(side){
- const query=$('fightTestComboSearch'+side).value.trim(),normalized=normalizeName(query);
- let options=fightTestAvailableCharacters().slice();
- if(query)options=options.filter(c=>{const haystack=searchText(c);return haystack.toLowerCase().includes(query.toLowerCase())||normalizeName(haystack).includes(normalized)});
- if(query)options.sort((a,b)=>{const relevance=searchRelevance(a,query)-searchRelevance(b,query);return relevance||displayName(a).localeCompare(displayName(b))});
- $('fightTestComboOptions'+side).innerHTML=options.length?options.map(c=>'<button type="button" class="fight-combo-option" data-fight-combo-select="'+side+'" data-character="'+safe(c.name)+'">'+safe(displayName(c))+'<small>'+safe(universe(c.name))+'</small></button>').join(''):'<div class="fight-combo-empty">No matching characters.</div>';
-}
-function fightTestOpenFightCombo(side,open){
- const panel=$('fightTestPanel'+side),trigger=$('fightTestTrigger'+side);
- panel.classList.toggle('hidden',!open);trigger.setAttribute('aria-expanded',String(open));
- if(open){$('fightTestComboSearch'+side).value='';fightTestRenderFightCombo(side);$('fightTestComboSearch'+side).focus()}
-}
-function fightTestRenderFightSuggestions(side){
- const input=$('fightSearch'+side),box=$('fightSuggestions'+side),query=input.value.trim().toLowerCase();
- if(!query){box.classList.add('hidden');box.innerHTML='';return}
- const normalizedQuery=normalizeName(query),matches=[];
- for(const c of fightTestAvailableCharacters()){
-  const haystack=searchText(c);
-  if(haystack.includes(query)||normalizeName(haystack).includes(normalizedQuery))matches.push(c);
- }
- matches.sort((a,b)=>{const relevance=searchRelevance(a,query)-searchRelevance(b,query);return relevance||displayName(a).localeCompare(displayName(b))||a.name.localeCompare(b.name)});
- const ranked=matches.slice(0,30);
- box.innerHTML=ranked.length?ranked.map(c=>`<button type="button" class="fight-suggestion" data-fight-select="${side}" data-character="${safe(c.name)}">${safe(displayName(c))}<small>${safe(universe(c.name))}</small></button>`).join(''):'<div class="compare-no-results">No characters found.</div>';
- box.classList.remove('hidden');
-}
-function fightTestChooseFightCharacter(side,name){
- const c=characters.find(x=>x.name===name);if(!c)return;
- $('fightTestPreview1').classList.remove('winner');$('fightTestPreview2').classList.remove('winner');
- $('fightTestCharacter'+side).value=c.name;
- const preview=$('fightTestPreview'+side);
- preview.innerHTML=`<strong>${safe(displayName(c))}</strong><div class="fight-image-status">Loading portrait…</div>`;
- fightTestLoadFightPortrait(c,side);fightTestUpdateFightButton();
- $('fightTestResults').classList.add('hidden');
-}
-async function fightTestLoadFightPortrait(c,side){
- const preview=$('fightTestPreview'+side),token=c.name;
- const show=url=>{if($('fightTestCharacter'+side).value!==token)return;preview.innerHTML=`<strong>${safe(displayName(c))}</strong><img alt="${safe(displayName(c))}" referrerpolicy="no-referrer">`;const img=preview.querySelector('img');img.src=url;img.onerror=()=>{if($('fightTestCharacter'+side).value===token)preview.innerHTML=`<strong>${safe(displayName(c))}</strong><div class="fight-preview-placeholder">Portrait unavailable.</div>`}};
- if(fightTestImageCache.has(c.name)){const url=fightTestImageCache.get(c.name);if(url)show(url);else preview.innerHTML=`<strong>${safe(displayName(c))}</strong><div class="fight-preview-placeholder">Portrait unavailable.</div>`;return}
- try{
-  const pagePath=new URL(c.url).pathname.split('/wiki/')[1];if(!pagePath)throw new Error('No source page');
-  let title=decodeURIComponent(pagePath.replace(/_/g,' '));if(normalizeName(title)==='frankcastleearth616')title='Francis Castle (Earth-616)';let url='';
-  if(normalizeName(title)==='danielrandearth616')url='https://static.wikia.nocookie.net/marveldatabase/images/6/6d/Deadly_Hands_of_K%27un-Lun_Vol_1_1_Undead_Iron_Fist_Variant_Textless.jpg/revision/latest?cb=20260529163019';
-  else{
-   const api='https://marvel.fandom.com/api.php?'+new URLSearchParams({action:'query',prop:'pageimages',piprop:'thumbnail|original',pithumbsize:'1000',pilicense:'any',titles:title,redirects:'1',format:'json',origin:'*'});
-   const response=await fetch(api);if(!response.ok)throw new Error('Image request failed');
-   const data=await response.json(),page=Object.values(data?.query?.pages||{})[0];url=page?.original?.source||page?.thumbnail?.source||'';
-   if(/no[_-]?image|missing[_-]?image|placeholder|default[_-]?avatar/i.test(url))url='';
-  }
-  fightTestImageCache.set(c.name,url);if(url)show(url);else if($('fightTestCharacter'+side).value===token)preview.innerHTML=`<strong>${safe(displayName(c))}</strong><div class="fight-preview-placeholder">Portrait unavailable.</div>`;
- }catch(e){fightTestImageCache.set(c.name,'');if($('fightTestCharacter'+side).value===token)preview.innerHTML=`<strong>${safe(displayName(c))}</strong><div class="fight-preview-placeholder">Portrait unavailable.</div>`;console.warn('Fight portrait lookup failed',c.name,e)}
-}
-function fightTestUpdateFightButton(){const a=$('fightTestCharacter1').value,b=$('fightTestCharacter2').value;$('fightTestButton').disabled=!a||!b||a===b;$('fightTestHint').textContent=a&&b&&a===b?'Choose two different characters.':a&&b?'Ready to fight.':'Select two different characters.'}
 function fightResult(){
  const a=characters.find(c=>c.name===$('fightCharacter1').value),b=characters.find(c=>c.name===$('fightCharacter2').value);
  if(!a||!b||a===b)return;
