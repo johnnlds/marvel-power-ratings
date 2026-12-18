@@ -657,7 +657,7 @@ function fightTestRenderPair(){
  $('fightTestScore').textContent='Score: '+fightTestScore;$('fightTestHint').textContent='Which character wins?';
  fightTestCurrent.forEach(c=>fightTestLoadPortrait(c));
 }
-async async function fightTestLoadPortrait(c,forceGallery=false){
+async function fightTestLoadPortrait(c,forceGallery=false){
  const card=Array.from($('fightTestCards').querySelectorAll('.fight-guess-card')).find(el=>el.querySelector('img')?.dataset.fightPortrait===c.name);
  if(!card)return '';const img=card.querySelector('img');
  const set=url=>{if(url&&img.isConnected){img.referrerPolicy='no-referrer';img.src=url;img.onerror=async()=>{if(!img.isConnected)return;if(!img.dataset.galleryFallback){img.dataset.galleryFallback='1';const fallback=await fightTestLoadPortrait(c,true);if(fallback&&fallback!==url&&img.isConnected){img.src=fallback;return}}img.alt='Portrait unavailable';img.removeAttribute('src')}}};
