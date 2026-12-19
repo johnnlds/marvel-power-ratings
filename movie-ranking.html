@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101014">
+<title>Movie Ranking | Marvel Power Grids</title>
+<style>
+:root{--bg:#0d0d11;--panel:#19191f;--line:#383842;--muted:#aaaab5;--red:#ed1d24;--red2:#ff555b;--text:#f5f5f7}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 85% -10%,#42151b 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select{font:inherit}
+header{position:sticky;top:0;z-index:5;background:#101014ed;border-bottom:1px solid #292930;backdrop-filter:blur(18px)}
+.wrap{max-width:1240px;margin:auto;padding:0 22px}
+.top{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{color:#fff;text-decoration:none;font-size:20px;font-weight:950;letter-spacing:-.5px;white-space:nowrap}
+.brand span{color:var(--red2)}
+nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+nav a{color:#bbb;padding:9px 11px;text-decoration:none;border-radius:8px;font-weight:750;font-size:13px}
+nav a:hover,nav a.active{background:#302024;color:white}
+main{padding:38px 0 70px}
+.eyebrow{color:var(--red2);text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:900}
+h1{font-size:clamp(38px,6vw,58px);line-height:1;letter-spacing:-2px;margin:10px 0 12px;font-weight:1000}
+.intro{color:#b8b8c3;max-width:720px;margin:0 0 24px}
+.panel{background:linear-gradient(145deg,#1b1b22,#141419);border:1px solid #303039;border-radius:17px;padding:20px}
+.add-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,.7fr) auto;gap:10px;margin-bottom:20px}
+input,select{width:100%;min-width:0;min-height:44px;padding:10px 13px;background:#19191f;border:1px solid #41414c;border-radius:9px;color:white;outline:none}
+input:focus,select:focus{border-color:var(--red);box-shadow:0 0 0 3px #ed1d2420}
+.btn{border:0;border-radius:9px;padding:10px 17px;background:var(--red);color:white;font-weight:850;cursor:pointer}
+.btn:hover{background:#ff343b}
+.chart-shell{display:grid;grid-template-columns:82px minmax(0,1fr);grid-template-rows:minmax(440px,62vh) auto;gap:0 12px}
+.y-axis{grid-column:1;grid-row:1;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:5px 0 8px;text-align:center;color:#e5e5eb;font-weight:900;font-size:12px;letter-spacing:.3px}
+.y-axis span{max-width:78px;line-height:1.25}
+.chart{grid-column:2;grid-row:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;border:2px solid #77717b;border-radius:12px;overflow:hidden;background:#141419;min-width:0}
+.quadrant{padding:15px;min-width:0;min-height:0;display:flex;flex-direction:column;gap:10px;background:linear-gradient(145deg,#211e24,#17171d)}
+.quadrant:nth-child(2),.quadrant:nth-child(3){background:linear-gradient(145deg,#1b1b22,#141419)}
+.quadrant:nth-child(1),.quadrant:nth-child(2){border-bottom:1px solid #77717b}
+.quadrant:nth-child(1),.quadrant:nth-child(3){border-right:1px solid #77717b}
+.q-title{font-size:12px;line-height:1.3;text-transform:uppercase;letter-spacing:.8px;font-weight:950;color:#ff8589}
+.q-title small{display:block;color:#aaaab5;font-size:10px;letter-spacing:.4px;font-weight:750;margin-top:3px;text-transform:none}
+.movie-list{display:flex;align-content:flex-start;align-items:flex-start;gap:7px;flex-wrap:wrap;overflow:auto}
+.movie-chip{display:flex;align-items:center;gap:8px;max-width:100%;padding:7px 9px 7px 11px;background:#29252c;border:1px solid #55434a;border-radius:8px;color:#fff;font-size:13px;font-weight:750;overflow-wrap:anywhere}
+.movie-chip button{border:0;background:transparent;color:#c9bfc2;padding:0 2px;font-size:17px;line-height:1;cursor:pointer}
+.movie-chip button:hover{color:#ff777b}
+.empty{color:#747480;font-size:12px;font-style:italic}
+.x-axis{grid-column:2;grid-row:2;display:flex;justify-content:space-between;gap:12px;padding:12px 4px 0;color:#e5e5eb;font-size:12px;font-weight:900;letter-spacing:.3px}
+.axis-caption{grid-column:1;grid-row:2;color:#85858f;font-size:10px;text-transform:uppercase;letter-spacing:1px;align-self:start;padding-top:13px}
+.footer-note{color:#888894;font-size:12px;margin:16px 0 0}
+@media(max-width:700px){
+ .wrap{padding:0 13px}.top{align-items:flex-start;flex-direction:column;padding:13px 0;gap:8px}nav{gap:2px}nav a{padding:7px 8px;font-size:12px}
+ main{padding-top:27px}.panel{padding:12px}
+ .add-row{grid-template-columns:1fr 1fr}.add-row input{grid-column:1/-1}.add-row .btn{grid-column:1/-1}
+ .chart-shell{grid-template-columns:58px minmax(0,1fr);grid-template-rows:minmax(460px,65vh) auto;gap:0 7px}
+ .y-axis span{font-size:10px;max-width:55px}
+ .quadrant{padding:9px;gap:7px}.q-title{font-size:10px;letter-spacing:.4px}.q-title small{font-size:9px}
+ .movie-chip{font-size:11px;padding:6px 6px 6px 8px;gap:5px}
+ .x-axis{font-size:10px;padding-top:9px;gap:6px}
+ .axis-caption{font-size:8px;padding-top:10px}
+}
+@media(max-width:390px){.chart-shell{grid-template-columns:49px minmax(0,1fr);grid-template-rows:minmax(430px,64vh) auto}.quadrant{padding:7px}.q-title{font-size:9px}.y-axis span{font-size:9px}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+<a class="brand" href="index.html">MARVEL <span>POWER GRIDS</span></a>
+<nav><a href="index.html">Discover</a><a href="index.html#fightTest">Fight Test</a><a href="game.html">Gauntlet</a><a class="active" href="movie-ranking.html">Movie Ranking</a></nav>
+</div></header>
+<main class="wrap">
+<div class="eyebrow">Marvel movie tier chart</div>
+<h1>Movie Ranking</h1>
+<p class="intro">Rank each film on two separate dimensions: how good a movie it is, and how well it delivers the Marvel experience.</p>
+<section class="panel" aria-label="Movie ranking chart">
+<form class="add-row" id="addForm">
+<input id="movieTitle" type="text" maxlength="90" placeholder="Enter a movie title…" aria-label="Movie title" required>
+<select id="quadrantChoice" aria-label="Choose a quadrant">
+<option value="top-right">Film Masterpiece · Great Marvel Experience</option>
+<option value="top-left">Film Masterpiece · Bad Marvel Experience</option>
+<option value="bottom-right">Bad movie · Great Marvel Experience</option>
+<option value="bottom-left">Bad movie · Bad Marvel Experience</option>
+</select>
+<button class="btn" type="submit">Add movie</button>
+</form>
+<div class="chart-shell">
+<div class="y-axis"><span>FILM MASTERPIECE</span><span>BAD MOVIE</span></div>
+<div class="chart" id="chart">
+<section class="quadrant" data-quadrant="top-left" aria-label="Film masterpiece, bad Marvel experience">
+<div class="q-title">Film masterpiece<small>Bad Marvel Experience</small></div><div class="movie-list" id="list-top-left"><span class="empty">No movies yet</span></div>
+</section>
+<section class="quadrant" data-quadrant="top-right" aria-label="Film masterpiece, great Marvel experience">
+<div class="q-title">Film masterpiece<small>Great Marvel Experience</small></div><div class="movie-list" id="list-top-right"><span class="empty">No movies yet</span></div>
+</section>
+<section class="quadrant" data-quadrant="bottom-left" aria-label="Bad movie, bad Marvel experience">
+<div class="q-title">Bad movie<small>Bad Marvel Experience</small></div><div class="movie-list" id="list-bottom-left"><span class="empty">No movies yet</span></div>
+</section>
+<section class="quadrant" data-quadrant="bottom-right" aria-label="Bad movie, great Marvel experience">
+<div class="q-title">Bad movie<small>Great Marvel Experience</small></div><div class="movie-list" id="list-bottom-right"><span class="empty">No movies yet</span></div>
+</section>
+</div>
+<div class="axis-caption">Film quality</div>
+<div class="x-axis"><span>BAD MARVEL EXPERIENCE</span><span>GREAT MARVEL EXPERIENCE</span></div>
+</div>
+<p class="footer-note">Your rankings are saved in this browser on this device. Use the × on a title to remove it.</p>
+</section>
+</main>
+<script>
+(function(){
+const KEY='marvelPowerGridsMovieRankingV1';
+const labels={'top-left':'Film masterpiece · Bad Marvel Experience','top-right':'Film masterpiece · Great Marvel Experience','bottom-left':'Bad movie · Bad Marvel Experience','bottom-right':'Bad movie · Great Marvel Experience'};
+let movies=[];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function save(){try{localStorage.setItem(KEY,JSON.stringify(movies))}catch(e){console.warn('Could not save movie rankings',e)}}
+function render(){
+for(const q of Object.keys(labels)){
+const target=document.getElementById('list-'+q);
+const entries=movies.filter(m=>m.quadrant===q);
+target.innerHTML=entries.length?entries.map(m=>'<span class="movie-chip" title="'+esc(labels[q])+'">'+esc(m.title)+'<button type="button" data-remove="'+m.id+'" aria-label="Remove '+esc(m.title)+'" title="Remove movie">×</button></span>').join(''):'<span class="empty">No movies yet</span>';
+}
+}
+document.getElementById('addForm').addEventListener('submit',e=>{
+e.preventDefault();
+const input=document.getElementById('movieTitle');
+const title=input.value.trim();
+const quadrant=document.getElementById('quadrantChoice').value;
+if(!title)return;
+if(movies.some(m=>m.title.toLowerCase()===title.toLowerCase())){input.setCustomValidity('That movie is already on your chart.');input.reportValidity();input.addEventListener('input',()=>input.setCustomValidity(''),{once:true});return}
+movies.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),title,quadrant});
+save();render();input.value='';input.focus();
+});
+document.getElementById('chart').addEventListener('click',e=>{
+const button=e.target.closest('[data-remove]');
+if(!button)return;
+movies=movies.filter(m=>m.id!==button.dataset.remove);save();render();
+});
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(saved))movies=saved.filter(m=>m&&typeof m.title==='string'&&labels[m.quadrant]&&typeof m.id==='string')}catch(e){movies=[]}
+render();
+})();
+</script>
+</body>
+</html>
