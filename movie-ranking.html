@@ -179,7 +179,7 @@ const catalog=[
 ['fantastic-four','The Fantastic Four: First Steps','2025-07-25','The Fantastic Four: First Steps'],
 ['brand-new-day','Spider-Man: Brand New Day','2026-07-31','Spider-Man: Brand New Day'],
 ['doomsday','Avengers: Doomsday','2026-12-18','Avengers: Doomsday']
-];
+].map(([id,title,date,wiki])=>({id,title,date,wiki}));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function save(){try{localStorage.setItem(KEY,JSON.stringify(movies))}catch(e){console.warn('Could not save movie rankings',e)}}
 function render(){
