@@ -38,7 +38,7 @@ input:focus,select:focus{border-color:var(--red);box-shadow:0 0 0 3px #ed1d2420}
 #chartMovieLayer{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:visible}
 #chartMovieLayer .movie-poster{pointer-events:auto}
 .movie-poster{position:absolute;z-index:3;width:clamp(44px,5.25vw,67px);display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:5px;background:#24232a;border:1px solid #51434a;border-radius:7px;cursor:grab;user-select:none;touch-action:none;box-shadow:0 3px 9px #0008}
-.movie-poster img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:4px;background:linear-gradient(145deg,#3a2028,#17171d);pointer-events:none}
+.movie-poster img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:4px;background:linear-gradient(145deg,#3a2028,#17171d);pointer-events:none;filter:grayscale(1);opacity:.72}
 .movie-poster .poster-title{display:none}
 .movie-poster button{position:absolute;right:2px;top:2px;border:0;border-radius:50%;width:21px;height:21px;background:#17171de8;color:white;font-size:16px;line-height:1;cursor:pointer}
 .movie-poster.dragging{opacity:.35}
