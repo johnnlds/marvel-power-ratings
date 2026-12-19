@@ -29,10 +29,10 @@ input:focus,select:focus{border-color:var(--red);box-shadow:0 0 0 3px #ed1d2420}
 .btn{border:0;border-radius:9px;padding:10px 17px;background:var(--red);color:white;font-weight:850;cursor:pointer}
 .btn:hover{background:#ff343b}
 .mobile-nav{display:none}
-.chart-shell{display:grid;grid-template-columns:88px minmax(0,1fr);grid-template-rows:minmax(560px,72vh) auto;gap:0 14px}
-.y-axis{grid-column:1;grid-row:1;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:7px 0 9px;text-align:center;color:#e5e5eb;font-weight:900;font-size:13px;letter-spacing:.3px}
-.y-axis span{max-width:82px;line-height:1.25}
-.chart{grid-column:2;grid-row:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:#141419;min-width:0}
+.chart-shell{display:grid;grid-template-columns:minmax(140px,1fr) minmax(0,3.4fr) minmax(140px,1fr);grid-template-rows:auto minmax(560px,72vh) auto;gap:10px 14px}
+.y-axis{grid-column:2;grid-row:1;display:flex;justify-content:center;align-items:center;text-align:center;color:#e5e5eb;font-weight:950;font-size:15px;letter-spacing:.8px;padding:0 8px}
+.y-side{display:flex;align-items:center;justify-content:center;text-align:center;color:#e5e5eb;font-weight:950;font-size:14px;letter-spacing:.5px;line-height:1.3;padding:8px}.y-side.left{grid-column:1;grid-row:2}.y-side.right{grid-column:3;grid-row:2}
+.chart{grid-column:2;grid-row:2;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:#141419;min-width:0}
 .quadrant{padding:18px;min-width:0;min-height:0;display:flex;flex-direction:column;gap:12px;background:linear-gradient(145deg,#211e24,#17171d)}
 .quadrant:nth-child(2),.quadrant:nth-child(3){background:linear-gradient(145deg,#1b1b22,#141419)}
 .quadrant:nth-child(1),.quadrant:nth-child(2){border-bottom:1px solid var(--line)}
@@ -47,8 +47,8 @@ input:focus,select:focus{border-color:var(--red);box-shadow:0 0 0 3px #ed1d2420}
 .quadrant.drop-target{outline:2px dashed #ff777b;outline-offset:-5px;background:#34242a}
 .drag-ghost{position:fixed;z-index:1000;pointer-events:none;transform:translate(-50%,-50%);padding:9px 12px;border-radius:8px;background:#30252c;border:1px solid #ff8589;color:white;font-weight:800;box-shadow:0 8px 25px #000b}
 .empty{color:#747480;font-size:13px;font-style:italic}
-.x-axis{grid-column:2;grid-row:2;display:flex;justify-content:space-between;gap:12px;padding:12px 4px 0;color:#e5e5eb;font-size:13px;font-weight:900;letter-spacing:.3px}
-.axis-caption{grid-column:1;grid-row:2;color:#85858f;font-size:10px;text-transform:uppercase;letter-spacing:1px;align-self:start;padding-top:13px}
+.x-axis{grid-column:2;grid-row:3;display:flex;justify-content:center;align-items:center;padding:0;color:#e5e5eb;font-size:15px;font-weight:950;letter-spacing:.5px}
+.axis-caption{display:none}
 .footer-note{color:#888894;font-size:12px;margin:16px 0 0}
 @media(max-width:700px){
  .wrap{padding:0 13px}.top{align-items:flex-start;flex-direction:column;padding:13px 0;gap:8px}nav{gap:2px}nav a{padding:7px 8px;font-size:12px}
@@ -57,8 +57,8 @@ input:focus,select:focus{border-color:var(--red);box-shadow:0 0 0 3px #ed1d2420}
  .mobile-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0 0 12px}
  .mobile-nav button{background:#24232a;color:#ddd;border:1px solid #49434b;border-radius:8px;padding:9px 6px;font-size:11px;font-weight:850;cursor:pointer}
  .mobile-nav button.active{background:#56252c;border-color:#ed555b;color:#fff}
- .chart-shell{grid-template-columns:48px minmax(0,1fr);grid-template-rows:minmax(440px,62vh) auto;gap:0 7px}
- .y-axis span{font-size:9px;max-width:45px}
+ .chart-shell{grid-template-columns:70px minmax(0,1fr) 70px;grid-template-rows:auto minmax(430px,62vh) auto;gap:8px 5px}
+ .y-axis{font-size:12px;padding:0}.y-side{font-size:10px;padding:3px}.x-axis{font-size:12px;padding:0}
  .chart{grid-template-columns:1fr;grid-template-rows:1fr}
  .chart.mobile-single .quadrant{display:none;border:0}
  .chart.mobile-single .quadrant.active{display:flex}
@@ -68,7 +68,7 @@ input:focus,select:focus{border-color:var(--red);box-shadow:0 0 0 3px #ed1d2420}
  .x-axis{font-size:9px;padding-top:9px;gap:5px}
  .axis-caption{font-size:8px;padding-top:10px}
 }
-@media(max-width:390px){.chart-shell{grid-template-columns:43px minmax(0,1fr);grid-template-rows:minmax(410px,60vh) auto}.quadrant{padding:8px}.q-title{font-size:10px}.y-axis span{font-size:8px}}
+@media(max-width:390px){.chart-shell{grid-template-columns:58px minmax(0,1fr) 58px;grid-template-rows:auto minmax(410px,60vh) auto}.quadrant{padding:8px}.q-title{font-size:10px}.y-side{font-size:9px}}
 </style>
 </head>
 <body>
@@ -92,7 +92,8 @@ input:focus,select:focus{border-color:var(--red);box-shadow:0 0 0 3px #ed1d2420}
 <button class="btn" type="submit">Add movie</button>
 </form>
 <div class="mobile-nav" id="mobileNav" aria-label="Choose chart quadrant"><button type="button" data-view="top-left">Top left</button><button type="button" data-view="top-right">Top right</button><button type="button" data-view="bottom-left">Bottom left</button><button type="button" data-view="bottom-right">Bottom right</button><button type="button" data-view="all" class="active" style="grid-column:1/-1">View whole chart</button></div>\n<div class="chart-shell">
-<div class="y-axis"><span>FILM MASTERPIECE</span><span>BAD MOVIE</span></div>
+<div class="y-axis">FILM MASTERPIECE</div>
+<div class="y-side left">BAD MARVEL EXPERIENCE</div>
 <div class="chart" id="chart">
 <section class="quadrant" data-quadrant="top-left" aria-label="Film masterpiece, bad Marvel experience">
 <div class="q-title">Film masterpiece<small>Bad Marvel Experience</small></div><div class="movie-list" id="list-top-left"><span class="empty">No movies yet</span></div>
@@ -107,8 +108,8 @@ input:focus,select:focus{border-color:var(--red);box-shadow:0 0 0 3px #ed1d2420}
 <div class="q-title">Bad movie<small>Great Marvel Experience</small></div><div class="movie-list" id="list-bottom-right"><span class="empty">No movies yet</span></div>
 </section>
 </div>
-<div class="axis-caption">Film quality</div>
-<div class="x-axis"><span>BAD MARVEL EXPERIENCE</span><span>GREAT MARVEL EXPERIENCE</span></div>
+<div class="y-side right">GREAT MARVEL EXPERIENCE</div>
+<div class="x-axis">BAD MOVIE</div>
 </div>
 <p class="footer-note">Add a movie, choose its quadrant, or drag its title to another quadrant. Your rankings are saved in this browser on this device.</p>
 </section>
