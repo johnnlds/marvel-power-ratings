@@ -43,7 +43,7 @@ input:focus,select:focus{border-color:var(--red);box-shadow:0 0 0 3px #ed1d2420}
 .movie-poster button{position:absolute;right:2px;top:2px;border:0;border-radius:50%;width:21px;height:21px;background:#17171de8;color:white;font-size:16px;line-height:1;cursor:pointer}
 .movie-poster.dragging{opacity:.35}
 .poster-card{position:relative}
-.poster-card img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:.8px;background:linear-gradient(145deg,#3a2028,#17171d);pointer-events:none}
+.poster-card img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:.8px;background:linear-gradient(145deg,#3a2028,#17171d);pointer-events:none}\n.poster-card.placed img,.poster-card.placed .poster-fallback{filter:grayscale(1);opacity:.35}
 .poster-card .poster-fallback{width:100%;aspect-ratio:2/3;display:flex;align-items:center;justify-content:center;text-align:center;padding:1.6px;background:linear-gradient(145deg,#3a2028,#17171d);border-radius:1px;color:#eee;font-weight:900;font-size:2.4px}
 .quadrant.drop-target{outline:2px dashed #ff777b;outline-offset:-5px;background:#34242a}
 @media(max-width:700px){.movie-poster{width:clamp(38px,12vw,52px)}}
@@ -196,9 +196,17 @@ function posterMarkup(m){
  const src=posterImages[m.title]||'';
  return '<div class="movie-poster" data-movie="'+esc(m.id)+'" tabindex="0" style="left:'+Math.max(0,Math.min(100,m.x??5))+'%;top:'+Math.max(0,Math.min(100,m.y??5))+'%"><img src="'+(src||'')+'" alt="'+esc(m.title)+' poster" '+(src?'':'hidden')+'><div class="poster-title">'+esc(m.title)+'</div><button type="button" data-remove="'+esc(m.id)+'" aria-label="Remove '+esc(m.title)+'">×</button></div>';
 }
+function syncShelfStatus(){
+ const placed=new Set(movies.map(m=>m.title.trim().toLowerCase()));
+ document.querySelectorAll('.poster-card[data-catalog]').forEach(card=>{
+  const item=catalog.find(m=>m.id===card.dataset.catalog);
+  card.classList.toggle('placed',!!item&&placed.has(item.title.trim().toLowerCase()));
+ });
+}
 function render(){
  const layer=document.getElementById('chartMovieLayer');
  layer.innerHTML=movies.map((m,i)=>posterMarkup({...m,x:m.x??(5+(i%8)*11),y:m.y??(5+Math.floor(i/8)*18)})).join('');
+ syncShelfStatus();
 }
 function addMovie(title,quadrant){
  movies.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),title,quadrant});save();render();
@@ -225,6 +233,7 @@ window.addEventListener('resize',()=>{const active=mobileNav.querySelector('butt
 function renderShelf(){
  const shelf=document.getElementById('posterShelf');
  shelf.innerHTML=catalog.map(m=>'<div class="poster-card" data-catalog="'+m.id+'" tabindex="0" aria-label="Drag '+esc(m.title)+' poster into a quadrant"><div class="poster-fallback">'+esc(m.title)+'</div></div>').join('');
+ syncShelfStatus();
  catalog.forEach(m=>{
   const card=shelf.querySelector('[data-catalog="'+m.id+'"]');
   const slug=m.wiki.replace(/ /g,'_');
