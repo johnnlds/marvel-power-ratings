@@ -6,68 +6,69 @@
 <meta name="theme-color" content="#101014">
 <title>Movie Ranking | Marvel Power Grids</title>
 <style>
-:root{--bg:#0d0d11;--panel:#19191f;--line:#383842;--muted:#aaaab5;--red:#ed1d24;--red2:#ff555b;--text:#f5f5f7}
+:root{--bg:#0d0d11;--line:#77717b;--muted:#aaaab5;--red:#ed1d24;--text:#f5f5f7}
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(ellipse at 85% -10%,#42151b 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 button,input,select{font:inherit}
 header{position:sticky;top:0;z-index:5;background:#101014ed;border-bottom:1px solid #292930;backdrop-filter:blur(18px)}
-.wrap{max-width:1240px;margin:auto;padding:0 22px}
+.wrap{max-width:1800px;margin:auto;padding:0 28px}
 .top{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .brand{color:#fff;text-decoration:none;font-size:20px;font-weight:950;letter-spacing:-.5px;white-space:nowrap}
-.brand span{color:var(--red2)}
+.brand span{color:#ff555b}
 nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 nav a{color:#bbb;padding:9px 11px;text-decoration:none;border-radius:8px;font-weight:750;font-size:13px}
 nav a:hover,nav a.active{background:#302024;color:white}
-main{padding:38px 0 70px}
-.eyebrow{color:var(--red2);text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:900}
-h1{font-size:clamp(38px,6vw,58px);line-height:1;letter-spacing:-2px;margin:10px 0 12px;font-weight:1000}
-.intro{color:#b8b8c3;max-width:720px;margin:0 0 24px}
+main{padding:34px 0 65px}
+.eyebrow{color:#ff555b;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:900}
+h1{font-size:clamp(38px,5vw,58px);line-height:1;letter-spacing:-2px;margin:10px 0 12px;font-weight:1000}
+.intro{color:#b8b8c3;max-width:780px;margin:0 0 24px}
 .panel{background:linear-gradient(145deg,#1b1b22,#141419);border:1px solid #303039;border-radius:17px;padding:20px}
-.add-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,.7fr) auto;gap:10px;margin-bottom:20px}
+.add-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.75fr) auto;gap:10px;margin-bottom:20px}
 input,select{width:100%;min-width:0;min-height:44px;padding:10px 13px;background:#19191f;border:1px solid #41414c;border-radius:9px;color:white;outline:none}
 input:focus,select:focus{border-color:var(--red);box-shadow:0 0 0 3px #ed1d2420}
 .btn{border:0;border-radius:9px;padding:10px 17px;background:var(--red);color:white;font-weight:850;cursor:pointer}
 .btn:hover{background:#ff343b}
-.chart-shell{display:grid;grid-template-columns:82px minmax(0,1fr);grid-template-rows:minmax(440px,62vh) auto;gap:0 12px}
-.y-axis{grid-column:1;grid-row:1;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:5px 0 8px;text-align:center;color:#e5e5eb;font-weight:900;font-size:12px;letter-spacing:.3px}
-.y-axis span{max-width:78px;line-height:1.25}
-.chart{grid-column:2;grid-row:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;border:2px solid #77717b;border-radius:12px;overflow:hidden;background:#141419;min-width:0}
-.quadrant{padding:15px;min-width:0;min-height:0;display:flex;flex-direction:column;gap:10px;background:linear-gradient(145deg,#211e24,#17171d)}
+.mobile-nav{display:none}
+.chart-shell{display:grid;grid-template-columns:88px minmax(0,1fr);grid-template-rows:minmax(560px,72vh) auto;gap:0 14px}
+.y-axis{grid-column:1;grid-row:1;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:7px 0 9px;text-align:center;color:#e5e5eb;font-weight:900;font-size:13px;letter-spacing:.3px}
+.y-axis span{max-width:82px;line-height:1.25}
+.chart{grid-column:2;grid-row:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:#141419;min-width:0}
+.quadrant{padding:18px;min-width:0;min-height:0;display:flex;flex-direction:column;gap:12px;background:linear-gradient(145deg,#211e24,#17171d)}
 .quadrant:nth-child(2),.quadrant:nth-child(3){background:linear-gradient(145deg,#1b1b22,#141419)}
-.quadrant:nth-child(1),.quadrant:nth-child(2){border-bottom:1px solid #77717b}
-.quadrant:nth-child(1),.quadrant:nth-child(3){border-right:1px solid #77717b}
-.q-title{font-size:12px;line-height:1.3;text-transform:uppercase;letter-spacing:.8px;font-weight:950;color:#ff8589}
-.q-title small{display:block;color:#aaaab5;font-size:10px;letter-spacing:.4px;font-weight:750;margin-top:3px;text-transform:none}
-.movie-list{display:flex;align-content:flex-start;align-items:flex-start;gap:10px;flex-wrap:wrap;overflow:auto}
-.poster-card{position:relative;width:clamp(86px,10vw,122px);flex:0 0 clamp(86px,10vw,122px);border:1px solid #55434a;border-radius:8px;overflow:hidden;background:#242128;cursor:grab;user-select:none;touch-action:none;box-shadow:0 3px 10px #0005}
-.poster-card:active{cursor:grabbing}.poster-card.dragging{opacity:.28}
-.poster-card img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;background:#17171d}
-.poster-fallback{width:100%;aspect-ratio:2/3;display:flex;align-items:center;justify-content:center;text-align:center;padding:9px;color:#d7cbd0;font-size:12px;font-weight:850;background:linear-gradient(145deg,#39232b,#15151b);overflow-wrap:anywhere}
-.poster-name{display:block;padding:6px 6px 7px;font-size:11px;line-height:1.25;font-weight:800;text-align:center;overflow-wrap:anywhere;min-height:34px}
-.poster-remove{position:absolute;top:4px;right:4px;width:23px;height:23px;border:1px solid #ffffff70;border-radius:50%;background:#111d;color:#fff;font-size:17px;line-height:18px;cursor:pointer;padding:0}
-.poster-remove:hover{background:#ed1d24}
+.quadrant:nth-child(1),.quadrant:nth-child(2){border-bottom:1px solid var(--line)}
+.quadrant:nth-child(1),.quadrant:nth-child(3){border-right:1px solid var(--line)}
+.q-title{font-size:13px;line-height:1.3;text-transform:uppercase;letter-spacing:.8px;font-weight:950;color:#ff8589}
+.q-title small{display:block;color:#aaaab5;font-size:11px;letter-spacing:.4px;font-weight:750;margin-top:3px;text-transform:none}
+.movie-list{display:flex;align-content:flex-start;align-items:flex-start;gap:9px;flex-wrap:wrap;overflow:auto}
+.movie-chip{display:inline-flex;align-items:center;gap:8px;padding:8px 10px;background:#29252c;border:1px solid #51434a;border-radius:8px;color:#f4edf0;font-weight:750;font-size:13px;max-width:100%;cursor:grab;user-select:none;touch-action:none}
+.movie-chip:active{cursor:grabbing}.movie-chip.dragging{opacity:.3}
+.movie-chip button{border:0;background:transparent;color:#aaa;padding:0 1px;font-size:17px;line-height:1;cursor:pointer}
+.movie-chip button:hover{color:#ff6268}
 .quadrant.drop-target{outline:2px dashed #ff777b;outline-offset:-5px;background:#34242a}
-.drag-ghost{position:fixed;z-index:1000;pointer-events:none;width:100px;opacity:.9;transform:translate(-50%,-50%);box-shadow:0 8px 25px #000b;border-radius:8px;overflow:hidden}
-.drag-ghost img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover}
-.poster-status{font-size:10px;color:#9999a6;text-align:center;padding:0 4px 5px}
-.empty{color:#747480;font-size:12px;font-style:italic}
-.x-axis{grid-column:2;grid-row:2;display:flex;justify-content:space-between;gap:12px;padding:12px 4px 0;color:#e5e5eb;font-size:12px;font-weight:900;letter-spacing:.3px}
+.drag-ghost{position:fixed;z-index:1000;pointer-events:none;transform:translate(-50%,-50%);padding:9px 12px;border-radius:8px;background:#30252c;border:1px solid #ff8589;color:white;font-weight:800;box-shadow:0 8px 25px #000b}
+.empty{color:#747480;font-size:13px;font-style:italic}
+.x-axis{grid-column:2;grid-row:2;display:flex;justify-content:space-between;gap:12px;padding:12px 4px 0;color:#e5e5eb;font-size:13px;font-weight:900;letter-spacing:.3px}
 .axis-caption{grid-column:1;grid-row:2;color:#85858f;font-size:10px;text-transform:uppercase;letter-spacing:1px;align-self:start;padding-top:13px}
 .footer-note{color:#888894;font-size:12px;margin:16px 0 0}
-.poster-help{color:#9999a6;font-size:12px;margin:-8px 0 16px}
-@media(max-width:700px){.movie-list{gap:6px}.poster-card{width:clamp(66px,18vw,92px);flex-basis:clamp(66px,18vw,92px)}.poster-name{font-size:10px;padding:5px 4px}.poster-status{font-size:9px}}
 @media(max-width:700px){
  .wrap{padding:0 13px}.top{align-items:flex-start;flex-direction:column;padding:13px 0;gap:8px}nav{gap:2px}nav a{padding:7px 8px;font-size:12px}
  main{padding-top:27px}.panel{padding:12px}
  .add-row{grid-template-columns:1fr 1fr}.add-row input{grid-column:1/-1}.add-row .btn{grid-column:1/-1}
- .chart-shell{grid-template-columns:58px minmax(0,1fr);grid-template-rows:minmax(460px,65vh) auto;gap:0 7px}
- .y-axis span{font-size:10px;max-width:55px}
- .quadrant{padding:9px;gap:7px}.q-title{font-size:10px;letter-spacing:.4px}.q-title small{font-size:9px}
- .movie-chip{font-size:11px;padding:6px 6px 6px 8px;gap:5px}
- .x-axis{font-size:10px;padding-top:9px;gap:6px}
+ .mobile-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0 0 12px}
+ .mobile-nav button{background:#24232a;color:#ddd;border:1px solid #49434b;border-radius:8px;padding:9px 6px;font-size:11px;font-weight:850;cursor:pointer}
+ .mobile-nav button.active{background:#56252c;border-color:#ed555b;color:#fff}
+ .chart-shell{grid-template-columns:48px minmax(0,1fr);grid-template-rows:minmax(440px,62vh) auto;gap:0 7px}
+ .y-axis span{font-size:9px;max-width:45px}
+ .chart{grid-template-columns:1fr;grid-template-rows:1fr}
+ .chart.mobile-single .quadrant{display:none;border:0}
+ .chart.mobile-single .quadrant.active{display:flex}
+ .quadrant{padding:10px;gap:8px}
+ .q-title{font-size:11px;letter-spacing:.4px}.q-title small{font-size:10px}
+ .movie-chip{font-size:12px;padding:7px 8px;gap:6px}
+ .x-axis{font-size:9px;padding-top:9px;gap:5px}
  .axis-caption{font-size:8px;padding-top:10px}
 }
-@media(max-width:390px){.chart-shell{grid-template-columns:49px minmax(0,1fr);grid-template-rows:minmax(430px,64vh) auto}.quadrant{padding:7px}.q-title{font-size:9px}.y-axis span{font-size:9px}}
+@media(max-width:390px){.chart-shell{grid-template-columns:43px minmax(0,1fr);grid-template-rows:minmax(410px,60vh) auto}.quadrant{padding:8px}.q-title{font-size:10px}.y-axis span{font-size:8px}}
 </style>
 </head>
 <body>
@@ -90,7 +91,7 @@ input:focus,select:focus{border-color:var(--red);box-shadow:0 0 0 3px #ed1d2420}
 </select>
 <button class="btn" type="submit">Add movie</button>
 </form>
-<div class="chart-shell">
+<div class="mobile-nav" id="mobileNav" aria-label="Choose chart quadrant"><button type="button" data-view="top-left">Top left</button><button type="button" data-view="top-right">Top right</button><button type="button" data-view="bottom-left">Bottom left</button><button type="button" data-view="bottom-right">Bottom right</button><button type="button" data-view="all" class="active" style="grid-column:1/-1">View whole chart</button></div>\n<div class="chart-shell">
 <div class="y-axis"><span>FILM MASTERPIECE</span><span>BAD MOVIE</span></div>
 <div class="chart" id="chart">
 <section class="quadrant" data-quadrant="top-left" aria-label="Film masterpiece, bad Marvel experience">
@@ -109,7 +110,7 @@ input:focus,select:focus{border-color:var(--red);box-shadow:0 0 0 3px #ed1d2420}
 <div class="axis-caption">Film quality</div>
 <div class="x-axis"><span>BAD MARVEL EXPERIENCE</span><span>GREAT MARVEL EXPERIENCE</span></div>
 </div>
-<p class="poster-help">Posters load automatically when you add a film. Drag any poster into another quadrant to change its ranking; drag works with touch too.</p><p class="footer-note">Your rankings are saved in this browser on this device. Use × to remove a poster.</p>
+<p class="footer-note">Add a movie, choose its quadrant, or drag its title to another quadrant. Your rankings are saved in this browser on this device.</p>
 </section>
 </main>
 <script>
@@ -119,50 +120,17 @@ const labels={'top-left':'Film masterpiece · Bad Marvel Experience','top-right'
 let movies=[];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function save(){try{localStorage.setItem(KEY,JSON.stringify(movies))}catch(e){console.warn('Could not save movie rankings',e)}}
-async function findPoster(title){
- const queries=[title+' film',title];
- for(const q of queries){
-  try{
-   const url='https://en.wikipedia.org/w/rest.php/v1/search/title?q='+encodeURIComponent(q)+'&limit=8';
-   const response=await fetch(url,{headers:{'Accept':'application/json'}});
-   if(!response.ok)continue;
-   const data=await response.json(), pages=data.pages||[];
-   const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
-   const exact=pages.find(p=>norm(p.title)===norm(title));
-   const candidate=exact?.thumbnail?.url?exact:pages.find(p=>p.thumbnail?.url&&/film|movie|cinema/i.test((p.description||'')+' '+(p.title||'')))||pages.find(p=>p.thumbnail?.url);
-   if(candidate?.thumbnail?.url)return {poster:candidate.thumbnail.url.startsWith('//')?'https:'+candidate.thumbnail.url:candidate.thumbnail.url,wikiTitle:candidate.title};
-  }catch(err){console.warn('Poster lookup failed for '+title,err)}
- }
- return null;
-}
 function render(){
  for(const q of Object.keys(labels)){
-  const target=document.getElementById('list-'+q);
-  const entries=movies.filter(m=>m.quadrant===q);
-  target.innerHTML=entries.length?entries.map(m=>{
-   const image=m.poster?'<img src="'+esc(m.poster)+'" alt="'+esc(m.title)+' poster" loading="lazy" draggable="false">':'<div class="poster-fallback">'+esc(m.title)+'</div>';
-   const status=m.loading?'<div class="poster-status">Finding poster…</div>':(!m.poster?'<div class="poster-status">Poster unavailable</div>':'');
-   return '<article class="poster-card" data-movie="'+esc(m.id)+'" tabindex="0" aria-label="'+esc(m.title)+', draggable poster">'+image+'<span class="poster-name">'+esc(m.title)+'</span>'+status+'<button type="button" class="poster-remove" data-remove="'+esc(m.id)+'" aria-label="Remove '+esc(m.title)+'" title="Remove movie">×</button></article>';
-  }).join(''):'<span class="empty">No movies yet</span>';
+  const target=document.getElementById('list-'+q),entries=movies.filter(m=>m.quadrant===q);
+  target.innerHTML=entries.length?entries.map(m=>'<span class="movie-chip" data-movie="'+esc(m.id)+'" tabindex="0">'+esc(m.title)+'<button type="button" data-remove="'+esc(m.id)+'" aria-label="Remove '+esc(m.title)+'">×</button></span>').join(''):'<span class="empty">No movies yet</span>';
  }
 }
-async function loadPoster(movie){
- if(movie.poster||movie.loading)return;
- movie.loading=true;render();
- const result=await findPoster(movie.title);
- const current=movies.find(m=>m.id===movie.id);
- if(!current)return;
- current.loading=false;
- if(result){current.poster=result.poster;current.wikiTitle=result.wikiTitle}
- save();render();
-}
 function addMovie(title,quadrant){
- const movie={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),title,quadrant,poster:'',loading:false};
- movies.push(movie);save();render();loadPoster(movie);
+ movies.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),title,quadrant});save();render();
 }
 document.getElementById('addForm').addEventListener('submit',e=>{
- e.preventDefault();
- const input=document.getElementById('movieTitle'),title=input.value.trim(),quadrant=document.getElementById('quadrantChoice').value;
+ e.preventDefault();const input=document.getElementById('movieTitle'),title=input.value.trim(),quadrant=document.getElementById('quadrantChoice').value;
  if(!title)return;
  if(movies.some(m=>m.title.toLowerCase()===title.toLowerCase())){input.setCustomValidity('That movie is already on your chart.');input.reportValidity();input.addEventListener('input',()=>input.setCustomValidity(''),{once:true});return}
  addMovie(title,quadrant);input.value='';input.focus();
@@ -171,42 +139,37 @@ document.getElementById('chart').addEventListener('click',e=>{
  const button=e.target.closest('[data-remove]');if(!button)return;
  movies=movies.filter(m=>m.id!==button.dataset.remove);save();render();
 });
+const chart=document.getElementById('chart'),mobileNav=document.getElementById('mobileNav');
+function setView(view){
+ const mobile=window.matchMedia('(max-width:700px)').matches;
+ chart.classList.toggle('mobile-single',mobile&&view!=='all');
+ chart.querySelectorAll('.quadrant').forEach(q=>q.classList.toggle('active',q.dataset.quadrant===view));
+ mobileNav.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
+}
+mobileNav.addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b)setView(b.dataset.view)});
+window.addEventListener('resize',()=>{const active=mobileNav.querySelector('button.active')?.dataset.view||'all';setView(active)});
 let drag=null,ghost=null;
-document.getElementById('chart').addEventListener('pointerdown',e=>{
- if(e.target.closest('button'))return;
- const card=e.target.closest('.poster-card');if(!card)return;
- const movie=movies.find(m=>m.id===card.dataset.movie);if(!movie)return;
- drag={id:movie.id,pointerId:e.pointerId,source:card,startX:e.clientX,startY:e.clientY,moved:false};
+chart.addEventListener('pointerdown',e=>{
+ if(e.target.closest('button'))return;const chip=e.target.closest('.movie-chip');if(!chip)return;
+ const movie=movies.find(m=>m.id===chip.dataset.movie);if(!movie)return;
+ drag={id:movie.id,pointerId:e.pointerId,source:chip,startX:e.clientX,startY:e.clientY,moved:false};
 });
 document.addEventListener('pointermove',e=>{
  if(!drag||e.pointerId!==drag.pointerId)return;
  if(!drag.moved&&Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY)<7)return;
- if(!drag.moved){
-  drag.moved=true;drag.source.classList.add('dragging');
-  ghost=document.createElement('div');ghost.className='drag-ghost';
-  const m=movies.find(x=>x.id===drag.id);
-  ghost.innerHTML=m?.poster?'<img src="'+esc(m.poster)+'" alt="">':'<div class="poster-fallback">'+esc(m?.title||'')+'</div>';
-  document.body.appendChild(ghost);
- }
+ if(!drag.moved){drag.moved=true;drag.source.classList.add('dragging');ghost=document.createElement('div');ghost.className='drag-ghost';ghost.textContent=movies.find(m=>m.id===drag.id)?.title||'';document.body.appendChild(ghost)}
  ghost.style.left=e.clientX+'px';ghost.style.top=e.clientY+'px';
  document.querySelectorAll('.quadrant').forEach(q=>q.classList.remove('drop-target'));
  const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('.quadrant');if(target)target.classList.add('drop-target');
 });
 document.addEventListener('pointerup',e=>{
  if(!drag||e.pointerId!==drag.pointerId)return;
- if(drag.moved){
-  const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('.quadrant');
-  if(target){const movie=movies.find(m=>m.id===drag.id);if(movie){movie.quadrant=target.dataset.quadrant;save();render()}}
- }
- drag.source?.classList.remove('dragging');ghost?.remove();ghost=null;
- document.querySelectorAll('.quadrant').forEach(q=>q.classList.remove('drop-target'));drag=null;
+ if(drag.moved){const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('.quadrant');if(target){const movie=movies.find(m=>m.id===drag.id);if(movie){movie.quadrant=target.dataset.quadrant;save();render()}}}
+ drag.source?.classList.remove('dragging');ghost?.remove();ghost=null;document.querySelectorAll('.quadrant').forEach(q=>q.classList.remove('drop-target'));drag=null;
 });
-document.addEventListener('pointercancel',()=>{if(drag?.source)drag.source.classList.remove('dragging');ghost?.remove();ghost=null;document.querySelectorAll('.quadrant').forEach(q=>q.classList.remove('drop-target'));drag=null});
-try{
- const saved=JSON.parse(localStorage.getItem(KEY)||'[]');
- if(Array.isArray(saved))movies=saved.filter(m=>m&&typeof m.title==='string'&&labels[m.quadrant]&&typeof m.id==='string').map(m=>({...m,poster:typeof m.poster==='string'?m.poster:'',loading:false}));
-}catch(e){movies=[]}
-render();movies.filter(m=>!m.poster).forEach(loadPoster);
+document.addEventListener('pointercancel',()=>{drag?.source?.classList.remove('dragging');ghost?.remove();ghost=null;document.querySelectorAll('.quadrant').forEach(q=>q.classList.remove('drop-target'));drag=null});
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(saved))movies=saved.filter(m=>m&&typeof m.title==='string'&&labels[m.quadrant]&&typeof m.id==='string').map(m=>({id:m.id,title:m.title,quadrant:m.quadrant}))}catch(e){movies=[]}
+render();setView('all');
 })();
 </script>
 </body>
