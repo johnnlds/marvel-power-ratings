@@ -32,9 +32,11 @@ input:focus,select:focus{border-color:var(--red);box-shadow:0 0 0 3px #ed1d2420}
 .chart-shell{display:grid;grid-template-columns:minmax(105px,.65fr) minmax(0,4.7fr) minmax(105px,.65fr);grid-template-rows:auto minmax(680px,80vh) auto;gap:10px 10px}
 .y-axis{grid-column:2;grid-row:1;display:flex;justify-content:center;align-items:center;text-align:center;color:#e5e5eb;font-weight:950;font-size:15px;letter-spacing:.8px;padding:0 8px}
 .y-side{display:flex;align-items:center;justify-content:center;text-align:center;color:#e5e5eb;font-weight:950;font-size:14px;letter-spacing:.5px;line-height:1.3;padding:8px}.y-side.left{grid-column:1;grid-row:2}.y-side.right{grid-column:3;grid-row:2}
-.chart{grid-column:2;grid-row:2;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;border:2px solid var(--line);border-radius:12px;overflow:visible;background:#141419;min-width:0}
+.chart{position:relative;grid-column:2;grid-row:2;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;border:2px solid var(--line);border-radius:12px;overflow:visible;background:#141419;min-width:0}
 .quadrant{position:relative;padding:0;min-width:0;min-height:0;overflow:visible;background:linear-gradient(145deg,#211e24,#17171d)}
-.movie-list{position:absolute;inset:0;overflow:visible;z-index:2}
+.movie-list{position:absolute;inset:0;overflow:visible;z-index:2;pointer-events:none}
+#chartMovieLayer{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:visible}
+#chartMovieLayer .movie-poster{pointer-events:auto}
 .movie-poster{position:absolute;z-index:3;width:clamp(44px,5.25vw,67px);display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:5px;background:#24232a;border:1px solid #51434a;border-radius:7px;cursor:grab;user-select:none;touch-action:none;box-shadow:0 3px 9px #0008}
 .movie-poster img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:4px;background:linear-gradient(145deg,#3a2028,#17171d);pointer-events:none}
 .movie-poster .poster-title{display:none}
@@ -126,8 +128,9 @@ input:focus,select:focus{border-color:var(--red);box-shadow:0 0 0 3px #ed1d2420}
 <div class="movie-list" id="list-bottom-left"><span class="empty">No movies yet</span></div>
 </section>
 <section class="quadrant" data-quadrant="bottom-right" aria-label="Bad movie, great Marvel experience">
-<div class="movie-list" id="list-bottom-right"><span class="empty">No movies yet</span></div>
+<div class="movie-list" id="list-bottom-right"></div>
 </section>
+<div id="chartMovieLayer" aria-label="Ranked movie posters"></div>
 </div>
 <div class="y-side right">GREAT MARVEL EXPERIENCE</div>
 <div class="x-axis">BAD MOVIE</div>
@@ -191,14 +194,11 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(movies))}catch(e){co
 const posterImages={};
 function posterMarkup(m){
  const src=posterImages[m.title]||'';
- return '<div class="movie-poster" data-movie="'+esc(m.id)+'" tabindex="0" style="left:'+Math.max(0,Math.min(90,m.x??8))+'%;top:'+Math.max(0,Math.min(82,m.y??8))+'%"><img src="'+(src||'')+'" alt="'+esc(m.title)+' poster" '+(src?'':'hidden')+'><div class="poster-title">'+esc(m.title)+'</div><button type="button" data-remove="'+esc(m.id)+'" aria-label="Remove '+esc(m.title)+'">×</button></div>';
+ return '<div class="movie-poster" data-movie="'+esc(m.id)+'" tabindex="0" style="left:'+Math.max(0,Math.min(100,m.x??5))+'%;top:'+Math.max(0,Math.min(100,m.y??5))+'%"><img src="'+(src||'')+'" alt="'+esc(m.title)+' poster" '+(src?'':'hidden')+'><div class="poster-title">'+esc(m.title)+'</div><button type="button" data-remove="'+esc(m.id)+'" aria-label="Remove '+esc(m.title)+'">×</button></div>';
 }
 function render(){
- for(const q of Object.keys(labels)){
-  const target=document.getElementById('list-'+q),entries=movies.filter(m=>m.quadrant===q);
-  target.innerHTML=entries.map((m,i)=>posterMarkup({...m,x:m.x??(8+(i%4)*22),y:m.y??(8+Math.floor(i/4)*42)})).join('');
-  target.querySelectorAll('.movie-poster').forEach(el=>{const m=movies.find(x=>x.id===el.dataset.movie);if(m&&m.x==null){m.x=8+(Array.from(target.children).indexOf(el)%4)*22;m.y=8+Math.floor(Array.from(target.children).indexOf(el)/4)*42;}});
- }
+ const layer=document.getElementById('chartMovieLayer');
+ layer.innerHTML=movies.map((m,i)=>posterMarkup({...m,x:m.x??(5+(i%8)*11),y:m.y??(5+Math.floor(i/8)*18)})).join('');
 }
 function addMovie(title,quadrant){
  movies.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),title,quadrant});save();render();
@@ -252,23 +252,36 @@ document.addEventListener('pointermove',e=>{
  if(!drag.moved){drag.moved=true;drag.source.classList.add('dragging');ghost=drag.source.cloneNode(true);ghost.classList.remove('dragging');ghost.classList.add('drag-ghost');ghost.removeAttribute('data-movie');ghost.removeAttribute('data-catalog');ghost.removeAttribute('tabindex');ghost.querySelector('button')?.remove();document.body.appendChild(ghost)}
  ghost.style.left=e.clientX+'px';ghost.style.top=e.clientY+'px';
  document.querySelectorAll('.quadrant').forEach(q=>q.classList.remove('drop-target'));
- const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('.quadrant');if(target)target.classList.add('drop-target');
+ const overChart=document.elementFromPoint(e.clientX,e.clientY)?.closest('#chart');if(overChart)chart.classList.add('drop-target');
 });
 window.addEventListener('pointerup',e=>{
  if(!drag||e.pointerId!==drag.pointerId)return;
  if(drag.moved){
-  const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('.quadrant');
-  if(target){
-   const rect=target.getBoundingClientRect(),posterWidth=ghost?.offsetWidth||67,posterHeight=ghost?.offsetHeight||120,x=Math.max(-posterWidth/2/rect.width*100,Math.min(100-posterWidth/2/rect.width*100,(e.clientX-rect.left-posterWidth/2)/rect.width*100)),y=Math.max(-posterHeight/2/rect.height*100,Math.min(100-posterHeight/2/rect.height*100,(e.clientY-rect.top-posterHeight/2)/rect.height*100));
-   if(drag.type==='ranked'){const movie=movies.find(m=>m.id===drag.id);if(movie){movie.quadrant=target.dataset.quadrant;movie.x=x;movie.y=y;save();render()}}
-   else {const item=catalog.find(m=>m.id===drag.id);if(item){let existing=movies.find(m=>m.title.toLowerCase()===item.title.toLowerCase());if(existing){existing.quadrant=target.dataset.quadrant;existing.x=x;existing.y=y}else movies.push({id:item.id,title:item.title,quadrant:target.dataset.quadrant,x,y});save();render()}}
+  const rect=chart.getBoundingClientRect(),inside=e.clientX>=rect.left&&e.clientX<=rect.right&&e.clientY>=rect.top&&e.clientY<=rect.bottom;
+  if(inside){
+   const posterWidth=ghost?.offsetWidth||67,posterHeight=ghost?.offsetHeight||120,
+    x=Math.max(0,Math.min(100-posterWidth/rect.width*100,(e.clientX-rect.left-posterWidth/2)/rect.width*100)),
+    y=Math.max(0,Math.min(100-posterHeight/rect.height*100,(e.clientY-rect.top-posterHeight/2)/rect.height*100)),
+    quadrant=(e.clientX<rect.left+rect.width/2?'left':'right')+'-'+(e.clientY<rect.top+rect.height/2?'top':'bottom');
+   if(drag.type==='ranked'){const movie=movies.find(m=>m.id===drag.id);if(movie){movie.quadrant=quadrant;movie.x=x;movie.y=y;movie.coordinateSpace='chart';save();render()}}
+   else {const item=catalog.find(m=>m.id===drag.id);if(item){let existing=movies.find(m=>m.title.toLowerCase()===item.title.toLowerCase());if(existing){existing.quadrant=quadrant;existing.x=x;existing.y=y;existing.coordinateSpace='chart'}else movies.push({id:item.id,title:item.title,quadrant,x,y,coordinateSpace:'chart'});save();render()}}
   }
  }
- drag.source?.classList.remove('dragging');ghost?.remove();ghost=null;document.querySelectorAll('.quadrant').forEach(q=>q.classList.remove('drop-target'));drag=null;
+ drag.source?.classList.remove('dragging');ghost?.remove();ghost=null;chart.classList.remove('drop-target');drag=null;
 });
-window.addEventListener('pointercancel',()=>{drag?.source?.classList.remove('dragging');ghost?.remove();ghost=null;document.querySelectorAll('.quadrant').forEach(q=>q.classList.remove('drop-target'));drag=null});
+window.addEventListener('pointercancel',()=>{drag?.source?.classList.remove('dragging');ghost?.remove();ghost=null;chart.classList.remove('drop-target');drag=null});
 
-try{const saved=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(saved))movies=saved.filter(m=>m&&typeof m.title==='string'&&labels[m.quadrant]&&typeof m.id==='string').map(m=>({id:m.id,title:m.title,quadrant:m.quadrant,x:Number.isFinite(m.x)?m.x:undefined,y:Number.isFinite(m.y)?m.y:undefined}))}catch(e){movies=[]}
+try{
+ const saved=JSON.parse(localStorage.getItem(KEY)||'[]');
+ if(Array.isArray(saved))movies=saved.filter(m=>m&&typeof m.title==='string'&&labels[m.quadrant]&&typeof m.id==='string').map((m,i)=>{
+  let x=Number.isFinite(m.x)?m.x:(5+(i%8)*11),y=Number.isFinite(m.y)?m.y:(5+Math.floor(i/8)*18);
+  if(m.coordinateSpace!=='chart'){
+   const right=m.quadrant.endsWith('right'),bottom=m.quadrant.startsWith('bottom');
+   x=(right?50:0)+x*.5;y=(bottom?50:0)+y*.5;
+  }
+  return {id:m.id,title:m.title,quadrant:m.quadrant,x,y,coordinateSpace:'chart'};
+ });
+}catch(e){movies=[]}
 render();renderShelf();setView('all');
 })();
 </script>
