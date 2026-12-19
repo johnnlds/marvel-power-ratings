@@ -73,16 +73,13 @@ input:focus,select:focus{border-color:var(--red);box-shadow:0 0 0 3px #ed1d2420}
 .poster-library{margin-top:24px}
 .poster-library h2{font-size:22px;letter-spacing:-.4px;margin:0 0 5px}
 .poster-library .library-note{color:#aaaab5;font-size:13px;margin:0 0 15px}
-.poster-shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:10px;align-items:start}
-.poster-card{min-width:0;max-width:104px;cursor:grab;user-select:none;-webkit-user-drag:none;touch-action:none;background:#202027;border:1px solid #393943;border-radius:9px;padding:7px;transition:border-color .15s,transform .15s}
-.poster-card:hover{border-color:#ed555b;transform:translateY(-2px)}
+.poster-shelf{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}
+.poster-card{display:inline-flex;align-items:center;gap:7px;max-width:260px;cursor:grab;user-select:none;touch-action:none;background:#202027;border:1px solid #393943;border-radius:7px;padding:9px 11px;color:#f3f3f6;font-size:13px;line-height:1.25;font-weight:750;transition:border-color .15s,background .15s;}
+.poster-card:hover{border-color:#ed555b;background:#292930}
 .poster-card:active{cursor:grabbing}
-.poster-card img{display:block;width:100%;pointer-events:none;-webkit-user-drag:none;aspect-ratio:2/3;object-fit:cover;border-radius:5px;background:#101014}
-.poster-card .poster-fallback{width:100%;aspect-ratio:2/3;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;background:linear-gradient(145deg,#3a2028,#17171d);border-radius:5px;color:#eee;font-weight:900;font-size:12px}
-.poster-card .poster-title{font-size:11px;line-height:1.25;font-weight:800;margin:7px 1px 2px;overflow-wrap:anywhere}
-.poster-card .poster-year{font-size:10px;color:#9999a5;margin:0 1px}
+.poster-card .poster-year{font-size:11px;color:#9999a5;font-weight:500;white-space:nowrap}
 .poster-card.dragging{opacity:.35}
-@media(max-width:700px){.poster-shelf{display:flex;overflow-x:auto;gap:10px;padding:2px 1px 12px;scroll-snap-type:x proximity}.poster-card{flex:0 0 82px;max-width:82px;scroll-snap-align:start}.poster-library h2{font-size:19px}}
+@media(max-width:700px){.poster-shelf{display:flex;flex-wrap:wrap;gap:7px}.poster-card{max-width:100%;padding:8px 9px;font-size:12px}.poster-library h2{font-size:19px}}
 
 </style>
 </head>
@@ -130,8 +127,8 @@ input:focus,select:focus{border-color:var(--red);box-shadow:0 0 0 3px #ed1d2420}
 </section>
 <section class="panel poster-library" aria-label="MCU movie poster library">
 <h2>MCU Movies · Release Order</h2>
-<p class="library-note">Drag any poster into a quadrant to rank it. The poster library stays in release order.</p>
-<div class="poster-shelf" id="posterShelf"><span class="empty">Loading movie posters…</span></div>
+<p class="library-note">Drag any movie title into any quadrant to rank it. The list stays in release order.</p>
+<div class="poster-shelf" id="posterShelf"><span class="empty">Loading movie titles…</span></div>
 </section>
 </main>
 <script>
@@ -212,17 +209,7 @@ mobileNav.addEventListener('click',e=>{const b=e.target.closest('[data-view]');i
 window.addEventListener('resize',()=>{const active=mobileNav.querySelector('button.active')?.dataset.view||'all';setView(active)});
 function renderShelf(){
  const shelf=document.getElementById('posterShelf');
- shelf.innerHTML=catalog.map(m=>'<div class="poster-card" data-catalog="'+m.id+'" tabindex="0" aria-label="Drag '+esc(m.title)+' into a quadrant"><div class="poster-fallback">'+esc(m.title)+'</div><div class="poster-title">'+esc(m.title)+'</div><div class="poster-year">'+m.date.slice(0,4)+'</div></div>').join('');
- catalog.forEach(m=>{
-  const card=shelf.querySelector('[data-catalog="'+m.id+'"]');
-  const slug=m.wiki.replace(/ /g,'_');
-  fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(slug),{headers:{'Accept':'application/json'}})
-   .then(r=>r.ok?r.json():null).then(data=>{
-    const src=data?.thumbnail?.source;if(!src||!card?.isConnected)return;
-    const img=document.createElement('img');img.src=src;img.alt=m.title+' theatrical poster';img.loading='lazy';img.draggable=false;img.style.pointerEvents='none';
-    img.onerror=()=>img.remove();card.querySelector('.poster-fallback').replaceWith(img);
-   }).catch(()=>{});
- });
+ shelf.innerHTML=catalog.map(m=>'<div class="poster-card" data-catalog="'+m.id+'" tabindex="0" aria-label="Drag '+esc(m.title)+' into a quadrant"><span class="poster-title">'+esc(m.title)+'</span><span class="poster-year">'+m.date.slice(0,4)+'</span></div>').join('');
 }
 let drag=null,ghost=null;
 document.addEventListener('pointerdown',e=>{
@@ -232,7 +219,7 @@ document.addEventListener('pointerdown',e=>{
  if(chip){const movie=movies.find(m=>m.id===chip.dataset.movie);if(!movie)return;drag={type:'ranked',id:movie.id,source:chip,pointerId:e.pointerId,startX:e.clientX,startY:e.clientY,moved:false};}
  else if(poster){drag={type:'catalog',id:poster.dataset.catalog,source:poster,pointerId:e.pointerId,startX:e.clientX,startY:e.clientY,moved:false};}
 });
-document.addEventListener('dragstart',e=>{if(e.target.closest('.poster-card,.poster-card img'))e.preventDefault();});
+document.addEventListener('dragstart',e=>{if(e.target.closest('.poster-card'))e.preventDefault();});
 document.addEventListener('pointermove',e=>{
  if(!drag||e.pointerId!==drag.pointerId)return;
  if(!drag.moved&&Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY)<7)return;
