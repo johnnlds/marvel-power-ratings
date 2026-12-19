@@ -69,6 +69,21 @@ input:focus,select:focus{border-color:var(--red);box-shadow:0 0 0 3px #ed1d2420}
  .axis-caption{font-size:8px;padding-top:10px}
 }
 @media(max-width:390px){.chart-shell{grid-template-columns:58px minmax(0,1fr) 58px;grid-template-rows:auto minmax(410px,60vh) auto}.quadrant{padding:8px}.q-title{font-size:10px}.y-side{font-size:9px}}
+
+.poster-library{margin-top:24px}
+.poster-library h2{font-size:22px;letter-spacing:-.4px;margin:0 0 5px}
+.poster-library .library-note{color:#aaaab5;font-size:13px;margin:0 0 15px}
+.poster-shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:14px;align-items:start}
+.poster-card{min-width:0;cursor:grab;user-select:none;touch-action:none;background:#202027;border:1px solid #393943;border-radius:9px;padding:7px;transition:border-color .15s,transform .15s}
+.poster-card:hover{border-color:#ed555b;transform:translateY(-2px)}
+.poster-card:active{cursor:grabbing}
+.poster-card img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:5px;background:#101014}
+.poster-card .poster-fallback{width:100%;aspect-ratio:2/3;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;background:linear-gradient(145deg,#3a2028,#17171d);border-radius:5px;color:#eee;font-weight:900;font-size:12px}
+.poster-card .poster-title{font-size:11px;line-height:1.25;font-weight:800;margin:7px 1px 2px;overflow-wrap:anywhere}
+.poster-card .poster-year{font-size:10px;color:#9999a5;margin:0 1px}
+.poster-card.dragging{opacity:.35}
+@media(max-width:700px){.poster-shelf{display:flex;overflow-x:auto;gap:10px;padding:2px 1px 12px;scroll-snap-type:x proximity}.poster-card{flex:0 0 112px;scroll-snap-align:start}.poster-library h2{font-size:19px}}
+
 </style>
 </head>
 <body>
@@ -113,12 +128,58 @@ input:focus,select:focus{border-color:var(--red);box-shadow:0 0 0 3px #ed1d2420}
 </div>
 <p class="footer-note">Add a movie, choose its quadrant, or drag its title to another quadrant. Your rankings are saved in this browser on this device.</p>
 </section>
+<section class="panel poster-library" aria-label="MCU movie poster library">
+<h2>MCU Movies · Release Order</h2>
+<p class="library-note">Drag any poster into a quadrant to rank it. The poster library stays in release order.</p>
+<div class="poster-shelf" id="posterShelf"><span class="empty">Loading movie posters…</span></div>
+</section>
 </main>
 <script>
 (function(){
 const KEY='marvelPowerGridsMovieRankingV1';
 const labels={'top-left':'Film masterpiece · Bad Marvel Experience','top-right':'Film masterpiece · Great Marvel Experience','bottom-left':'Bad movie · Bad Marvel Experience','bottom-right':'Bad movie · Great Marvel Experience'};
 let movies=[];
+const catalog=[
+['iron-man','Iron Man','2008-05-02','Iron Man (2008 film)'],
+['incredible-hulk','The Incredible Hulk','2008-06-13','The Incredible Hulk (film)'],
+['iron-man-2','Iron Man 2','2010-05-07','Iron Man 2'],
+['thor','Thor','2011-05-06','Thor (film)'],
+['captain-america-first-avenger','Captain America: The First Avenger','2011-07-22','Captain America: The First Avenger'],
+['avengers','The Avengers','2012-05-04','The Avengers (2012 film)'],
+['iron-man-3','Iron Man 3','2013-05-03','Iron Man 3'],
+['thor-dark-world','Thor: The Dark World','2013-11-08','Thor: The Dark World'],
+['winter-soldier','Captain America: The Winter Soldier','2014-04-04','Captain America: The Winter Soldier'],
+['guardians-1','Guardians of the Galaxy','2014-08-01','Guardians of the Galaxy (film)'],
+['age-of-ultron','Avengers: Age of Ultron','2015-05-01','Avengers: Age of Ultron'],
+['ant-man','Ant-Man','2015-07-17','Ant-Man (film)'],
+['civil-war','Captain America: Civil War','2016-05-06','Captain America: Civil War'],
+['doctor-strange','Doctor Strange','2016-11-04','Doctor Strange (2016 film)'],
+['guardians-2','Guardians of the Galaxy Vol. 2','2017-05-05','Guardians of the Galaxy Vol. 2'],
+['homecoming','Spider-Man: Homecoming','2017-07-07','Spider-Man: Homecoming'],
+['ragnarok','Thor: Ragnarok','2017-11-03','Thor: Ragnarok'],
+['black-panther','Black Panther','2018-02-16','Black Panther (film)'],
+['infinity-war','Avengers: Infinity War','2018-04-27','Avengers: Infinity War'],
+['ant-man-wasp','Ant-Man and the Wasp','2018-07-06','Ant-Man and the Wasp'],
+['captain-marvel','Captain Marvel','2019-03-08','Captain Marvel (film)'],
+['endgame','Avengers: Endgame','2019-04-26','Avengers: Endgame'],
+['far-from-home','Spider-Man: Far From Home','2019-07-02','Spider-Man: Far From Home'],
+['black-widow','Black Widow','2021-07-09','Black Widow (2021 film)'],
+['shang-chi','Shang-Chi and the Legend of the Ten Rings','2021-09-03','Shang-Chi and the Legend of the Ten Rings'],
+['eternals','Eternals','2021-11-05','Eternals (film)'],
+['no-way-home','Spider-Man: No Way Home','2021-12-17','Spider-Man: No Way Home'],
+['multiverse-madness','Doctor Strange in the Multiverse of Madness','2022-05-06','Doctor Strange in the Multiverse of Madness'],
+['love-thunder','Thor: Love and Thunder','2022-07-08','Thor: Love and Thunder'],
+['wakanda-forever','Black Panther: Wakanda Forever','2022-11-11','Black Panther: Wakanda Forever'],
+['quantumania','Ant-Man and the Wasp: Quantumania','2023-02-17','Ant-Man and the Wasp: Quantumania'],
+['guardians-3','Guardians of the Galaxy Vol. 3','2023-05-05','Guardians of the Galaxy Vol. 3'],
+['the-marvels','The Marvels','2023-11-10','The Marvels (film)'],
+['deadpool-wolverine','Deadpool & Wolverine','2024-07-26','Deadpool & Wolverine'],
+['brave-new-world','Captain America: Brave New World','2025-02-14','Captain America: Brave New World'],
+['thunderbolts','Thunderbolts*','2025-05-02','Thunderbolts (film)'],
+['fantastic-four','The Fantastic Four: First Steps','2025-07-25','The Fantastic Four: First Steps'],
+['brand-new-day','Spider-Man: Brand New Day','2026-07-31','Spider-Man: Brand New Day'],
+['doomsday','Avengers: Doomsday','2026-12-18','Avengers: Doomsday']
+];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function save(){try{localStorage.setItem(KEY,JSON.stringify(movies))}catch(e){console.warn('Could not save movie rankings',e)}}
 function render(){
@@ -149,11 +210,26 @@ function setView(view){
 }
 mobileNav.addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b)setView(b.dataset.view)});
 window.addEventListener('resize',()=>{const active=mobileNav.querySelector('button.active')?.dataset.view||'all';setView(active)});
+function renderShelf(){
+ const shelf=document.getElementById('posterShelf');
+ shelf.innerHTML=catalog.map(m=>'<div class="poster-card" data-catalog="'+m.id+'" tabindex="0" aria-label="Drag '+esc(m.title)+' into a quadrant"><div class="poster-fallback">'+esc(m.title)+'</div><div class="poster-title">'+esc(m.title)+'</div><div class="poster-year">'+m.date.slice(0,4)+'</div></div>').join('');
+ catalog.forEach(m=>{
+  const card=shelf.querySelector('[data-catalog="'+m.id+'"]');
+  const slug=m.wiki.replace(/ /g,'_');
+  fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(slug),{headers:{'Accept':'application/json'}})
+   .then(r=>r.ok?r.json():null).then(data=>{
+    const src=data?.thumbnail?.source;if(!src||!card?.isConnected)return;
+    const img=document.createElement('img');img.src=src;img.alt=m.title+' theatrical poster';img.loading='lazy';
+    img.onerror=()=>img.remove();card.querySelector('.poster-fallback').replaceWith(img);
+   }).catch(()=>{});
+ });
+}
 let drag=null,ghost=null;
-chart.addEventListener('pointerdown',e=>{
- if(e.target.closest('button'))return;const chip=e.target.closest('.movie-chip');if(!chip)return;
- const movie=movies.find(m=>m.id===chip.dataset.movie);if(!movie)return;
- drag={id:movie.id,pointerId:e.pointerId,source:chip,startX:e.clientX,startY:e.clientY,moved:false};
+document.addEventListener('pointerdown',e=>{
+ if(e.target.closest('button'))return;
+ const chip=e.target.closest('.movie-chip'),poster=e.target.closest('.poster-card');
+ if(chip){const movie=movies.find(m=>m.id===chip.dataset.movie);if(!movie)return;drag={type:'ranked',id:movie.id,source:chip,pointerId:e.pointerId,startX:e.clientX,startY:e.clientY,moved:false};}
+ else if(poster){drag={type:'catalog',id:poster.dataset.catalog,source:poster,pointerId:e.pointerId,startX:e.clientX,startY:e.clientY,moved:false};}
 });
 document.addEventListener('pointermove',e=>{
  if(!drag||e.pointerId!==drag.pointerId)return;
@@ -165,12 +241,15 @@ document.addEventListener('pointermove',e=>{
 });
 document.addEventListener('pointerup',e=>{
  if(!drag||e.pointerId!==drag.pointerId)return;
- if(drag.moved){const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('.quadrant');if(target){const movie=movies.find(m=>m.id===drag.id);if(movie){movie.quadrant=target.dataset.quadrant;save();render()}}}
+ if(drag.moved){const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('.quadrant');if(target){
+ if(drag.type==='ranked'){const movie=movies.find(m=>m.id===drag.id);if(movie){movie.quadrant=target.dataset.quadrant;save();render()}}
+ else {const item=catalog.find(m=>m.id===drag.id);if(item){let existing=movies.find(m=>m.title.toLowerCase()===item.title.toLowerCase());if(existing)existing.quadrant=target.dataset.quadrant;else movies.push({id:item.id,title:item.title,quadrant:target.dataset.quadrant});save();render()}}
+}}
  drag.source?.classList.remove('dragging');ghost?.remove();ghost=null;document.querySelectorAll('.quadrant').forEach(q=>q.classList.remove('drop-target'));drag=null;
 });
 document.addEventListener('pointercancel',()=>{drag?.source?.classList.remove('dragging');ghost?.remove();ghost=null;document.querySelectorAll('.quadrant').forEach(q=>q.classList.remove('drop-target'));drag=null});
 try{const saved=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(saved))movies=saved.filter(m=>m&&typeof m.title==='string'&&labels[m.quadrant]&&typeof m.id==='string').map(m=>({id:m.id,title:m.title,quadrant:m.quadrant}))}catch(e){movies=[]}
-render();setView('all');
+render();renderShelf();setView('all');
 })();
 </script>
 </body>
