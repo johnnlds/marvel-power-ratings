@@ -43,7 +43,8 @@ input:focus,select:focus{border-color:var(--red);box-shadow:0 0 0 3px #ed1d2420}
 .movie-poster button{position:absolute;right:2px;top:2px;border:0;border-radius:50%;width:21px;height:21px;background:#17171de8;color:white;font-size:16px;line-height:1;cursor:pointer}
 .movie-poster.dragging{opacity:.35}
 .poster-card{position:relative}
-.poster-card img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:.8px;background:linear-gradient(145deg,#3a2028,#17171d);pointer-events:none}\n.poster-card.placed img,.poster-card.placed .poster-fallback{filter:grayscale(1);opacity:.35}
+.poster-card img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:.8px;background:linear-gradient(145deg,#3a2028,#17171d);pointer-events:none}
+.poster-card.placed img,.poster-card.placed .poster-fallback{filter:grayscale(1);opacity:.35}
 .poster-card .poster-fallback{width:100%;aspect-ratio:2/3;display:flex;align-items:center;justify-content:center;text-align:center;padding:1.6px;background:linear-gradient(145deg,#3a2028,#17171d);border-radius:1px;color:#eee;font-weight:900;font-size:2.4px}
 .quadrant.drop-target{outline:2px dashed #ff777b;outline-offset:-5px;background:#34242a}
 @media(max-width:700px){.movie-poster{width:clamp(38px,12vw,52px)}}
