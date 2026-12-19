@@ -73,16 +73,16 @@ input:focus,select:focus{border-color:var(--red);box-shadow:0 0 0 3px #ed1d2420}
 .poster-library{margin-top:24px}
 .poster-library h2{font-size:22px;letter-spacing:-.4px;margin:0 0 5px}
 .poster-library .library-note{color:#aaaab5;font-size:13px;margin:0 0 15px}
-.poster-shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:14px;align-items:start}
-.poster-card{min-width:0;cursor:grab;user-select:none;touch-action:none;background:#202027;border:1px solid #393943;border-radius:9px;padding:7px;transition:border-color .15s,transform .15s}
+.poster-shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:10px;align-items:start}
+.poster-card{min-width:0;max-width:104px;cursor:grab;user-select:none;-webkit-user-drag:none;touch-action:none;background:#202027;border:1px solid #393943;border-radius:9px;padding:7px;transition:border-color .15s,transform .15s}
 .poster-card:hover{border-color:#ed555b;transform:translateY(-2px)}
 .poster-card:active{cursor:grabbing}
-.poster-card img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:5px;background:#101014}
+.poster-card img{display:block;width:100%;pointer-events:none;-webkit-user-drag:none;aspect-ratio:2/3;object-fit:cover;border-radius:5px;background:#101014}
 .poster-card .poster-fallback{width:100%;aspect-ratio:2/3;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;background:linear-gradient(145deg,#3a2028,#17171d);border-radius:5px;color:#eee;font-weight:900;font-size:12px}
 .poster-card .poster-title{font-size:11px;line-height:1.25;font-weight:800;margin:7px 1px 2px;overflow-wrap:anywhere}
 .poster-card .poster-year{font-size:10px;color:#9999a5;margin:0 1px}
 .poster-card.dragging{opacity:.35}
-@media(max-width:700px){.poster-shelf{display:flex;overflow-x:auto;gap:10px;padding:2px 1px 12px;scroll-snap-type:x proximity}.poster-card{flex:0 0 112px;scroll-snap-align:start}.poster-library h2{font-size:19px}}
+@media(max-width:700px){.poster-shelf{display:flex;overflow-x:auto;gap:10px;padding:2px 1px 12px;scroll-snap-type:x proximity}.poster-card{flex:0 0 82px;max-width:82px;scroll-snap-align:start}.poster-library h2{font-size:19px}}
 
 </style>
 </head>
@@ -219,18 +219,20 @@ function renderShelf(){
   fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(slug),{headers:{'Accept':'application/json'}})
    .then(r=>r.ok?r.json():null).then(data=>{
     const src=data?.thumbnail?.source;if(!src||!card?.isConnected)return;
-    const img=document.createElement('img');img.src=src;img.alt=m.title+' theatrical poster';img.loading='lazy';
+    const img=document.createElement('img');img.src=src;img.alt=m.title+' theatrical poster';img.loading='lazy';img.draggable=false;img.style.pointerEvents='none';
     img.onerror=()=>img.remove();card.querySelector('.poster-fallback').replaceWith(img);
    }).catch(()=>{});
  });
 }
 let drag=null,ghost=null;
 document.addEventListener('pointerdown',e=>{
+ const poster=e.target.closest('.poster-card');if(poster)e.preventDefault();
  if(e.target.closest('button'))return;
- const chip=e.target.closest('.movie-chip'),poster=e.target.closest('.poster-card');
+ const chip=e.target.closest('.movie-chip');
  if(chip){const movie=movies.find(m=>m.id===chip.dataset.movie);if(!movie)return;drag={type:'ranked',id:movie.id,source:chip,pointerId:e.pointerId,startX:e.clientX,startY:e.clientY,moved:false};}
  else if(poster){drag={type:'catalog',id:poster.dataset.catalog,source:poster,pointerId:e.pointerId,startX:e.clientX,startY:e.clientY,moved:false};}
 });
+document.addEventListener('dragstart',e=>{if(e.target.closest('.poster-card,.poster-card img'))e.preventDefault();});
 document.addEventListener('pointermove',e=>{
  if(!drag||e.pointerId!==drag.pointerId)return;
  if(!drag.moved&&Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY)<7)return;
@@ -239,7 +241,7 @@ document.addEventListener('pointermove',e=>{
  document.querySelectorAll('.quadrant').forEach(q=>q.classList.remove('drop-target'));
  const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('.quadrant');if(target)target.classList.add('drop-target');
 });
-document.addEventListener('pointerup',e=>{
+window.addEventListener('pointerup',e=>{
  if(!drag||e.pointerId!==drag.pointerId)return;
  if(drag.moved){const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('.quadrant');if(target){
  if(drag.type==='ranked'){const movie=movies.find(m=>m.id===drag.id);if(movie){movie.quadrant=target.dataset.quadrant;save();render()}}
@@ -247,7 +249,7 @@ document.addEventListener('pointerup',e=>{
 }}
  drag.source?.classList.remove('dragging');ghost?.remove();ghost=null;document.querySelectorAll('.quadrant').forEach(q=>q.classList.remove('drop-target'));drag=null;
 });
-document.addEventListener('pointercancel',()=>{drag?.source?.classList.remove('dragging');ghost?.remove();ghost=null;document.querySelectorAll('.quadrant').forEach(q=>q.classList.remove('drop-target'));drag=null});
+window.addEventListener('pointercancel',()=>{drag?.source?.classList.remove('dragging');ghost?.remove();ghost=null;document.querySelectorAll('.quadrant').forEach(q=>q.classList.remove('drop-target'));drag=null});
 try{const saved=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(saved))movies=saved.filter(m=>m&&typeof m.title==='string'&&labels[m.quadrant]&&typeof m.id==='string').map(m=>({id:m.id,title:m.title,quadrant:m.quadrant}))}catch(e){movies=[]}
 render();renderShelf();setView('all');
 })();
