@@ -234,7 +234,7 @@ document.addEventListener('pointerdown',e=>{
 document.addEventListener('pointermove',e=>{
  if(!drag||e.pointerId!==drag.pointerId)return;
  if(!drag.moved&&Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY)<7)return;
- if(!drag.moved){drag.moved=true;drag.source.classList.add('dragging');ghost=document.createElement('div');ghost.className='drag-ghost';ghost.textContent=movies.find(m=>m.id===drag.id)?.title||'';document.body.appendChild(ghost)}
+ if(!drag.moved){drag.moved=true;drag.source.classList.add('dragging');ghost=document.createElement('div');ghost.className='drag-ghost';ghost.textContent=movies.find(m=>m.id===drag.id)?.title||catalog.find(m=>m.id===drag.id)?.title||'';document.body.appendChild(ghost)}
  ghost.style.left=e.clientX+'px';ghost.style.top=e.clientY+'px';
  document.querySelectorAll('.quadrant').forEach(q=>q.classList.remove('drop-target'));
  const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('.quadrant');if(target)target.classList.add('drop-target');
