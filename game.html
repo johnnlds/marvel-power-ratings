@@ -18,8 +18,31 @@ function localDate(){const d=new Date();return d.getFullYear()+'-'+String(d.getM
 function displayName(c){const listed=base(c.name);let slug='';try{slug=normalize(decodeURIComponent(new URL(c.url).pathname.split('/wiki/')[1]||''))}catch(e){}const entry=aliasIndex[slug]||aliasIndex[normalize(c.name)]||aliasIndex[normalize(listed)],alias=String(entry?.currentAlias||'').replace(/\[[^\]]*\]/g,' ').replace(/\s+/g,' ').trim();return alias&&normalize(alias)!==normalize(listed)?alias+' ('+listed+')':listed}
 function save(){try{localStorage.setItem(storageKey,JSON.stringify(state))}catch(e){console.warn('Could not save draft.',e)}}
 function shuffled(items){const a=items.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const POWER_BANDS=[{min:9,max:15},{min:16,max:20},{min:21,max:25},{min:26,max:30},{min:31,max:35},{min:36,max:40}];
+const DRAFT_POWER_WEIGHTS=[
+ [43.5,35,15,5,1,.5],
+ [34.5,35,20,8,2,.5],
+ [24.5,35,25,12,3,.5],
+ [18,30,28,16,7,1],
+ [10,25,30,20,12,3],
+ [5,18,30,25,17,5]
+];
+function weightedDraftOptions(round,used){
+ const excluded=new Set(used),options=[];
+ for(let slot=0;slot<3;slot++){
+  const available=POWER_BANDS.map((band,i)=>({band,weight:DRAFT_POWER_WEIGHTS[round][i],candidates:chars.filter(c=>c.name!==BOSS_NAME&&!excluded.has(c.name)&&total(c)>=band.min&&total(c)<=band.max)})).filter(x=>x.weight>0&&x.candidates.length);
+  const weightTotal=available.reduce((n,x)=>n+x.weight,0);
+  if(!weightTotal)break;
+  let roll=Math.random()*weightTotal,chosen=available[available.length-1];
+  for(const group of available){roll-=group.weight;if(roll<0){chosen=group;break}}
+  const character=chosen.candidates[Math.floor(Math.random()*chosen.candidates.length)];
+  options.push(character.name);excluded.add(character.name);
+ }
+ if(options.length<3){const fallback=shuffled(chars.filter(c=>c.name!==BOSS_NAME&&!excluded.has(c.name))).slice(0,3-options.length);options.push(...fallback.map(c=>c.name))}
+ return shuffled(options);
+}
 function newState(){state={date:localDate(),round:0,rounds:[],phase:'draft',result:null};ensureRound();save()}
-function ensureRound(){if(state.phase!=='draft'||state.round>=6)return;while(state.rounds.length<=state.round){const used=new Set(state.rounds.map(r=>r.selectedName).filter(Boolean)),pool=chars.filter(c=>c.name!==BOSS_NAME&&!used.has(c.name));state.rounds.push({options:shuffled(pool).slice(0,3).map(c=>c.name),selectedName:null,attribute:null})}save()}
+function ensureRound(){if(state.phase!=='draft'||state.round>=6)return;while(state.rounds.length<=state.round){const used=new Set(state.rounds.map(r=>r.selectedName).filter(Boolean));state.rounds.push({options:weightedDraftOptions(state.round,used),selectedName:null,attribute:null})}save()}
 function updateMetrics(){const completed=state?state.rounds.filter(r=>r.attribute).length:0;$('progressMetric').textContent=completed+'/6';const hero=completed===6?buildHero():null;$('powerMetric').textContent=hero?total(hero)+'/42':'—/42'}
 function imageMarkup(c){return '<div class="portrait"><span class="placeholder">Loading portrait…</span><img data-img="'+esc(c.name)+'" alt="'+esc(displayName(c))+'" hidden></div>'}
 async function loadPic(c,force){if(!force&&pics.has(c.name))return pics.get(c.name);const api=async p=>{const r=await fetch('https://marvel.fandom.com/api.php?'+new URLSearchParams(Object.assign({},p,{action:'query',format:'json',origin:'*'})),{cache:'force-cache',credentials:'omit',headers:{Accept:'application/json'}});if(!r.ok)throw Error('Portrait lookup failed');return r.json()},usable=u=>u&&!/(no[_-]?image|missing[_-]?image|placeholder|default[_-]?avatar|logo|wordmark)/i.test(u);try{const path=decodeURIComponent(new URL(c.url).pathname.split('/wiki/')[1]||'').replace(/_/g,' '),data=force?null:await api({prop:'pageimages',piprop:'thumbnail|original',pithumbsize:'900',titles:path,redirects:'1'}),page=data?Object.values(data.query?.pages||{})[0]:null;let url=page?.original?.source||page?.thumbnail?.source||'';if(force||!usable(url)){const files=await api({prop:'images',imlimit:'35',titles:page?.title||path,redirects:'1'}),list=Object.values(files.query?.pages||{})[0]?.images||[],words=base(c.name).toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>2),candidates=list.filter(x=>!/(logo|wordmark|icon|symbol|banner|header|cover|comic|issue|map|flag|team.?logo)/i.test(x.title)).sort((a,b)=>{const score=x=>words.reduce((n,w)=>n+(x.title.toLowerCase().includes(w)?2:0),0);return score(b)-score(a)}).slice(0,20);if(candidates.length){const info=await api({prop:'imageinfo',iiprop:'url',iiurlwidth:'900',titles:candidates.map(x=>x.title).join('|')}),found=Object.values(info.query?.pages||{}).map(p=>p.imageinfo?.[0]).filter(Boolean),best=found.find(x=>usable(x.thumburl||x.url));url=best?.thumburl||best?.url||''}}if(usable(url)){pics.set(c.name,url);return url}return ''}catch(e){console.warn('Portrait unavailable for '+c.name,e);return ''}}
