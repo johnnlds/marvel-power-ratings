@@ -38,7 +38,7 @@ function weightedDraftOptions(round,used){
   const character=chosen.candidates[Math.floor(Math.random()*chosen.candidates.length)];
   options.push(character.name);excluded.add(character.name);
  }
- if(options.length<3){const fallback=shuffled(chars.filter(c=>c.name!==BOSS_NAME&&!excluded.has(c.name))).slice(0,3-options.length);options.push(...fallback.map(c=>c.name))}
+ if(options.length<3){const fallback=shuffled(chars.filter(c=>!GAUNTLET_OPPONENTS.some(o=>o.name===c.name)&&!excluded.has(c.name))).slice(0,3-options.length);options.push(...fallback.map(c=>c.name))}
  return shuffled(options);
 }
 function newState(){state={date:localDate(),round:0,rounds:[],phase:'draft',fightIndex:0,result:null};ensureRound();save()}
