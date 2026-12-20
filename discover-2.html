@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101014">
+<title>Discover 2.0 | Marvel Power Grids</title>
+<style>
+:root{--bg:#0d0d11;--panel:#17171d;--panel2:#202027;--line:#34343d;--muted:#a2a2ae;--text:#f5f5f7;--red:#ed1d24;--red2:#ff4a50;--gold:#ffcc57;--green:#74e0a2;--radius:16px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#42151b 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}a{color:#ff777b}a:hover{color:white}.wrap{max-width:1320px;margin:auto;padding:0 24px}
+header{position:sticky;top:0;z-index:20;background:#101014eF;backdrop-filter:blur(18px);border-bottom:1px solid #292930}
+.top{height:72px;display:flex;align-items:center;gap:24px}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:white;font-weight:950;letter-spacing:-.7px;font-size:21px;white-space:nowrap}.logo{display:grid;place-items:center;width:39px;height:39px;background:var(--red);border-radius:9px;font-weight:1000;font-size:20px;transform:skew(-5deg);box-shadow:0 5px 20px #ed1d2433}.brand span:last-child{color:var(--red2)}nav{display:flex;gap:6px;margin-left:auto}nav button{border:0;color:#b9b9c4;background:transparent;padding:10px 14px;border-radius:9px;font-weight:700}nav a{border:0;color:#b9b9c4;background:transparent;padding:10px 14px;border-radius:9px;font-weight:700;text-decoration:none}nav a:hover{background:#2b2023;color:white}nav button.active,nav button:hover{background:#2b2023;color:white}.nav-toggle{display:none}
+.hero{padding:50px 0 26px}.eyebrow{color:var(--red2);text-transform:uppercase;font-size:11px;letter-spacing:2px;font-weight:900;display:flex;gap:8px;align-items:center}.eyebrow:before{content:"";width:22px;height:3px;background:var(--red)}h1{font-size:clamp(38px,6vw,68px);letter-spacing:-2.7px;line-height:.99;margin:14px 0 18px;font-weight:1000;max-width:760px}h1 em{font-style:normal;color:var(--red)}.hero p{max-width:670px;color:#b8b8c3;font-size:16px;margin:0 0 25px}.stats{display:flex;gap:10px;flex-wrap:wrap}.statpill{border:1px solid var(--line);background:#17171dcc;border-radius:10px;padding:10px 14px;min-width:120px}.statpill strong{display:block;font-size:21px;line-height:1.2}.statpill span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px}
+main{padding-bottom:64px}.section{display:none}.section.active{display:block}.filter-toggle{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;color:var(--muted);font-size:13px;cursor:pointer}.filter-toggle input{accent-color:var(--red);width:16px;height:16px}.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:24px 0 18px}.searchbox{position:relative;flex:1;min-width:220px}.searchbox span{position:absolute;left:14px;top:11px;color:#888}.searchbox input{padding-left:40px;width:100%}input,select{background:#19191f;border:1px solid #3a3a44;color:white;padding:11px 13px;border-radius:10px;outline:none;min-height:44px}input:focus,select:focus{border-color:var(--red);box-shadow:0 0 0 3px #ed1d2420}select{max-width:100%}.muted{color:var(--muted)}.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-top:18px}.section-head h2{font-size:25px;letter-spacing:-.8px;margin:0}.section-head p{color:var(--muted);margin:5px 0 0}.results-count{color:var(--muted);font-size:13px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.char-card{background:linear-gradient(145deg,#1c1c23,#141419);border:1px solid #303039;border-radius:14px;overflow:hidden;min-width:0;transition:transform .18s,border-color .18s;cursor:pointer}.char-card:hover{transform:translateY(-3px);border-color:#a13a40}.card-top{height:7px;background:linear-gradient(90deg,var(--red),#791018)}.card-content{padding:16px}.char-name{font-weight:850;font-size:16px;line-height:1.25;margin:0 0 5px;overflow-wrap:anywhere}.earth{font-size:11px;color:#9999a6;margin-bottom:13px}.mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.mini-stat{background:#25252d;border-radius:7px;padding:7px 6px;text-align:center}.mini-stat b{font-size:15px;display:block}.mini-stat span{font-size:9px;text-transform:uppercase;letter-spacing:.5px;color:#a5a5b1}.card-foot{border-top:1px solid #303039;margin-top:13px;padding-top:11px;display:flex;justify-content:space-between;align-items:center;gap:6px}.score{font-weight:900;font-size:13px}.score small{font-size:10px;color:var(--muted);font-weight:600}.text-btn{border:0;background:transparent;color:#ff777b;font-weight:800;font-size:12px;padding:3px}.text-btn:hover{color:white}.keep-btn{border:1px solid #5a3438;background:#281a1e;color:#ffc2c4;border-radius:7px;padding:5px 8px;font-size:11px;font-weight:850;white-space:nowrap}.keep-btn.kept{background:#ed1d24;border-color:#ed1d24;color:white}.keep-btn:hover{border-color:#ff777b;color:white}.clear-kept{white-space:nowrap}.clear-kept:disabled{opacity:.4;cursor:not-allowed}.card-keep-row{display:flex;justify-content:flex-end;margin-top:9px}.empty{grid-column:1/-1;padding:40px;text-align:center;color:var(--muted);border:1px dashed #41414c;border-radius:14px}.load{padding:50px;text-align:center;color:#c8c8d0}.spinner{display:inline-block;width:20px;height:20px;border:2px solid #444;border-top-color:var(--red);border-radius:50%;animation:spin .8s linear infinite;vertical-align:middle;margin-right:9px}@keyframes spin{to{transform:rotate(360deg)}}
+.pagination{display:flex;justify-content:center;align-items:center;gap:14px;padding:24px}.btn{border:1px solid #45454f;background:#25252d;color:white;border-radius:9px;padding:10px 15px;font-weight:800}.btn:hover{border-color:var(--red);background:#342024}.btn.primary{background:var(--red);border-color:var(--red)}.btn.primary:hover{background:#ff353b}.btn:disabled{opacity:.35;cursor:not-allowed}
+.panel{background:linear-gradient(145deg,#1b1b22,#141419);border:1px solid #303039;border-radius:var(--radius);padding:22px}.panel h3{margin:0 0 7px;font-size:19px}.panel p{margin:0;color:var(--muted)}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}.field-label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#a5a5b0;font-weight:850;margin-bottom:7px}.wide-select{width:100%;margin-bottom:18px}.compare-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:20px 0 8px}.compare-title{font-weight:900;font-size:18px}.versus{font-size:11px;font-weight:1000;color:var(--red);border:1px solid #733137;border-radius:6px;padding:4px 7px}.compare-row{display:grid;grid-template-columns:1fr 100px 1fr;align-items:center;gap:10px;margin:17px 0}.compare-val{font-size:21px;font-weight:950}.compare-val.right{text-align:right}.compare-val.winner{color:var(--green)}.compare-label{text-align:center;font-size:11px;color:#b7b7c2;font-weight:800;text-transform:uppercase}.compare-track{height:6px;background:#33333d;border-radius:10px;overflow:hidden;display:flex;margin-top:5px}.compare-track .leftbar{margin-left:auto;background:var(--red);height:100%;border-radius:10px}.compare-track .rightbar{background:#8c8c98;height:100%;border-radius:10px}.compare-person{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rank-table{width:100%;border-collapse:collapse;margin-top:14px}.rank-table th{text-align:left;color:#9999a7;text-transform:uppercase;font-size:10px;letter-spacing:1px;padding:12px 10px;border-bottom:1px solid #3a3a44}.rank-table td{padding:13px 10px;border-bottom:1px solid #2c2c34}.rank-table tr:hover td{background:#ffffff06}.rank-num{color:#777783;font-weight:900;width:48px}.rank-score{font-weight:950;color:#ff6a70}.rank-name{font-weight:800}.rank-name button{background:none;border:0;color:white;padding:0;text-align:left;font-weight:800}.rank-name button:hover{color:#ff777b}.barline{height:5px;background:#34343e;border-radius:5px;overflow:hidden;min-width:50px}.barline i{display:block;height:100%;background:var(--red)}.table-wrap{overflow-x:auto}.profile-overlay{position:fixed;inset:0;background:#000b;z-index:40;display:none;align-items:center;justify-content:center;padding:18px}.profile-overlay.open{display:flex}.profile{width:min(780px,100%);max-height:90vh;overflow:auto;background:#17171d;border:1px solid #4b3034;border-radius:18px;box-shadow:0 30px 100px #000c}.profile-head{padding:24px 26px;background:linear-gradient(110deg,#48151a,#1a171b 70%);position:relative}.profile-head h2{font-size:29px;line-height:1.15;margin:7px 38px 4px;overflow-wrap:anywhere}.profile-head .sub{color:#c1aeb0;margin-left:38px;font-size:12px}.profile-image-wrap{padding:18px 24px 0;text-align:center;background:#17171d}.profile-image-wrap img{max-width:100%;width:auto;height:auto;max-height:280px;object-fit:contain;margin:0 auto;border-radius:8px}.profile-image-status{padding:18px 10px;color:#c6c6d0;font-size:12px;overflow-wrap:anywhere}.profile-image-credit{font-size:10px;color:#888894;margin-top:6px}.close{position:absolute;right:17px;top:16px;border:1px solid #ffffff30;background:#ffffff12;color:white;border-radius:8px;width:36px;height:36px;font-size:21px}.profile-body{padding:24px 26px}.profile-summary{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-bottom:22px}.profile-summary strong{font-size:27px}.stat-row{display:grid;grid-template-columns:135px 1fr 48px;align-items:center;gap:12px;margin:16px 0}.stat-row label{font-weight:750;font-size:13px}.stat-track{height:9px;border-radius:10px;background:#33333c;overflow:hidden;position:relative}.stat-track span{display:block;height:100%;background:linear-gradient(90deg,#a70f18,var(--red2));border-radius:10px 0 0 10px;position:relative;z-index:1}.stat-track .range-segment{position:absolute;top:0;height:100%;background:repeating-linear-gradient(135deg,#fff,#fff 3px,#bfc0c8 3px,#bfc0c8 6px);border-left:1px solid #fff;box-sizing:border-box}.stat-num{text-align:right;font-weight:950}.character-bio{margin:18px 0 20px;padding:15px 16px;border:1px solid #34343d;border-radius:12px;background:#1c1c23}.character-bio p{margin:5px 0 13px;color:#d8d8e0;font-size:14px}.character-bio p:last-child{margin-bottom:0}.range-note{font-size:12px;color:var(--muted);margin-top:16px;padding-top:14px;border-top:1px solid #34343c}.profile-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}.notice{font-size:12px;color:#b2b2bd;border-left:3px solid var(--red);padding:9px 12px;background:#211a1c;margin-top:18px}.footer{border-top:1px solid #292930;padding:24px 0 35px;color:#8c8c98;font-size:12px}.footer a{color:#d3d3dc}.hidden{display:none!important}
+.fight-select-grid{grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);align-items:start}.fight-versus{padding:42px 0 0}.fight-search-wrap{position:relative}.fight-dropdown{display:none!important}.fight-combo{position:relative;margin-top:7px;margin-bottom:12px}.fight-combo-trigger{width:100%;text-align:left;background:#111116;border:1px solid #484852;color:#fff;border-radius:9px;padding:12px 14px;font:inherit;cursor:pointer}.fight-combo-trigger:after{content:'▾';float:right;color:#aaa}.fight-combo-panel{position:absolute;z-index:40;top:calc(100% + 5px);left:0;right:0;background:#19191f;border:1px solid #454550;border-radius:10px;box-shadow:0 15px 35px #000b;padding:9px}.fight-combo-search{width:100%;background:#111116;border:1px solid #484852;color:#fff;border-radius:7px;padding:10px 11px;font:inherit;outline:none;margin-bottom:7px}.fight-combo-search:focus{border-color:var(--red2)}.fight-combo-options{max-height:260px;overflow-y:auto;overscroll-behavior:contain}.fight-combo-option{display:block;width:100%;text-align:left;padding:9px 10px;background:transparent;border:0;border-bottom:1px solid #303039;color:#fff;cursor:pointer}.fight-combo-option:hover,.fight-combo-option:focus{background:#302024}.fight-combo-option small{display:block;color:#9999a6;margin-top:2px}.fight-combo-empty{padding:12px;color:#aaa;font-size:13px}.fight-dropdown-label{margin-top:12px}.fight-search{width:100%;background:#111116;border:1px solid #484852;color:#fff;border-radius:9px;padding:12px 14px;font:inherit;outline:none}.fight-search:focus{border-color:var(--red2)}.fight-suggestions{position:absolute;z-index:30;top:calc(100% + 5px);left:0;right:0;max-height:300px;overflow:auto;background:#19191f;border:1px solid #454550;border-radius:10px;box-shadow:0 15px 35px #000b}.fight-suggestion{display:block;width:100%;text-align:left;padding:10px 12px;background:transparent;border:0;border-bottom:1px solid #303039;color:#fff;cursor:pointer}.fight-suggestion:hover,.fight-suggestion:focus{background:#302024}.fight-suggestion small{display:block;color:#9999a6;margin-top:2px}.fight-character-preview{min-height:160px;margin-top:12px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;text-align:center;background:#17171d;border:1px solid #35353f;border-radius:11px;padding:12px}.fight-character-preview img{display:block;max-width:100%;width:auto;height:180px;object-fit:contain;border-radius:6px}.fight-character-preview strong{font-size:22px;line-height:1.2;flex:0 0 auto}.fight-preview-placeholder,.fight-image-status{font-size:12px;color:#9999a6}.fight-side-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.fight-side{min-width:0;background:#1a1a21;border:1px solid #383842;border-radius:12px;padding:14px}.fight-side h4{margin:0 0 12px;color:#fff}.fight-side .fight-table{min-width:0}.fight-side .fight-table th,.fight-side .fight-table td{padding:9px 7px}.fight-side .fight-table td:last-child{white-space:nowrap}.fight-tiebreak-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.fight-tiebreak-card{background:#1a1a21;border:1px solid #383842;border-radius:10px;padding:12px}.fight-tiebreak-card strong{display:block;margin-bottom:5px}.fight-tiebreak-card span{font-size:13px;color:#d4d4dc}.fight-tiebreak-card.decides{border-color:#4d9d70}.fight-side-score{font-weight:900;margin:12px 0 0}@media(max-width:720px){.fight-select-grid{grid-template-columns:1fr;gap:12px}.fight-versus{padding:0}.fight-side-grid,.fight-tiebreak-grid{grid-template-columns:1fr}.fight-side .fight-table{min-width:0}.fight-side .fight-table th,.fight-side .fight-table td{font-size:11px;padding:7px 5px}}.fight-select-grid{display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);gap:18px;align-items:start}.fight-versus{text-align:center;color:var(--red2);font-weight:1000;font-size:16px;padding-bottom:34px}.fight-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.fight-actions .btn{min-width:130px}.fight-results{margin-top:20px}.fight-verdict{padding:24px;background:linear-gradient(120deg,#42151b,#1a171b 75%);border:1px solid #713239;border-radius:15px;margin:18px 0}.fight-verdict .eyebrow{margin-bottom:8px}.fight-verdict h3{font-size:clamp(25px,4vw,38px);letter-spacing:-1px;margin:0;color:#fff}.fight-verdict p{color:#d0c4c6;margin:0}.fight-score-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.fight-score-card{background:#202027;border:1px solid #383842;border-radius:12px;padding:15px}.fight-score-card.winner{border-color:#4d9d70;background:#19251f}.fight-score-card strong{display:block;font-size:25px}.fight-score-card span{font-size:12px;color:var(--muted)}.fight-work{margin-top:18px}.fight-work h3{margin:0 0 10px}.fight-table-wrap{overflow-x:auto}.fight-table{width:100%;border-collapse:collapse;min-width:560px}.fight-table th,.fight-table td{padding:11px 10px;border-bottom:1px solid #34343d;text-align:left;vertical-align:middle}.fight-table th{font-size:10px;text-transform:uppercase;letter-spacing:.8px;color:#aaaab5}.fight-table td{font-size:13px}.fight-table .point{font-weight:900;color:var(--green)}.fight-table .no-point{color:#9999a6}.fight-total{font-weight:900}.fight-tiebreak-list{margin:0;padding-left:22px}.fight-tiebreak-list li{padding:5px 0;color:#d8d8e0}.fight-tiebreak-list li strong{color:white}.fight-method{font-size:12px;color:var(--muted);margin-top:14px;padding-top:12px;border-top:1px solid #34343d}.fight-pill{display:inline-block;border:1px solid #4c4c58;background:#25252d;border-radius:7px;padding:4px 8px;font-size:11px;font-weight:800}.fight-pill.win{color:var(--green);border-color:#397451}@media(max-width:720px){.fight-select-grid{grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr);gap:6px;align-items:start}.fight-picker{min-width:0}.fight-picker .field-label{font-size:12px}.fight-combo-trigger{padding:10px 7px;font-size:12px;overflow-wrap:anywhere}.fight-versus{padding:40px 0 0;font-size:12px}.fight-character-preview{min-width:0}.fight-character-preview img{max-width:100%;height:auto;object-fit:contain}.fight-score-grid{grid-template-columns:1fr}}@media(max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{padding-top:38px}}
+@media(max-width:720px){.wrap{padding:0 15px}.top{height:62px;gap:10px}.brand{font-size:17px}.logo{width:34px;height:34px}.nav-toggle{display:block;margin-left:auto;background:transparent;color:white;border:1px solid #444;border-radius:8px;padding:7px 10px}nav{display:none;position:absolute;top:61px;left:0;right:0;background:#121216;padding:10px 15px;border-bottom:1px solid #333;flex-direction:column}nav.open{display:flex}nav button{text-align:left}.hero{padding:35px 0 12px}h1{letter-spacing:-1.5px}.hero p{font-size:14px}.statpill{min-width:calc(50% - 6px);flex:1}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card-content{padding:12px}.char-name{font-size:14px}.earth{font-size:10px}.mini-stat{padding:6px 3px}.mini-stat span{font-size:8px}.two-col{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.results-count{white-space:normal}.rank-table th,.rank-table td{padding:11px 7px}.rank-table th:nth-child(3),.rank-table td:nth-child(3){display:none}.profile-head{padding:22px 18px}.profile-head h2{font-size:23px;margin-left:0;margin-top:15px}.profile-head .sub{margin-left:0}.profile-body{padding:18px}.stat-row{grid-template-columns:100px 1fr 36px;gap:8px}.compare-row{grid-template-columns:1fr 80px 1fr;gap:6px}.compare-val{font-size:18px}}
+@media(max-width:390px){.grid{grid-template-columns:1fr}.mini-grid{grid-template-columns:repeat(6,1fr)}.mini-stat span{font-size:7px}.mini-stat b{font-size:13px}}
+.compare-search-wrap{position:relative;max-width:620px}.compare-search-wrap .searchbox{width:100%}.compare-suggestions{position:absolute;z-index:20;top:calc(100% + 5px);left:0;right:0;max-height:320px;overflow:auto;background:#19191f;border:1px solid #454550;border-radius:10px;box-shadow:0 15px 35px #0009}.compare-suggestion{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;padding:11px 13px;border:0;border-bottom:1px solid #303039;background:transparent;color:#fff}.compare-suggestion:hover{background:#302024}.compare-suggestion span{color:#9999a6;font-size:11px}.compare-no-results,.compare-empty{padding:16px;color:#9999a6;font-size:13px}.compare-selected-head{display:flex;justify-content:space-between;align-items:center;margin-top:22px}.compare-selected{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}.compare-chip{display:inline-flex;align-items:center;gap:8px;background:#2b2023;border:1px solid #663138;border-radius:8px;padding:6px 8px 6px 11px;font-size:12px}.compare-chip button{background:transparent;border:0;color:#ff999c;font-size:18px;line-height:1;padding:0 2px}.compare-table-wrap{overflow-x:auto;max-width:100%}.multi-compare{width:100%;min-width:600px;border-collapse:collapse}.multi-compare th,.multi-compare td{padding:12px 10px;text-align:left;border-bottom:1px solid #303039;vertical-align:top}.multi-compare thead th{color:#ff9a9d;font-size:12px;min-width:115px;max-width:200px;overflow-wrap:anywhere}.multi-compare tbody th{font-size:12px;white-space:nowrap;color:#c6c6d0}.multi-compare td strong{font-size:17px}.multi-compare td strong.category-winner{color:var(--green)}.multi-compare td small{display:block;color:#9999a6;font-size:10px;margin-top:3px}.compare-meter{height:5px;background:#35353f;border-radius:5px;overflow:hidden;margin-top:7px;min-width:50px}.compare-meter i{display:block;height:100%;background:var(--red)}.compare-total-row th,.compare-total-row td{background:#ffffff06}.compare-total-row td strong{color:#ff8d91}.total-mode-toggle{white-space:nowrap;flex-shrink:0}.compare-panel .field-label{margin-bottom:8px}.compare-selected-head .field-label{margin:0}.compare-selected-head .btn:disabled{opacity:.4;cursor:not-allowed}
+.explained-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}.explained-card h3{color:#fff;margin:0 0 6px;font-size:19px}.explained-card p{color:#b8b8c3;margin:0 0 12px}.explained-card ol{margin:0;padding-left:24px;color:#e4e4e9}.explained-card li{padding:3px 0 3px 4px}.explained-card li::marker{color:var(--red2);font-weight:900}@media(max-width:700px){.explained-grid{grid-template-columns:1fr}}
+/* Keep both Fight portrait windows at a consistent paper-like proportion. */
+.fight-character-preview{width:100%;aspect-ratio:8.5/11;min-height:0;overflow:hidden}
+.fight-character-preview img{width:100%;height:calc(100% - 34px);max-width:100%;max-height:calc(100% - 34px);object-fit:contain;flex:1 1 auto;min-height:0}
+
+.fight-score-card.winner{border:2px solid #55d98a;background:#17291f;box-shadow:0 0 0 1px #55d98a33}.fight-winner-announcement{text-align:center;margin:18px 0 2px;font-size:clamp(25px,4vw,36px);color:#8cf0b0;letter-spacing:-.7px}.fight-details{margin-top:16px}.fight-details>summary{cursor:pointer;font-size:17px;font-weight:900;list-style:none;display:flex;align-items:center;justify-content:space-between}.fight-details>summary::-webkit-details-marker{display:none}.fight-details>summary:after{content:'+';color:var(--red2);font-size:23px}.fight-details[open]>summary:after{content:'−'}.fight-details[open]>summary{padding-bottom:16px;border-bottom:1px solid #34343d}.fight-details .fight-work{margin-top:18px}
+
+.fight-character-preview.winner{border:2px solid #55d98a;background:#17291f;box-shadow:0 0 0 1px #55d98a33,0 0 18px #55d98a22}.fight-tiebreak-summary{padding:14px 16px}.fight-tiebreak-steps{margin:0;padding-left:24px}.fight-tiebreak-steps li{padding:7px 2px;color:#e2e2e8;border-bottom:1px solid #34343d}.fight-tiebreak-steps li:last-child{border-bottom:0}.fight-tiebreak-steps li strong{color:#fff}
+
+/* Pick-the-winner Fight Test */
+.fight-guess-board{margin-top:18px;padding:clamp(14px,3vw,28px)}
+.fight-guess-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,3vw,28px);max-width:900px;margin:0 auto}
+.fight-guess-card{min-width:0;min-height:360px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px;background:#111116;border:2px solid #3a3a45;border-radius:14px;color:#fff;cursor:pointer;transition:border-color .16s,box-shadow .16s,transform .16s}
+.fight-guess-card:hover:not(:disabled){border-color:#a34a50;transform:translateY(-2px)}
+.fight-guess-card:disabled{cursor:default}
+.fight-guess-card img{display:block;width:100%;height:280px;object-fit:contain}
+.fight-guess-card .fight-guess-name{font-size:clamp(16px,2vw,22px);font-weight:900;line-height:1.2;text-align:center;overflow-wrap:anywhere}
+.fight-guess-card.correct{border-color:#55d68a;box-shadow:0 0 0 3px #55d68a55,0 0 28px #55d68a35;animation:fightGuessFlash .65s ease}
+@keyframes fightGuessFlash{0%,100%{box-shadow:0 0 0 3px #55d68a55,0 0 28px #55d68a35}50%{box-shadow:0 0 0 7px #55d68a88,0 0 38px #55d68a66}}
+.fight-guess-hint{text-align:center;color:var(--muted);margin:18px 0 0;font-weight:750}
+.fight-guess-loading{text-align:center;color:var(--muted);grid-column:1/-1;padding:50px 10px}
+.fight-loss-overlay{position:fixed;inset:0;z-index:60;background:#000c;display:flex;align-items:center;justify-content:center;padding:18px}
+.fight-loss-overlay.hidden{display:none!important}
+.fight-loss-dialog{width:min(420px,100%);background:#19191f;border:1px solid #70383d;border-radius:18px;padding:30px;text-align:center;box-shadow:0 20px 70px #000a}
+.fight-loss-dialog h2{font-size:34px;margin:8px 0}
+.fight-test-breakdown{margin:18px 0 22px;text-align:left;max-height:58vh;overflow:auto;padding:8px 0}.fight-test-attribute-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fight-test-attribute-side{min-width:0;background:#202027;border:1px solid #383842;border-radius:10px;padding:10px}.fight-test-attribute-side h3{font-size:13px;line-height:1.25;overflow-wrap:anywhere;margin:0 0 8px}.fight-test-attribute-side table{width:100%;border-collapse:collapse}.fight-test-attribute-side th,.fight-test-attribute-side td{font-size:12px;padding:6px 2px;border-bottom:1px solid #363640}.fight-test-attribute-side th{text-align:left;color:#c1c1cb;font-weight:600}.fight-test-attribute-side td{text-align:right;font-weight:850}.fight-test-attribute-side .fight-test-attribute-total th,.fight-test-attribute-side .fight-test-attribute-total td{color:#ff777b;border-bottom:0;padding-top:9px}.fight-test-more-button{display:block;width:100%;margin-top:12px}.fight-test-more-info{margin-top:12px;padding:12px;background:#202027;border:1px solid #383842;border-radius:10px}.fight-test-more-info h3{font-size:15px;margin:0 0 8px}.fight-test-more-info .breakdown-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:12px}.fight-test-more-info .breakdown-result{font-weight:750;text-align:right;white-space:nowrap}.fight-test-more-info .breakdown-detail{grid-column:1/-1;color:var(--muted);font-size:11px;margin:0}.fight-test-more-info .breakdown-win{color:#36b66a}.fight-test-more-info .breakdown-loss{color:#e16b6b}.fight-test-more-info .breakdown-total{font-weight:800}.fight-loss-score{font-size:64px;font-weight:1000;line-height:1.1;color:#fff;margin-top:18px}
+.fight-loss-dialog p{color:var(--muted);margin:4px 0 22px}
+@media(max-width:650px){.fight-test-attribute-grid{grid-template-columns:1fr 1fr;gap:7px}.fight-test-attribute-side{padding:7px}.fight-test-attribute-side th,.fight-test-attribute-side td{font-size:11px}.fight-guess-board{padding:10px}.fight-guess-cards{gap:8px}.fight-guess-card{min-height:250px;padding:10px 7px;gap:10px}.fight-guess-card img{height:190px}.fight-guess-card .fight-guess-name{font-size:15px}}
+
+/* Discover 2.0 is a focused roster browser; other database tabs remain hidden. */
+.section:not(#discover){display:none!important}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+<a class="brand" href="#" aria-label="Marvel Power Grids home"><span class="logo">M</span><span>MARVEL <span>POWER GRIDS</span></span></a>
+<button class="nav-toggle" id="navToggle" aria-label="Open navigation">☰</button>
+<nav id="nav"><button type="button" onclick="location.href=&quot;index.html&quot;">Discover</button><button class="active" type="button">Discover 2.0</button><button type="button" onclick="location.href=&quot;game.html&quot;">Daily Gauntlet</button><button type="button" onclick="location.href=&quot;movie-ranking.html&quot;">Movie Ranking</button></nav>
+</div></header>
+<div class="wrap">
+<main>
+<section class="section active" id="discover">
+<div class="section-head"><div><h2>Discover 2.0</h2><p>Browse the Earth-616 characters eligible for the game. Every character here is part of the current game roster.</p></div><div class="results-count" id="discoverCount">Loading character data…</div></div>
+<div class="toolbar"><div class="searchbox"><span>⌕</span><input id="search" type="search" placeholder="Search characters…" autocomplete="off" aria-label="Search characters"></div><button class="btn primary" id="earth616Only" type="button" aria-pressed="true" disabled>Earth-616 game roster</button><button class="btn total-mode-toggle" id="discoverTotalMode" type="button" aria-pressed="false">Show max totals</button><select id="sort" aria-label="Sort characters"><option value="power">Highest Total</option><option value="name">Name A–Z</option><option value="durability">Highest durability</option><option value="strength">Highest strength</option><option value="intelligence">Highest intelligence</option><option value="energy">Highest energy projection</option><option value="speed">Highest speed</option></select><button class="btn clear-kept" id="clearKept" type="button" title="Remove all saved characters" disabled>Clear kept characters</button></div>
+<div id="cards" class="grid"><div class="load"><span class="spinner"></span>Loading Marvel character data…</div></div>
+<div class="pagination"><button class="btn" id="prevPage" disabled>← Previous</button><span class="muted" id="pageLabel">Page 1</span><button class="btn" id="nextPage" disabled>Next →</button></div>
+</section>
+<section class="section" id="compare">
+ <div class="section-head"><div><h2>Compare characters</h2><p>Search for characters and add up to 10 to compare their highest recorded ratings.</p></div><button class="btn total-mode-toggle" id="compareTotalMode" type="button" aria-pressed="false">Show max totals</button></div>
+ <div class="panel compare-panel" style="margin-top:18px">
+ <label class="field-label" for="compareSearch">Find a character</label>
+ <div class="compare-search-wrap"><div class="searchbox"><span>⌕</span><input id="compareSearch" type="search" placeholder="Type a character name or alias…" autocomplete="off" aria-label="Search characters to compare"></div><div id="compareSuggestions" class="compare-suggestions hidden" role="listbox"></div></div>
+ <div class="compare-selected-head"><span class="field-label">Selected characters <span id="compareCount">(0/10)</span></span><button class="btn" id="clearCompare" type="button">Clear all</button></div>
+ <div id="compareSelected" class="compare-selected"></div><div class="compare-head"><span class="muted" style="font-size:12px">ATTRIBUTE RATINGS · MAXIMUM RECORDED</span><span class="versus">POWER GRID</span></div><div id="compareRows"></div>
+ <div class="notice">These are source-dataset ratings, not a prediction of who would win a fight. Where an attribute has a range, its highest recorded value is shown here. Total uses the lower value for any attribute with a range.</div>
+ </div></section>
+<section class="section" id="fight">
+ <div class="section-head"><div><h2>Fight</h2><p>Choose two characters to run a Power Grid matchup and see every comparison behind the result.</p></div></div>
+ <div class="panel fight-panel" style="margin-top:18px">
+  <div class="fight-actions" style="margin-bottom:16px"><button class="btn" id="fight616Only" type="button" aria-pressed="false">Earth-616 only</button><span class="muted">When active, the character pickers show only Earth-616 characters.</span></div>
+  <div class="fight-select-grid">
+   <div class="fight-picker" data-fight-side="1"><label class="field-label" for="fightCharacter1">Character 1</label><div class="fight-combo"><button type="button" class="fight-combo-trigger" id="fightTrigger1" aria-expanded="false">Choose a character…</button><div class="fight-combo-panel hidden" id="fightPanel1"><input type="search" class="fight-combo-search" id="fightComboSearch1" placeholder="Search characters or aliases…" autocomplete="off"><div class="fight-combo-options" id="fightComboOptions1"></div></div></div><select id="fightCharacter1" class="fight-dropdown hidden"><option value="">Choose a character…</option></select><div class="fight-character-preview" id="fightPreview1"><div class="fight-preview-placeholder">Select a character to see their portrait.</div></div></div>
+   <div class="fight-versus">VS</div>
+   <div class="fight-picker" data-fight-side="2"><label class="field-label" for="fightCharacter2">Character 2</label><div class="fight-combo"><button type="button" class="fight-combo-trigger" id="fightTrigger2" aria-expanded="false">Choose a character…</button><div class="fight-combo-panel hidden" id="fightPanel2"><input type="search" class="fight-combo-search" id="fightComboSearch2" placeholder="Search characters or aliases…" autocomplete="off"><div class="fight-combo-options" id="fightComboOptions2"></div></div></div><select id="fightCharacter2" class="fight-dropdown hidden"><option value="">Choose a character…</option></select><div class="fight-character-preview" id="fightPreview2"><div class="fight-preview-placeholder">Select a character to see their portrait.</div></div></div>
+  </div>
+  <div class="fight-actions"><button class="btn primary" id="fightButton" type="button" disabled>Fight</button><span class="muted" id="fightHint">Select two different characters.</span></div>
+ </div>
+ <div id="fightResults" class="hidden"></div>
+</section>
+<section class="section" id="fightTest">
+ <div class="section-head"><div><h2>Fight Test</h2><p>Pick the character you think will win each matchup. Keep your streak going.</p></div><div class="results-count" id="fightTestScore">Score: 0</div></div>
+ <div class="fight-guess-board panel">
+  <div class="fight-guess-cards" id="fightTestCards"><div class="fight-guess-loading">Loading characters…</div></div>
+  <p class="fight-guess-hint" id="fightTestHint">Choose the winner.</p>
+ </div>
+</section>
+<div class="fight-loss-overlay hidden" id="fightTestLoss" role="dialog" aria-modal="true" aria-labelledby="fightTestLossTitle">
+ <div class="fight-loss-dialog">
+  <div class="eyebrow">Fight Test</div><h2 id="fightTestLossTitle">You lost</h2>
+  <div class="fight-loss-score" id="fightTestFinalScore">0</div><p>Correct picks</p>
+  <div class="fight-test-breakdown" id="fightTestBreakdown"></div>
+  <button class="btn primary" id="fightTestRestart" type="button">Restart</button>
+ </div>
+</div>
+<section class="section" id="explained">
+ <div class="section-head"><div><h2>Power Grid explained</h2><p>What each of the six attributes measures and how the 1–7 ratings are defined.</p></div></div>
+ <div class="explained-grid">
+  <article class="panel explained-card"><h3>Intelligence</h3><p>The ability to think and process information.</p><ol><li>Slow or Impaired</li><li>Normal</li><li>Learned</li><li>Gifted</li><li>Genius</li><li>Super-Genius</li><li>Omniscient</li></ol></article>
+  <article class="panel explained-card"><h3>Strength</h3><p>The ability to lift (press) weight over one's head.</p><ol><li>Weak: Cannot lift own body weight.</li><li>Normal: Able to lift between own body weight and twice own body weight.</li><li>Peak Human: Able to lift over twice own body weight or up to 800 lbs.</li><li>Superhuman: Able to lift between 800 lbs. and 25 tons.</li><li>Superhuman: Able to lift between 25–75 tons.</li><li>Superhuman: Able to lift between 75–100 tons.</li><li>Incalculable: In excess of 100 tons.</li></ol></article>
+  <article class="panel explained-card"><h3>Speed</h3><p>The ability to move over land by running or flight.</p><ol><li>Below Normal</li><li>Normal</li><li>Superhuman: Able to move at a peak velocity up to 700 mph.</li><li>Speed of Sound: Able to move at a peak velocity between Mach-1 to Mach-2 (approximately 1,520 mph).</li><li>Supersonic: Able to move at a peak velocity between Mach-2 to orbital velocity (approximately 17,000 mph).</li><li>Speed of Light: Able to move at a peak velocity up to 186,000 miles per second.</li><li>Warp Speed: Able to transcend light speed or teleport (instantaneous travel).</li></ol></article>
+  <article class="panel explained-card"><h3>Durability</h3><p>The ability to resist or recover from bodily injury.</p><ol><li>Weak</li><li>Normal</li><li>Enhanced</li><li>Regenerative</li><li>Bulletproof</li><li>Superhuman</li><li>Virtually Indestructible</li></ol></article>
+  <article class="panel explained-card"><h3>Energy Projection</h3><p>The ability to discharge energy.</p><ol><li>None</li><li>Energy discharge on contact</li><li>Single Energy Type: Short range and duration</li><li>Single Energy Type: Medium range and duration</li><li>Single Energy Type: Long range and duration</li><li>Multiple Energy Types</li><li>Virtually unlimited command of all types of energy</li></ol></article>
+  <article class="panel explained-card"><h3>Fighting Skills</h3><p>The proficiency in hand-to-hand combat.</p><ol><li>Poor</li><li>Normal</li><li>Some Training</li><li>Experienced Fighter</li><li>Master of a single form of combat</li><li>Master of several forms of combat</li><li>Master of all forms of combat</li></ol></article>
+ </div>
+</section>
+</main>
+<footer class="footer"><p>Based on Marvel Fandom's <a href="https://marvel.fandom.com/wiki/Power_Grid" target="_blank" rel="noopener">Power Grid</a>. Dataset last updated February 27, 2023.</p><p>Independent fan-made data explorer. Not affiliated with or endorsed by Marvel. Ratings reflect the source dataset and may be incomplete or outdated.</p></footer>
+</div>
+<div class="profile-overlay" id="profileOverlay" role="dialog" aria-modal="true" aria-labelledby="profileName"><div class="profile"><div class="profile-head"><button class="close" id="closeProfile" aria-label="Close profile">×</button><div class="eyebrow">Character file</div><h2 id="profileName"></h2><div class="sub" id="profileSub"></div></div><div class="profile-image-wrap hidden" id="profileImageWrap"><div class="profile-image-status" id="profileImageStatus" role="status">Looking for the source-page image…</div><img id="profileImage" alt="" loading="eager" decoding="async" style="display:none"><div class="profile-image-credit" id="profileImageCredit">Source-page image diagnostic will appear here.</div></div><div class="profile-body"><div class="profile-summary"><div><span class="field-label">Total</span><strong id="profileTotal"></strong></div><span class="versus">POWER GRID</span></div><section class="character-bio"><div class="field-label">Real name</div><p id="profileRealName">Loading…</p><div class="field-label">Current alias</div><p id="profileCurrentAlias">Loading source-page aliases…</p><div class="field-label">Former aliases & other names</div><p id="profileAliases">Loading…</p></section><div id="profileStats"></div><section class="character-bio"><div class="field-label">Powers & abilities</div><ul id="profilePowers"><li>Loading powers from source page…</li></ul></section><div class="range-note" id="profileRange"></div><div class="profile-actions"><button class="btn primary" id="compareThis">Compare this character</button><a class="btn" id="wikiLink" href="#" target="_blank" rel="noopener">Open source page ↗</a></div></div></div></div>
+<script>
+(function(){
+  function showBootError(message){
+    var cards=document.getElementById('cards');
+    if(!cards)return;
+    cards.innerHTML='<div class="empty"><strong>The page could not finish starting.</strong><br><br><span class="muted">'+String(message||'Unknown startup error').replace(/[&<>"]/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]})+'</span><br><br>Send this error message to ChatGPT so the startup problem can be identified.</div>';
+  }
+  window.addEventListener('error',function(event){
+    if(event&&event.error)showBootError(event.error.stack||event.message);
+  });
+  window.addEventListener('unhandledrejection',function(event){
+    var reason=event&&event.reason;
+    showBootError(reason&&(reason.stack||reason.message)||String(reason||'Unhandled promise rejection'));
+  });
+  window.setTimeout(function(){
+    var cards=document.getElementById('cards');
+    if(cards&&cards.textContent.indexOf('Loading Marvel character data')!==-1){
+      showBootError('Startup timed out after 30 seconds. The page script did not complete loading the character data.');
+    }
+  },30000);
+})();
+</script>
+<script>
+(() => {
+'use strict';
+const DATA_URL='./marvel-powers-summary.json';
+const STATS=[
+ {key:'Intelligence',short:'INT',label:'Intelligence',sort:'intelligence'},
+ {key:'Strength',short:'STR',label:'Strength',sort:'strength'},
+ {key:'Speed',short:'SPD',label:'Speed',sort:'speed'},
+ {key:'Durability',short:'DUR',label:'Durability',sort:'durability'},
+ {key:'Energy_Projection',short:'ENG',label:'Energy projection',sort:'energy'},
+ {key:'Fighting_Skills',short:'FIG',label:'Fighting skills',sort:'fighting'}
+];
+const $=id=>document.getElementById(id);
+let characters=[],filtered=[],page=1,activeCharacter=null;const compareNames=[];
+const PAGE_SIZE=24,RANK_SIZE=25;let showMaxTotals=false;
+const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const val=(c,k,mode='max')=>Number(c?.[`${mode} ${k}`]||0);
+const total=(c,mode='min')=>STATS.reduce((n,s)=>n+val(c,s.key,mode),0);
+const baseName=n=>String(n||'').replace(/\s*\(Earth-[^)]+\)\s*$/,'');
+const normalizeName=n=>String(n||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
+const CHARACTER_INFO=[
+{key:'johnathan blaze',aliases:['Ghost Rider','Johnny Blaze'],currentAlias:'Ghost Rider',description:'Johnny Blaze is a human stunt motorcyclist bonded to a Spirit of Vengeance, gaining supernatural abilities including hellfire and the Penance Stare.'},
+{key:'spiderman',aliases:['Peter Parker','Spidey','Your Friendly Neighborhood Spider-Man'],description:'Wall-crawling, superhuman strength and agility, a danger-sensing Spider-Sense, and web-shooters that let him swing and restrain opponents.'},
+{key:'ironman',aliases:['Iron Man','Anthony Stark','Tony Stark','Shellhead'],description:'A genius inventor who fights in powered armor with flight, enhanced strength and durability, repulsor blasts, and a wide range of advanced weapons and sensors.'},
+{key:'cable',aliases:['Nathan Summers','Cable','Soldier X','The Askani\'son'],currentAlias:'Cable',description:'A time-displaced mutant soldier with telepathy, telekinesis, advanced combat training, and powerful futuristic weaponry.'},
+{key:'captainamerica',aliases:['Captain America','Steve Rogers','Steven Rogers','Cap','The Sentinel of Liberty'],description:'Peak-human conditioning enhanced by the Super-Soldier Serum, exceptional tactical skill, and mastery of his nearly indestructible vibranium-alloy shield.'},
+{key:'hulk',aliases:['Bruce Banner','The Incredible Hulk'],description:'Enormous superhuman strength and durability that generally increase with anger, plus powerful leaps and a remarkable capacity to recover from injury.'},
+{key:'thor',aliases:['Thor Odinson','The God of Thunder'],description:'Asgardian god with immense strength and durability, longevity, and command over thunder and lightning, often channeled through enchanted weapons.'},
+{key:'wolverine',aliases:['Logan','James Howlett','Weapon X'],description:'A powerful healing factor, heightened senses, enhanced physical abilities, and retractable adamantium-laced claws in his best-known form.'},
+{key:'deadpool',aliases:['Wade Wilson','The Merc with a Mouth'],description:'An unusually powerful healing factor, skilled marksmanship and swordsmanship, and unpredictable combat tactics.'},
+{key:'captainmarvel',aliases:['Carol Danvers','Ms. Marvel','Binary'],description:'Superhuman strength and durability, flight, and the ability to absorb and project powerful forms of energy.'},
+{key:'blackpanther',aliases:['T’Challa','T Challa'],description:'An exceptionally skilled tactician and martial artist whose enhanced physical abilities, senses, and vibranium technology support stealth and close combat.'},
+{key:'doctorstrange',aliases:['Stephen Strange','Sorcerer Supreme'],description:'A master of the mystic arts who uses spells, magical shields, portals, astral projection, and other forms of supernatural energy manipulation.'},
+{key:'scarletwitch',aliases:['Wanda Maximoff','The Scarlet Witch'],description:'A powerful magic user associated with chaos magic, energy manipulation, and reality-altering effects; her capabilities vary significantly by story and era.'},
+{key:'vision',aliases:['The Vision'],description:'An android with superhuman strength and durability, flight, density manipulation, and an energy beam traditionally associated with the solar gem in his forehead.'},
+{key:'antman',aliases:['Scott Lang','Hank Pym','Giant-Man'],description:'Uses Pym Particles and specialized technology to change size; depending on the identity and suit, he can also communicate with ants and grow to giant proportions.'},
+{key:'wasp',aliases:['Janet van Dyne','Hope van Dyne'],description:'Uses Pym Particle technology to shrink, fly with insect-like wings, and fire bio-electric energy blasts commonly called wasp stings.'},
+{key:'hawkeye',aliases:['Clint Barton','Kate Bishop'],description:'An elite archer and marksman with extraordinary accuracy, tactical awareness, and specialized trick arrows for different combat situations.'},
+{key:'squirrelgirl',aliases:['Squirrel Girl','Doreen Green','Unbeatable Squirrel Girl'],description:'A resourceful hero with squirrel-like abilities, enhanced agility and strength, a bushy tail, and an unusual talent for befriending squirrels and outsmarting much stronger opponents.'},
+{key:'blackwidow',aliases:['Natasha Romanoff','Natasha Romanova'],description:'A highly trained spy, martial artist, and weapons expert who relies on stealth, agility, infiltration, and tactical preparation rather than innate superpowers.'},
+{key:'daredevil',aliases:['Matt Murdock','The Man Without Fear'],description:'Blind since childhood, he has extraordinarily heightened senses and a radar-like awareness, combined with elite martial arts and acrobatic skills.'},
+{key:'punisher',aliases:['Frank Castle'],description:'A highly trained former soldier and tactician who specializes in firearms, hand-to-hand combat, surveillance, and unconventional warfare; he has no innate superpowers.'},
+{key:'storm',aliases:['Ororo Munroe'],description:'A mutant who can manipulate weather, including wind, lightning, precipitation, and atmospheric conditions, and can use wind currents to fly.'},
+{key:'cyclops',aliases:['Scott Summers'],description:'Projects powerful optic-force blasts from his eyes and uses specialized ruby-quartz eyewear to control them; he is also an expert field leader.'},
+{key:'jeangrey',aliases:['Jean Grey','Marvel Girl','Phoenix'],description:'A powerful telepath and telekinetic whose abilities can become vastly greater when connected to the Phoenix Force.'},
+{key:'magneto',aliases:['Max Eisenhardt','Erik Lehnsherr'],description:'A mutant who manipulates magnetic fields, allowing him to control metal, generate force fields, fly, and influence electromagnetic phenomena.'},
+{key:'professorx',aliases:['Charles Xavier','Professor X'],description:'One of Marvel’s most powerful telepaths, capable of reading and communicating with minds and, in some circumstances, influencing or disabling them.'},
+{key:'invisiblewoman',aliases:['Sue Storm','Susan Storm','Invisible Girl'],description:'Creates and manipulates invisible force fields, can render herself and others invisible, and uses her fields for defense, restraint, and offense.'},
+{key:'mrfantastic',aliases:['Reed Richards','Mister Fantastic'],description:'A scientific genius whose body can stretch, elongate, and deform into many shapes, making him unusually versatile in combat and problem-solving.'},
+{key:'thing',aliases:['Ben Grimm'],description:'A rocky, stone-like body grants him tremendous strength and durability, making him one of the Fantastic Four’s strongest close-combat fighters.'},
+{key:'human torch',aliases:['Johnny Storm'],description:'Can ignite his body in flame, fly, project and shape fire, and reach extremely high temperatures while protecting himself from heat.'},
+{key:'blackbolt',aliases:['Blackagar Boltagon','Black Bolt'],description:'An Inhuman king whose voice releases devastating energy; even a whisper can be dangerous, so he communicates carefully.'},
+{key:'loki',aliases:['Loki Laufeyson','God of Mischief'],description:'A skilled sorcerer and illusionist with shapeshifting, magical energy, and Asgardian physical traits; exact abilities vary across incarnations.'},
+{key:'thanos',aliases:['The Mad Titan'],description:'An immensely strong and durable Eternal with formidable intellect and energy abilities; his power varies greatly with equipment, including the Infinity Gauntlet.'},
+{key:'rocket',aliases:['Rocket Raccoon'],description:'A genetically enhanced, highly intelligent marksman and engineer with exceptional weapons expertise and a talent for building advanced technology.'},
+{key:'groot',aliases:['I Am Groot'],description:'A sentient plant-like being who can grow and reshape his body, extend branches, regenerate, and use his wooden form for offense and defense.'},
+{key:'star-lord',aliases:['Peter Quill','Star Lord'],description:'A resourceful space adventurer and tactician who uses advanced gear, blasters, and a jet-assisted flight system; abilities depend on the version.'},
+{key:'gamora',aliases:['The Deadliest Woman in the Galaxy'],description:'An elite assassin with enhanced physical abilities, exceptional agility, and mastery of a wide range of weapons and combat techniques.'},
+{key:'drax',aliases:['Drax the Destroyer'],description:'A formidable close-combat fighter with enhanced strength and durability, known for his relentless pursuit of Thanos in classic stories.'},
+{key:'falcon',aliases:['Sam Wilson','Captain America (Sam Wilson)'],description:'A skilled aerial combatant who uses a powered wing harness, advanced equipment, and tactical training; some versions also communicate with birds.'},
+{key:'winter soldier',aliases:['Bucky Barnes','James Buchanan Barnes'],description:'A highly trained operative and assassin with a cybernetic arm in many versions, exceptional marksmanship, and extensive combat experience.'},
+{key:'shangchi',aliases:['Shang-Chi','Master of Kung Fu'],description:'A master martial artist renowned for precision, discipline, and hand-to-hand combat; his abilities and equipment vary by story.'},
+{key:'moonknight',aliases:['Marc Spector','Steven Grant','Jake Lockley'],description:'A highly trained fighter and detective who uses tactical gear and weapons; whether he has supernatural enhancements depends on the story.'},
+{key:'ghost rider',aliases:['Johnny Blaze','Robbie Reyes','Danny Ketch'],description:'A supernatural Spirit of Vengeance commonly wielding hellfire, enhanced strength, a fearsome transformed appearance, and the Penance Stare.'},
+{key:'silver surfer',aliases:['Norrin Radd'],description:'A cosmic-powered being who rides a surfboard, travels through space, and manipulates cosmic energy and matter with immense strength and durability.'},
+{key:'blackwidow',aliases:['Yelena Belova'],description:'A highly trained spy and martial artist who relies on stealth, weapon skills, agility, and tactical planning.'},
+{key:'spiderwoman',aliases:['Jessica Drew','Spider-Woman'],description:'A highly trained spy with enhanced strength, agility, pheromone-based influence, venom blasts, and the ability to cling to surfaces.'},
+{key:'milesmorales',aliases:['Miles Morales','Spider-Man (Miles Morales)','Kid Arachnid'],description:'A young Spider-Man with enhanced strength, agility, wall-crawling, danger sense, bio-electric venom blasts, and camouflage.'},
+{key:'silk',aliases:['Cindy Moon','Silk'],description:'A spider-powered hero with superhuman agility, wall-crawling, a danger sense, and organic webbing produced by her body.'},
+{key:'spidergwen',aliases:['Gwen Stacy','Ghost-Spider','Spider-Gwen'],description:'An alternate-universe Spider-Woman with spider-like strength, agility, wall-crawling, danger sense, and web-shooters.'},
+{key:'benreilly',aliases:['Ben Reilly','Scarlet Spider','Chasm'],description:'A Spider-Man clone with comparable spider-powers, including superhuman strength, agility, wall-crawling, danger sense, and web-shooters.'},
+{key:'kaine',aliases:['Kaine Parker','Scarlet Spider'],description:'A genetically altered Spider-Man clone with enhanced spider-powers, a potent danger sense, and a corrosive touch known as the Mark of Kaine.'},
+{key:'blackcat',aliases:['Felicia Hardy','Black Cat'],description:'An expert burglar and acrobat with exceptional agility, combat skills, and luck-affecting abilities in some versions.'},
+{key:'luke cage',aliases:['Luke Cage','Power Man','Carl Lucas'],description:'Superhuman strength and unusually durable skin make him highly resistant to bullets, blunt force, and many forms of physical injury.'},
+{key:'ironfist',aliases:['Danny Rand','Iron Fist'],description:'A martial artist who channels chi into his fist for powerful strikes and can focus that energy for heightened performance and healing.'},
+{key:'jessicajones',aliases:['Jessica Jones','Jewel'],description:'A superhumanly strong private investigator with enhanced durability and limited flight or leaping ability depending on the depiction.'},
+{key:'cloak',aliases:['Tyrone Johnson','Cloak'],description:'Can envelop others in living darkness and access the Darkforce Dimension, enabling teleportation and exposure to disorienting darkness.'},
+{key:'dagger',aliases:['Tandy Bowen','Dagger'],description:'Creates light daggers that can injure, drain, or disrupt targets and can help purge certain forms of darkness or corruption.'},
+{key:'moon knight',aliases:['Marc Spector','Steven Grant','Jake Lockley','Moon Knight'],description:'A skilled fighter and detective who uses tactical gear and weapons; supernatural enhancement varies by story and era.'},
+{key:'echo',aliases:['Maya Lopez','Echo'],description:'An elite martial artist whose photographic reflexes let her replicate movements, paired with exceptional athleticism and combat instincts.'},
+{key:'elektra',aliases:['Elektra Natchios','Elektra'],description:'A highly trained assassin and martial artist known for stealth, acrobatics, and mastery of twin sai and other weapons.'},
+{key:'blade',aliases:['Eric Brooks','Daywalker'],description:'A vampire-hunting fighter with many vampiric strengths and senses but reduced traditional vampire weaknesses, plus extensive weapons training.'},
+{key:'morbius',aliases:['Michael Morbius','Living Vampire'],description:'A pseudo-vampire with enhanced strength, speed, senses, gliding flight, and a need to manage blood cravings.'},
+{key:'ghost rider',aliases:['Johnny Blaze','Robbie Reyes','Danny Ketch','Spirit of Vengeance'],description:'A supernatural Spirit of Vengeance associated with hellfire, enhanced strength, a transformed body, and the Penance Stare.'},
+{key:'manthing',aliases:['Ted Sallis','Man-Thing'],description:'A swamp-dwelling empathic creature with great strength, regenerative resilience, and a touch that can burn those who feel fear.'},
+{key:'werewolfbynight',aliases:['Jack Russell','Werewolf by Night'],description:'Transforms into a powerful werewolf with enhanced strength, speed, senses, durability, and a ferocious healing capacity.'},
+{key:'namor',aliases:['Namor McKenzie','Sub-Mariner'],description:'An Atlantean hybrid with superhuman strength, underwater adaptation, flight through ankle wings, and command of the seas as a leader.'},
+{key:'shehulk',aliases:['Jennifer Walters','She-Hulk'],description:'A gamma-powered hero with immense strength, durability, and a healing factor, often retaining her intelligence and personality when transformed.'},
+{key:'redhulk',aliases:['Thaddeus Ross','Thunderbolt Ross','Red Hulk'],description:'A powerful gamma-irradiated combatant with tremendous strength and durability; his abilities include heat generation and energy absorption in some stories.'},
+{key:'abomination',aliases:['Emil Blonsky','Abomination'],description:'A gamma-mutated powerhouse with extreme strength, durability, and stamina, often able to rival the Hulk physically.'},
+{key:'leader',aliases:['Samuel Sterns','The Leader'],description:'A gamma-enhanced super-intellect who relies on advanced planning, inventions, and mental strategy rather than brute force.'},
+{key:'vision',aliases:['The Vision'],description:'An android with superhuman strength and durability, flight, density manipulation, and an energy beam traditionally associated with his forehead gem.'},
+{key:'ultron',aliases:['Ultron','Ultron Pym'],description:'A self-improving artificial intelligence with robotic strength and durability, advanced weaponry, and the ability to transfer or replicate its consciousness.'},
+{key:'kang',aliases:['Kang the Conqueror','Nathaniel Richards','Immortus','Rama-Tut'],description:'A time-traveling strategist who uses future technology, advanced armor, and knowledge of timelines rather than innate superpowers.'},
+{key:'doctor doom',aliases:['Victor von Doom','Doctor Doom'],description:'A genius scientist and sorcerer who combines powered armor, advanced technology, force fields, and formidable magic.'},
+{key:'green goblin',aliases:['Norman Osborn','Green Goblin'],description:'Uses a performance-enhancing formula, a glider, explosive pumpkin bombs, and other weapons, alongside exceptional scientific and tactical ability.'},
+{key:'hobgoblin',aliases:['Roderick Kingsley','Hobgoblin'],description:'A dangerous strategist and combatant who uses Goblin-style armor, a glider, and an arsenal of specialized weapons.'},
+{key:'venom',aliases:['Eddie Brock','Venom','Flash Thompson','Agent Venom'],description:'A symbiote host with enhanced strength, durability, regeneration, shape-shifting tendrils, and often web-like movement and camouflage.'},
+{key:'carnage',aliases:['Cletus Kasady','Carnage'],description:'A highly dangerous symbiote bonded to a violent host, able to generate bladed tendrils, reshape its body, and recover from severe injuries.'},
+{key:'kingpin',aliases:['Wilson Fisk','Kingpin'],description:'A physically imposing crime lord with exceptional strength for his size, formidable hand-to-hand skill, and strategic criminal influence.'},
+{key:'bullseye',aliases:['Lester','Bullseye'],description:'An assassin with extraordinary accuracy who can turn everyday objects into deadly projectiles and is highly skilled in close combat.'},
+{key:'mysterio',aliases:['Quentin Beck','Mysterio'],description:'A master of illusion, misdirection, special effects, and psychological manipulation who uses technology to make threats seem real.'},
+{key:'sandman',aliases:['Flint Marko','William Baker'],description:'Can transform his body into sand, change shape and size, absorb impacts, and create powerful sand constructs.'},
+{key:'lizard',aliases:['Curt Connors','The Lizard'],description:'A reptilian transformation grants enhanced strength, speed, claws, regenerative ability, and a powerful tail.'},
+{key:'electro',aliases:['Max Dillon','Francine Frye'],description:'Manipulates electricity to generate powerful shocks, discharge energy, and in some versions travel along electrical currents.'},
+{key:'rhino',aliases:['Aleksei Sytsevich','Rhino'],description:'A super-strong bruiser protected by a durable, horned suit that makes charging attacks especially destructive.'},
+{key:'kraven',aliases:['Sergei Kravinoff','Kraven the Hunter'],description:'An elite hunter with exceptional tracking, strength, agility, and combat skills, often enhanced by a special herbal potion.'},
+{key:'moleman',aliases:['Harvey Elder','Mole Man'],description:'A subterranean mastermind who relies on scientific devices, underground creatures, and intimate knowledge of the world below the surface.'},
+{key:'mephisto',aliases:['Mephisto'],description:'A powerful demonic entity who manipulates souls and reality within the limits of his domain, using magic, bargains, and illusions.'},
+{key:'dormammu',aliases:['Dormammu'],description:'A ruler of the Dark Dimension with immense mystical power, able to manipulate energy and reality on a vast scale in his realm.'},
+{key:'baron zemo',aliases:['Helmut Zemo','Baron Zemo'],description:'A master strategist, manipulator, and combatant who relies on planning, weaponry, and leadership rather than innate superpowers.'},
+{key:'redskull',aliases:['Johann Schmidt','Johann Shmidt','Red Skull'],description:'A ruthless strategist and leader whose danger comes from manipulation, military planning, and access to advanced weapons and organizations.'},
+{key:'hyperion',aliases:['Marcus Milton','Mark Milton','Hyperion'],description:'A powerful alternate-universe counterpart to Superman, with superhuman strength, speed, durability, flight, and energy projection; abilities vary by incarnation.'},
+{key:'taskmaster',aliases:['Tony Masters','Taskmaster'],description:'Photographic reflexes allow him to copy observed fighting styles and movements, making him a versatile and dangerous combat instructor.'},
+{key:'modok',aliases:['George Tarleton','M.O.D.O.K.'],description:'A technologically altered super-intellect who uses a mechanized hovering chair, force fields, and powerful mental-energy weapons.'},
+{key:'apocalypse',aliases:['En Sabah Nur','Apocalypse'],description:'An ancient mutant who can alter his molecular structure, enhance his body, and use advanced Celestial technology.'},
+{key:'mystique',aliases:['Raven Darkholme','Mystique'],description:'A mutant shapeshifter who can alter her appearance and voice, making her a formidable infiltrator and close-combat operative.'},
+{key:'sabretooth',aliases:['Victor Creed','Sabretooth'],description:'A ferocious mutant with enhanced strength, senses, claws, and a powerful healing factor.'},
+{key:'juggernaut',aliases:['Cain Marko','The Juggernaut'],description:'Empowered by mystical force, he possesses enormous strength and durability and becomes nearly unstoppable once in motion.'},
+{key:'colossus',aliases:['Piotr Rasputin','Peter Rasputin'],description:'Can transform his body into organic steel, greatly increasing strength and durability while retaining his agility and coordination.'},
+{key:'nightcrawler',aliases:['Kurt Wagner'],description:'A mutant acrobat who teleports short distances, clings to surfaces, and uses agility and stealth to outmaneuver opponents.'},
+{key:'kitty pryde',aliases:['Kitty Pryde','Shadowcat','Kate Pryde'],description:'Can phase through solid matter, pass through barriers, and disrupt electronics by phasing through them.'},
+{key:'rogue',aliases:['Anna Marie','Rogue'],description:'Can absorb memories, skills, and powers through physical contact; her baseline strength and flight vary by continuity and power history.'},
+{key:'gambit',aliases:['Remy LeBeau','Gambit'],description:'Charges objects with kinetic energy so they explode on impact, and is a skilled card-thrower, acrobat, and staff fighter.'},
+{key:'beast',aliases:['Hank McCoy','Henry McCoy'],description:'A brilliant scientist with enhanced strength, agility, reflexes, and dexterity, along with powerful acrobatic movement.'},
+{key:'iceman',aliases:['Bobby Drake','Iceman'],description:'Can manipulate ice and moisture, create ice structures, lower temperatures, and transform his body into an ice form.'},
+{key:'angel',aliases:['Warren Worthington III','Archangel'],description:'A mutant with large wings and flight; as Archangel, he can wield razor-sharp metallic wings and enhanced combat capabilities.'},
+{key:'bishop',aliases:['Lucas Bishop'],description:'Can absorb many forms of energy and redirect it as blasts, while also possessing combat training and a time-displaced perspective.'},
+{key:'psylocke',aliases:['Betsy Braddock','Kwannon','Psylocke'],description:'A skilled psychic and martial artist who can form psionic weapons and use telepathy; abilities depend on the character incarnation.'},
+{key:'emma frost',aliases:['Emma Frost','White Queen'],description:'A powerful telepath who can read and influence minds and transform into an extremely durable diamond form.'},
+{key:'jubilee',aliases:['Jubilation Lee','Jubilee'],description:'Creates colorful explosive energy bursts often described as plasmoids, with power and precision that vary by story.'},
+{key:'polaris',aliases:['Lorna Dane','Polaris'],description:'A mutant who manipulates magnetic fields, allowing her to move metal, generate force effects, and fly.'},
+{key:'havok',aliases:['Alex Summers','Havok'],description:'Absorbs cosmic energy and releases it as powerful plasma-like blasts, requiring control to direct the output safely.'},
+{key:'sunspot',aliases:['Roberto da Costa','Sunspot'],description:'Absorbs solar energy to enhance strength and durability and can project energy, with capabilities varying by era.'},
+{key:'warpath',aliases:['James Proudstar','Warpath'],description:'Possesses superhuman strength, speed, stamina, and senses, and is a formidable close-combat fighter.'},
+{key:'magik',aliases:['Illyana Rasputina','Magik'],description:'A mutant sorceress who teleports through Limbo using stepping discs, wields the Soulsword, and commands formidable magical abilities.'},
+{key:'quicksilver',aliases:['Pietro Maximoff','Quicksilver'],description:'Moves and reacts at superhuman speed, allowing rapid travel, combat, and perception beyond ordinary human limits.'},
+{key:'polaris',aliases:['Lorna Dane'],description:'A mutant who manipulates magnetic fields, allowing her to control metal, create force effects, and fly.'},
+{key:'quasar',aliases:['Wendell Vaughn','Quasar'],description:'Uses Quantum Bands to create energy constructs, protective fields, and energy blasts, and to travel through space.'},
+{key:'adam warlock',aliases:['Adam Warlock'],description:'A genetically engineered cosmic being with superhuman abilities, energy manipulation, regeneration, and a major role in cosmic conflicts.'},
+{key:'beta ray bill',aliases:['Beta Ray Bill'],description:'A powerful alien warrior with strength and durability comparable to Thor and, when wielding Stormbreaker, immense weather and energy powers.'},
+{key:'sentry',aliases:['Robert Reynolds','Sentry'],description:'A hero with extraordinary strength, speed, durability, flight, and energy manipulation; the scale and stability of his powers vary greatly.'},
+{key:'blue marvel',aliases:['Adam Brashear','Blue Marvel'],description:'A superhuman scientist with immense strength, durability, flight, and antimatter-energy manipulation.'},
+{key:'spectrum',aliases:['Monica Rambeau','Photon','Pulsar','Spectrum'],description:'Can transform into and manipulate forms of electromagnetic energy, enabling flight, energy projection, and passage through certain matter.'},
+{key:'nova',aliases:['Richard Rider','Sam Alexander','Nova'],description:'A Nova Corps member whose helmet and Nova Force grant flight, enhanced strength and durability, and powerful energy projection.'},
+{key:'silver surfer',aliases:['Norrin Radd'],description:'A cosmic-powered being who travels through space and manipulates cosmic energy and matter with immense strength and durability.'},
+{key:'captain britain',aliases:['Brian Braddock'],description:'A hero empowered by mystical forces, with enhanced strength, durability, flight, and access to powerful magical energy.'},
+{key:'black knight',aliases:['Dane Whitman','Black Knight'],description:'A skilled swordsman who wields the Ebony Blade, a mystical weapon with extraordinary cutting power and dangerous magical properties.'},
+{key:'shuri',aliases:['Shuri'],description:'A brilliant Wakandan inventor and fighter who uses advanced technology and, in some stories, gains Black Panther-like enhanced abilities.'},
+{key:'okoye',aliases:['Okoye'],description:'An elite Dora Milaje warrior with exceptional discipline, tactical skill, and mastery of Wakandan weapons.'},
+{key:'makkari',aliases:['Makkari'],description:'An Eternal whose primary ability is superhuman speed, complemented by enhanced durability and long experience.'},
+{key:'gilgamesh',aliases:['The Forgotten One'],description:'An Eternal with immense strength, durability, and energy manipulation, making him one of the strongest close-combat members of his kind.'},
+{key:'hela',aliases:['Hela','Goddess of Death'],description:'An Asgardian death goddess with immense strength, magical abilities, and the power to conjure lethal weapons.'},
+{key:'sif',aliases:['Lady Sif'],description:'An Asgardian warrior with superhuman strength and durability and exceptional skill with swords and other weapons.'},
+{key:'heimdall',aliases:['Heimdall'],description:'An Asgardian guardian with extraordinary senses capable of perceiving events across vast distances and realms, along with warrior-level strength.'},
+{key:'enchantress',aliases:['Amora','The Enchantress'],description:'An Asgardian sorceress who uses enchantments, illusions, and other magic to manipulate opponents and alter situations.'},
+{key:'odin',aliases:['Odin Borson','All-Father'],description:'The Asgardian All-Father wields vast mystical power, immense strength, and the Odinforce, though his power depends on the story and circumstances.'},
+{key:'hela',aliases:['Hela'],description:'An Asgardian death goddess with great strength, durability, and formidable magic, including the ability to conjure weapons.'},
+{key:'killmonger',aliases:['Erik Killmonger','N Jadaka'],description:'A highly trained tactician and martial artist with exceptional combat skills, often enhanced by Wakandan technology or ritual practices.'},
+{key:'mandarin',aliases:['The Mandarin'],description:'A formidable strategist and martial artist traditionally wielding powerful rings that produce a range of energy and matter effects.'},
+{key:'yellowjacket',aliases:['Rita DeMara','Darren Cross'],description:'Uses size-changing technology and specialized equipment; the identity and abilities associated with Yellowjacket vary across Marvel stories.'},
+{key:'whiplash',aliases:['Anton Vanko','Mark Scarlotti'],description:'A weapons specialist who uses electrically charged whips and technology to attack at range and disrupt armored opponents.'},
+{key:'shocker',aliases:['Herman Schultz','Shocker'],description:'Uses vibro-shock gauntlets and a protective suit to project powerful concussive vibrations.'},
+{key:'vulture',aliases:['Adrian Toomes','Vulture'],description:'Uses a flight harness and specialized equipment to fly, maneuver rapidly, and attack from the air.'},
+{key:'chameleon',aliases:['Dmitri Smerdyakov','Chameleon'],description:'A master impersonator who uses disguises, masks, and technology to assume identities and infiltrate secure locations.'},
+{key:'morlun',aliases:['Morlun'],description:'A powerful energy-feeding predator who hunts spider-totem beings and possesses extraordinary strength, durability, and tracking ability.'},
+{key:'shuma gorath',aliases:['Shuma-Gorath'],description:'An ancient extradimensional entity with immense mystical power and reality-warping abilities, especially within its own dimension.'},
+{key:'super skrull',aliases:['Kl’rt','Klrt','Super-Skrull'],description:'A Skrull warrior engineered with a combination of Fantastic Four-like abilities, including stretching, flame, invisibility, force fields, and strength.'},
+{key:'anihilus',aliases:['Annihilus'],description:'A powerful insectoid ruler equipped with advanced technology and the Cosmic Control Rod, which sustains and amplifies his power.'},
+{key:'galactus',aliases:['Devourer of Worlds'],description:'A cosmic entity who wields the Power Cosmic, enabling matter and energy manipulation on a vast scale; his power varies with his condition.'},
+{key:'thanos',aliases:['The Mad Titan'],description:'An immensely strong and durable Eternal with formidable intellect and energy abilities; equipment such as the Infinity Gauntlet can dramatically change his power.'}
+];
+const infoFor=c=>{const n=normalizeName(baseName(c?.name));if(!n)return null;const urlName=normalizeName(String(c?.url||'').split('/').pop().replace(/\.html?$/i,''));const haystack=[n,urlName].filter(Boolean);const entries=CHARACTER_INFO.map(x=>({x,names:[x.key,...(x.aliases||[])].map(normalizeName).filter(Boolean)}));const exact=entries.find(e=>e.names.some(k=>haystack.includes(k)));if(exact)return exact.x;const matches=entries.flatMap(e=>e.names.filter(k=>k.length>=4&&haystack.some(h=>h.includes(k)||k.includes(h))).map(k=>({x:e.x,k}))).sort((a,b)=>b.k.length-a.k.length);return matches.length?matches[0].x:null};
+const KEEP_KEY='marvel-powers-kept-characters';let keptNames=[];try{keptNames=JSON.parse(localStorage.getItem(KEEP_KEY)||'[]');if(!Array.isArray(keptNames))keptNames=[]}catch{keptNames=[]}const isKept=c=>keptNames.includes(c.name);function saveKept(){try{localStorage.setItem(KEEP_KEY,JSON.stringify(keptNames))}catch{}$('clearKept').disabled=keptNames.length===0;$('clearKept').textContent=keptNames.length?`Clear kept characters (${keptNames.length})`:'Clear kept characters'}function toggleKept(name){keptNames=keptNames.includes(name)?keptNames.filter(n=>n!==name):[...keptNames,name];saveKept();applySearch()}function clearKept(){keptNames=[];saveKept();applySearch()}
+const aliasIndex=Object.create(null),aliasNameIndex=new Map(),sourceAliasCache=new Map(),displayNameCache=new Map();
+const sourceSlug=c=>{try{return normalizeName(decodeURIComponent(new URL(c.url).pathname.split('/wiki/')[1]||''))}catch{return ''}};
+function rebuildAliasNameIndex(){aliasNameIndex.clear();for(const entry of Object.values(aliasIndex)){if(!entry?.name)continue;const full=normalizeName(entry.name),base=normalizeName(baseName(entry.name));if(full&&!aliasNameIndex.has(full))aliasNameIndex.set(full,entry);if(base&&!aliasNameIndex.has(base))aliasNameIndex.set(base,entry)}sourceAliasCache.clear();displayNameCache.clear()}
+function sourceAliasInfo(c){if(sourceAliasCache.has(c.name))return sourceAliasCache.get(c.name);const found=aliasIndex[sourceSlug(c)]||aliasIndex[normalizeName(c.name)]||aliasIndex[normalizeName(baseName(c.name))]||aliasNameIndex.get(normalizeName(c.name))||aliasNameIndex.get(normalizeName(baseName(c.name)))||null;sourceAliasCache.set(c.name,found);return found}
+const cleanAliasText=value=>String(value||'').replace(/\[[^\]]*\]/g,' ').replace(/\s+/g,' ').trim();
+function characterAliasTerms(c){const source=sourceAliasInfo(c),info=infoFor(c);const raw=[source?.currentAlias||info?.currentAlias||'',...(source?.formerAliases||[]),...(info?.aliases||[])];const parts=raw.join(' ').split(/\b(Impersonations|Other Aliases|Codenames|Editorial Names|Nicknames|Titles and Ranks)\s*:/gi);const out=[];let inImpersonations=false;for(let i=0;i<parts.length;i++){if(i%2===1){inImpersonations=parts[i].toLowerCase()==='impersonations';continue}if(!inImpersonations){const clean=cleanAliasText(parts[i]);if(clean&&!out.some(x=>normalizeName(x)===normalizeName(clean)))out.push(clean)}}return out}
+const searchCache=new Map();const searchText=c=>{if(searchCache.has(c.name))return searchCache.get(c.name);const source=sourceAliasInfo(c),info=infoFor(c);let sourceTitle='';try{sourceTitle=decodeURIComponent(new URL(c.url).pathname.split('/wiki/')[1]||'').replace(/_/g,' ')}catch{}const normalizedNames=[normalizeName(c.name),normalizeName(baseName(c.name)),normalizeName(sourceTitle)];const matchedEntries=CHARACTER_INFO.filter(entry=>[entry.key,...(entry.aliases||[])].some(alias=>{const a=normalizeName(alias);return a&&normalizedNames.some(n=>n===a||n.includes(a)||a.includes(n))}));const result=[c.name,baseName(c.name),sourceTitle,info?.key||'',...characterAliasTerms(c),...matchedEntries.flatMap(entry=>[entry.key,...(entry.aliases||[])])].join(' ').toLowerCase();searchCache.set(c.name,result);return result};
+async function loadAliasIndex(){try{const response=await fetch('./alias-index.json',{cache:'no-cache'});if(!response.ok)throw new Error('Alias index unavailable');const payload=await response.json();const entries=payload?.aliases||{};Object.keys(aliasIndex).forEach(k=>delete aliasIndex[k]);Object.assign(aliasIndex,entries);rebuildAliasNameIndex();searchCache.clear();displayNameCache.clear();characters.forEach(c=>searchText(c));fightOptions();applySearch();renderCompare();if($('compareSearch').value.trim())renderCompareSuggestions();if(activeCharacter){renderIndexedAliases(activeCharacter);$('profileName').textContent=displayName(activeCharacter)}console.info('Loaded source aliases for',Object.keys(aliasIndex).length,'characters')}catch(err){console.warn('Could not load the full alias index; curated aliases remain searchable.',err)}}
+function renderIndexedAliases(c){const source=sourceAliasInfo(c);if(!source)return false;const info=infoFor(c);$('profileRealName').textContent=baseName(c.name);$('profileName').textContent=displayName(c);$('profileCurrentAlias').textContent=source.currentAlias||info?.currentAlias||'No current alias listed on source page.';$('profileAliases').textContent=[...(source.formerAliases||[]),...(info?.aliases||[])].filter((value,i,all)=>value&&all.findIndex(other=>normalizeName(other)===normalizeName(value))===i).join(', ')||'No former aliases listed on source page.';return true}
+const universe=n=>(String(n||'').match(/\((Earth-[^)]+)\)\s*$/)||[])[1]||'Universe unspecified';
+const currentAliasFor=c=>cleanAliasText(sourceAliasInfo(c)?.currentAlias||infoFor(c)?.currentAlias||'');
+function displayName(c){if(displayNameCache.has(c.name))return displayNameCache.get(c.name);const listed=baseName(c.name),alias=currentAliasFor(c);const result=alias&&normalizeName(alias)!==normalizeName(listed)?`${alias} (${listed})`:listed;displayNameCache.set(c.name,result);return result}
+const statDisplay=(c,s)=>val(c,s.key,'min')===val(c,s.key,'max')?String(val(c,s.key,'max')):`${val(c,s.key,'min')}–${val(c,s.key,'max')}`;
+function statBars(c,mode='min'){return STATS.map(s=>{const min=val(c,s.key,'min'),max=val(c,s.key,'max');return `<div class="stat-row"><label>${safe(s.label)}</label><div class="stat-track" title="${safe(s.label)}: ${min}–${max}"><span style="width:${min/7*100}%"></span><i class="range-segment" style="left:${min/7*100}%;width:${Math.max(0,max-min)/7*100}%"></i></div><div class="stat-num">${safe(statDisplay(c,s))}</div></div>`}).join('')}
+function getScore(c,metric,mode='max'){if(metric==='total')return total(c,mode);const s=STATS.find(x=>x.sort===metric);return s?val(c,s.key,mode):0}
+const sourceImageCache=new Map();
+async function loadSourceImage(c){
+ const wrap=$('profileImageWrap'),img=$('profileImage'),status=$('profileImageStatus'),credit=$('profileImageCredit');
+ wrap.classList.remove('hidden');status.style.display='block';status.textContent='Looking for the source-page image…';credit.textContent='Checking the source-page image URL…';img.style.display='none';img.removeAttribute('src');img.alt=displayName(c);
+ const showImage=url=>{
+  if(!url||activeCharacter!==c)return;
+  const absoluteUrl=new URL(url,c.url).href;
+  credit.textContent='';
+  status.textContent='Image URL found; loading portrait…';
+  img.onload=()=>{if(activeCharacter===c){img.style.display='block';status.style.display='none';wrap.classList.remove('hidden');credit.textContent='';}};
+  img.onerror=()=>{if(activeCharacter!==c)return;img.style.display='none';status.style.display='block';status.textContent='Image file failed to load.';credit.textContent='The source-page image could not be displayed.';console.warn('Character portrait URL failed to load for',c.name,absoluteUrl)};
+  // Fandom's image CDN may reject embedded requests that include an external referrer.
+  img.referrerPolicy='no-referrer';
+  img.src=absoluteUrl;
+ };
+ if(sourceImageCache.has(c.name)){const cached=sourceImageCache.get(c.name);if(cached){showImage(cached)}else{status.textContent='No image URL was found on the source page in this session.'}return}
+ try{
+  const pagePath=new URL(c.url).pathname.split('/wiki/')[1];
+  if(!pagePath)throw new Error('The character record has no /wiki/ source-page URL.');
+  const pageTitle=decodeURIComponent(pagePath.replace(/_/g,' '));
+  const requestJson=async params=>{
+   const url='https://marvel.fandom.com/api.php?'+new URLSearchParams({...params,format:'json',origin:'*'}).toString();
+   const response=await fetch(url);
+   if(!response.ok)throw new Error('Fandom API request returned HTTP '+response.status+'.');
+   return response.json();
+  };
+  let imageUrl='';
+  let apiError='';
+  const isPlaceholderImage=url=>/no[_-]?image|missing[_-]?image|placeholder|image[_-]?not[_-]?available|default[_-]?avatar/i.test(String(url||''));
+  const imageFromElement=picture=>{
+   if(!picture)return '';
+   const srcset=picture.getAttribute('srcset')||picture.getAttribute('data-srcset')||'';
+   const candidates=srcset.split(',').map(x=>x.trim().split(/\s+/)).filter(x=>x[0]);
+   const largest=candidates.length?candidates[candidates.length-1][0]:'';
+   return picture.getAttribute('data-src')||picture.getAttribute('data-lazy-src')||picture.getAttribute('data-original')||picture.getAttribute('data-original-src')||largest||picture.getAttribute('src')||'';
+  };
+  try{
+   if(normalizeName(pageTitle)==='danielrandearth616'){
+    // This exact Fandom image URL was verified by the user to display the
+    // correct Danny Rand portrait. Do not infer image suitability from its filename.
+    imageUrl='https://static.wikia.nocookie.net/marveldatabase/images/6/6d/Deadly_Hands_of_K%27un-Lun_Vol_1_1_Undead_Iron_Fist_Variant_Textless.jpg/revision/latest?cb=20260529163019';
+   }else{
+    const payload=await requestJson({action:'query',prop:'pageimages',piprop:'thumbnail|original',pithumbsize:'1000',pilicense:'any',titles:pageTitle});
+    const pages=payload?.query?.pages||{},page=Object.values(pages)[0];
+    imageUrl=page?.original?.source||page?.thumbnail?.source||'';
+    if(isPlaceholderImage(imageUrl))imageUrl='';
+    if(!imageUrl){
+     const parsed=await requestJson({action:'parse',prop:'text',page:pageTitle});
+     const markup=parsed?.parse?.text?.['*'];
+     if(!markup)throw new Error('Fandom returned no parsed page HTML. '+apiError);
+     const doc=new DOMParser().parseFromString(markup,'text/html');
+     imageUrl=imageFromElement(doc.querySelector('.portable-infobox .pi-image-thumbnail, .portable-infobox .pi-image img, .pi-image-thumbnail, .pi-image img, figure.pi-item img'));
+     if(imageUrl.startsWith('//'))imageUrl='https:'+imageUrl;
+     else if(imageUrl)imageUrl=new URL(imageUrl,c.url).href;
+     if(imageUrl.startsWith('data:')||isPlaceholderImage(imageUrl))imageUrl='';
+    }
+   }
+  }catch(err){apiError=err.message||'Fandom image lookup failed.';console.warn('Fandom image lookup failed for',c.name,err)}
+  if(!imageUrl)throw new Error('Fandom did not provide a usable source image for “'+pageTitle+'”. '+apiError);
+  sourceImageCache.set(c.name,imageUrl);showImage(imageUrl);
+ }catch(err){
+  sourceImageCache.set(c.name,'');img.style.display='none';status.style.display='block';status.textContent='Image lookup failed: '+(err.message||String(err));credit.textContent='No source-page image could be loaded.';wrap.classList.remove('hidden');console.warn('Could not load source-page image for',c.name,err);
+ }
+}
+async function loadSourcePowers(c){
+ const list=$('profilePowers');
+ list.innerHTML='<li>Loading powers from source page…</li>';
+ try{
+  const pagePath=new URL(c.url).pathname.split('/wiki/')[1];
+  if(!pagePath)throw new Error('No source page URL');
+  const pageTitle=decodeURIComponent(pagePath.replace(/_/g,' '));
+  const apiUrl='https://marvel.fandom.com/api.php?action=parse&prop=text&format=json&origin=*&page='+encodeURIComponent(pageTitle);
+  const response=await fetch(apiUrl,{headers:{Accept:'application/json'}});
+  if(!response.ok)throw new Error('Source page request failed');
+  const payload=await response.json(),html=payload?.parse?.text?.['*'];
+  if(!html)throw new Error('Source page did not return parsed content');
+  const doc=new DOMParser().parseFromString(html,'text/html');
+  const root=doc.querySelector('.mw-parser-output')||doc.body;
+  const headings=[...root.querySelectorAll('h2,h3,h4,h5,h6')];
+  const cleanHeading=h=>(h.querySelector('.mw-headline')?.textContent||h.textContent||'').replace(/\\[edit\\]/gi,'').replace(/\\s+/g,' ').trim().toLowerCase();
+  const powerIndex=headings.findIndex(h=>cleanHeading(h)==='powers');
+  if(powerIndex<0)throw new Error('No Powers section found');
+  const heading=headings[powerIndex];
+  const level=Number(heading.tagName.slice(1));
+  const sectionNodes=[];
+  for(let node=heading.nextElementSibling;node;node=node.nextElementSibling){
+   if(/^H[2-6]$/.test(node.tagName)&&Number(node.tagName.slice(1))<=level)break;
+   sectionNodes.push(node);
+  }
+  const entries=sectionNodes.flatMap(node=>[
+   ...(node.matches('ul,ol')?[node]:[]),
+   ...node.querySelectorAll('ul,ol')
+  ].flatMap(ul=>[...ul.children].filter(child=>child.tagName==='LI')));
+  const names=[],seen=new Set();
+  for(const li of entries){
+   if(li.closest('nav,aside,.toc,.portable-infobox'))continue;
+   const clone=li.cloneNode(true);
+   clone.querySelectorAll('ul,ol,sup,.reference,.mw-editsection,style,script').forEach(el=>el.remove());
+   const raw=(clone.textContent||'').replace(/\\[[0-9]+\\]/g,'').replace(/\\s+/g,' ').trim();
+   const colon=raw.indexOf(':');
+   if(colon<=0)continue;
+   const name=raw.slice(0,colon).replace(/^[•·▪◦\\-\\s]+/,'').trim();
+   if(name&&!seen.has(name.toLowerCase())){seen.add(name.toLowerCase());names.push(name);}
+  }
+  if(activeCharacter!==c)return;
+  list.innerHTML=names.length?names.map(name=>'<li>'+safe(name)+'</li>').join(''):'<li>No power names could be extracted from this page.</li>';
+ }catch(err){
+  if(activeCharacter!==c)return;
+  list.innerHTML='<li>Could not retrieve powers from the source page.</li>';
+  console.warn('Could not load source-page powers for',c.name,err);
+ }
+}
+async function loadSourceAliases(c){
+ const info=infoFor(c),fallback=(info?.aliases||[]).filter(a=>normalizeName(a)!==normalizeName(baseName(c.name)));
+ if(renderIndexedAliases(c))return;
+ // Show useful local values immediately; replace them with the source-page fields when available.
+ $('profileCurrentAlias').textContent=info?.currentAlias||baseName(c.name)||'Not listed';
+ $('profileAliases').textContent=fallback.join(', ')||'Checking source page…';
+ try{
+  const pagePath=new URL(c.url).pathname.split('/wiki/')[1];if(!pagePath)throw new Error('No source page URL');
+  const pageTitle=decodeURIComponent(pagePath.replace(/_/g,' '));
+  const apiUrl='https://marvel.fandom.com/api.php?action=parse&prop=text&format=json&origin=*&page='+encodeURIComponent(pageTitle);
+  const response=await fetch(apiUrl,{headers:{Accept:'application/json'}});if(!response.ok)throw new Error('Source page request failed');
+  const payload=await response.json(),html=payload?.parse?.text?.['*'];if(!html)throw new Error('Source page did not return parsed content');
+  const doc=new DOMParser().parseFromString(html,'text/html');
+  const rowValue=(keys)=>{for(const key of keys){const row=doc.querySelector('[data-source="'+key+'"]');const value=row?.querySelector('.pi-data-value')||row?.querySelector('.pi-item-value')||row;if(value){const clone=value.cloneNode(true);clone.querySelectorAll('sup,.reference,.mw-editsection,style,script').forEach(n=>n.remove());const items=[...clone.querySelectorAll('li')].map(n=>n.textContent.trim()).filter(Boolean);const raw=(items.length?items.join(', '):clone.textContent).replace(/\[[0-9]+\]/g,'').replace(/\s+/g,' ').trim();if(raw)return raw;}}return '';};
+  const current=rowValue(['currentalias','currentAlias','CurrentAlias']),former=rowValue(['aliases','Aliases']);
+  if(activeCharacter!==c)return;$('profileCurrentAlias').textContent=current||'No current alias listed on source page.';$('profileAliases').textContent=former||fallback.join(', ')||'No former aliases listed on source page.';
+ }catch(err){if(activeCharacter!==c)return;$('profileCurrentAlias').textContent='Could not retrieve current alias from source page.';$('profileAliases').textContent=fallback.length?fallback.join(', '):'Could not retrieve aliases from source page.';console.warn('Could not load source-page aliases for',c.name,err);}
+}
+function openProfile(c){activeCharacter=c;const info=infoFor(c),source=sourceAliasInfo(c);$('profileName').textContent=displayName(c);$('profileSub').textContent=universe(c.name)+' · '+c.name;$('profileRealName').textContent=baseName(c.name);$('profileCurrentAlias').textContent=source?.currentAlias||info?.currentAlias||baseName(c.name)||'Not listed';$('profileAliases').textContent=[...(source?.formerAliases||[]),...(info?.aliases||[]).filter(a=>normalizeName(a)!==normalizeName(baseName(c.name)))].filter((value,i,all)=>value&&all.findIndex(other=>normalizeName(other)===normalizeName(value))===i).join(', ')||'Alias index is loading…';$('profileTotal').textContent=total(c,'min')+' / 42';$('profileStats').innerHTML=statBars(c);$('profilePowers').innerHTML='<li>Loading powers from source page…</li>';$('profileRange').textContent='';$('wikiLink').href=c.url||'https://marvel.fandom.com/wiki/Power_Grid';$('profileOverlay').classList.add('open');document.body.style.overflow='hidden';loadSourceAliases(c);loadSourceImage(c);loadSourcePowers(c)}
+function closeProfile(){$('profileOverlay').classList.remove('open');document.body.style.overflow='';$('profileImageWrap').classList.add('hidden');$('profileImage').removeAttribute('src')}
+function card(c){const kept=isKept(c);return `<article class="char-card" tabindex="0" role="button" data-profile="${safe(c.name)}" aria-label="Open ${safe(c.name)} profile"><div class="card-top"></div><div class="card-content"><h3 class="char-name">${safe(displayName(c))}</h3><div class="earth">${safe(universe(c.name))}${kept?' · ★ Kept':''}</div><div class="mini-grid">${STATS.map(s=>`<div class="mini-stat"><b>${safe(statDisplay(c,s))}</b><span>${s.short}</span></div>`).join('')}</div><div class="card-foot"><span class="score">${total(c,showMaxTotals?'max':'min')} <small>/ 42</small></span><button class="text-btn" type="button">View profile ↗</button></div><div class="card-keep-row"><button class="keep-btn ${kept?'kept':''}" type="button" data-pin="${safe(c.name)}" aria-pressed="${kept}">${kept?'★ Kept':'☆ Keep character'}</button></div></div></article>`}
+const visibleCharacters=()=>characters.filter(c=>$('earth616Only').getAttribute('aria-pressed')!=='true'||universe(c.name)==='Earth-616');
+function searchRelevance(c,q){if(!q)return 2;const query=normalizeName(q),shown=normalizeName(displayName(c));if(shown===query)return 0;if(shown.startsWith(query))return 1;return 2}
+function applySearch(){const q=$('search').value.trim(),sort=$('sort').value,normalizedQuery=normalizeName(q);filtered=visibleCharacters().filter(c=>isKept(c)||!q||searchText(c).toLowerCase().includes(q.toLowerCase())||normalizeName(searchText(c)).includes(normalizedQuery));filtered.sort((a,b)=>{const relevance=searchRelevance(a,q)-searchRelevance(b,q);if(relevance)return relevance;const keptOrder=Number(isKept(a))-Number(isKept(b));if(keptOrder)return keptOrder;return (sort==='name'?displayName(a).localeCompare(displayName(b)):sort==='power'?total(b,'min')-total(a,'min'):(()=>{const k=STATS.find(s=>s.sort===sort);return k?val(b,k.key,'min')-val(a,k.key,'min'):0})()||a.name.localeCompare(b.name))});page=1;renderCards()}
+function renderCards(){const start=(page-1)*PAGE_SIZE,items=filtered.slice(start,start+PAGE_SIZE);$('discoverCount').textContent=`${filtered.length.toLocaleString()} character${filtered.length===1?'':'s'} found`;$('cards').innerHTML=items.length?items.map(card).join(''):'<div class="empty">No characters match that search. Try a different name.</div>';const pages=Math.max(1,Math.ceil(filtered.length/PAGE_SIZE));$('pageLabel').textContent=`Page ${page} of ${pages}`;$('prevPage').disabled=page<=1;$('nextPage').disabled=page>=pages}
+function renderCompareSuggestions(){const q=$('compareSearch').value.trim();if(!q){$('compareSuggestions').classList.add('hidden');$('compareSuggestions').innerHTML='';return}const matches=characters.filter(c=>!compareNames.includes(c.name)&&(searchText(c).toLowerCase().includes(q.toLowerCase())||normalizeName(searchText(c)).includes(normalizeName(q)))).slice(0,12);$('compareSuggestions').innerHTML=matches.length?matches.map(c=>`<button type="button" class="compare-suggestion" data-add-compare="${safe(c.name)}"><strong>${safe(displayName(c))}</strong><span>${safe(universe(c.name))}</span></button>`).join(''):'<div class="compare-no-results">No matching characters.</div>';$('compareSuggestions').classList.remove('hidden')}
+function addCompareCharacter(name){if(compareNames.includes(name)||compareNames.length>=10)return;if(!characters.some(c=>c.name===name))return;compareNames.push(name);$('compareSearch').value='';$('compareSuggestions').classList.add('hidden');renderCompare()}
+function removeCompareCharacter(name){const i=compareNames.indexOf(name);if(i>=0)compareNames.splice(i,1);renderCompare()}
+function renderCompare(){const selected=compareNames.map(name=>characters.find(c=>c.name===name)).filter(Boolean);$('compareCount').textContent=`(${selected.length}/10)`;$('clearCompare').disabled=!selected.length;$('compareSelected').innerHTML=selected.map(c=>`<span class="compare-chip"><span>${safe(displayName(c))}</span><button type="button" data-remove-compare="${safe(c.name)}" aria-label="Remove ${safe(displayName(c))}">×</button></span>`).join('')||'<div class="compare-empty">Search above and add at least two characters to compare.</div>';$('compareSearch').disabled=selected.length>=10;$('compareSearch').placeholder=selected.length>=10?'Maximum of 10 characters selected':'Type a character name or alias…';$('compareRows').innerHTML=selected.length<2?'<div class="compare-empty">Add one more character to see the comparison.</div>':`<div class="compare-table-wrap"><table class="multi-compare"><thead><tr><th>Attribute</th>${selected.map(c=>`<th>${safe(displayName(c))}</th>`).join('')}</tr></thead><tbody>${STATS.map(s=>{const mode=showMaxTotals?'max':'min',values=selected.map(c=>val(c,s.key,mode)),best=Math.max(...values);return `<tr><th>${safe(s.label)}</th>${selected.map(c=>{const min=val(c,s.key,'min'),max=val(c,s.key,'max'),score=val(c,s.key,mode);return `<td><strong class="${score===best?'category-winner':''}">${score}</strong>${min!==max?`<small>${showMaxTotals?'Range: '+min+'–'+max:'Range: '+min+'–'+max}</small>`:''}<div class="compare-meter"><i style="width:${score/7*100}%"></i></div></td>`}).join('')}</tr>`}).join('')}<tr class="compare-total-row"><th>Total</th>${(()=>{const values=selected.map(c=>total(c,showMaxTotals?'max':'min')),best=Math.max(...values);return selected.map(c=>{const score=total(c,showMaxTotals?'max':'min');return `<td><strong class="${score===best?'category-winner':''}">${score} / 42</strong><div class="compare-meter"><i style="width:${score/42*100}%"></i></div></td>`}).join('')})()}</tr></tbody></table></div>`;$('compareCount').textContent=`(${selected.length}/10)`}
+function updateTotalMode(){showMaxTotals=!showMaxTotals;['discoverTotalMode','compareTotalMode'].forEach(id=>{const b=$(id);b.textContent=showMaxTotals?'Show minimum totals':'Show max totals';b.setAttribute('aria-pressed',String(showMaxTotals))});renderCards();renderCompare()}
+const FIGHT_ADVANTAGES=[
+ {key:'Strength',beats:'Durability'},
+ {key:'Durability',beats:'Fighting_Skills'},
+ {key:'Fighting_Skills',beats:'Intelligence'},
+ {key:'Intelligence',beats:'Energy_Projection'},
+ {key:'Energy_Projection',beats:'Speed'},
+ {key:'Speed',beats:'Strength'}
+];
+const fightStatLabel=key=>STATS.find(s=>s.key===key)?.label||key.replace(/_/g,' ');
+const fightImageCache=new Map();
+const fight616Active=()=> $('fight616Only').getAttribute('aria-pressed')==='true';
+const fightAvailableCharacters=()=>fight616Active()?characters.filter(c=>universe(c.name)==='Earth-616'):characters;
+function fightOptions(){
+ const options=fightAvailableCharacters().slice().sort((a,b)=>displayName(a).localeCompare(displayName(b))||a.name.localeCompare(b.name));
+ ['fightCharacter1','fightCharacter2'].forEach((id,index)=>{const select=$(id),previous=select.value;select.innerHTML='<option value="">Choose a character…</option>'+options.map(c=>`<option value="${safe(c.name)}">${safe(displayName(c))} · ${safe(universe(c.name))}</option>`).join('');if(previous&&options.some(c=>c.name===previous))select.value=previous;else if(previous){select.value='';$('fightPreview'+(index+1)).innerHTML='<div class="fight-preview-placeholder">Select a character to see their portrait.</div>'}});
+ ['1','2'].forEach(side=>{const selected=$('fightCharacter'+side).value,c=characters.find(x=>x.name===selected);$('fightTrigger'+side).textContent=c?displayName(c)+' · '+universe(c.name):'Choose a character…';if(!$('fightPanel'+side).classList.contains('hidden'))renderFightCombo(side)});
+ updateFightButton();
+}
+function renderFightCombo(side){
+ const query=$('fightComboSearch'+side).value.trim(),normalized=normalizeName(query);
+ let options=fightAvailableCharacters().slice();
+ if(query)options=options.filter(c=>{const haystack=searchText(c);return haystack.toLowerCase().includes(query.toLowerCase())||normalizeName(haystack).includes(normalized)});
+ if(query)options.sort((a,b)=>{const relevance=searchRelevance(a,query)-searchRelevance(b,query);return relevance||displayName(a).localeCompare(displayName(b))});
+ $('fightComboOptions'+side).innerHTML=options.length?options.map(c=>'<button type="button" class="fight-combo-option" data-fight-combo-select="'+side+'" data-character="'+safe(c.name)+'">'+safe(displayName(c))+'<small>'+safe(universe(c.name))+'</small></button>').join(''):'<div class="fight-combo-empty">No matching characters.</div>';
+}
+function openFightCombo(side,open){
+ const panel=$('fightPanel'+side),trigger=$('fightTrigger'+side);
+ panel.classList.toggle('hidden',!open);trigger.setAttribute('aria-expanded',String(open));
+ if(open){$('fightComboSearch'+side).value='';renderFightCombo(side);$('fightComboSearch'+side).focus()}
+}
+function renderFightSuggestions(side){
+ const input=$('fightSearch'+side),box=$('fightSuggestions'+side),query=input.value.trim().toLowerCase();
+ if(!query){box.classList.add('hidden');box.innerHTML='';return}
+ const normalizedQuery=normalizeName(query),matches=[];
+ for(const c of fightAvailableCharacters()){
+  const haystack=searchText(c);
+  if(haystack.includes(query)||normalizeName(haystack).includes(normalizedQuery))matches.push(c);
+ }
+ matches.sort((a,b)=>{const relevance=searchRelevance(a,query)-searchRelevance(b,query);return relevance||displayName(a).localeCompare(displayName(b))||a.name.localeCompare(b.name)});
+ const ranked=matches.slice(0,30);
+ box.innerHTML=ranked.length?ranked.map(c=>`<button type="button" class="fight-suggestion" data-fight-select="${side}" data-character="${safe(c.name)}">${safe(displayName(c))}<small>${safe(universe(c.name))}</small></button>`).join(''):'<div class="compare-no-results">No characters found.</div>';
+ box.classList.remove('hidden');
+}
+function chooseFightCharacter(side,name){
+ const c=characters.find(x=>x.name===name);if(!c)return;
+ $('fightPreview1').classList.remove('winner');$('fightPreview2').classList.remove('winner');
+ $('fightCharacter'+side).value=c.name;
+ const preview=$('fightPreview'+side);
+ preview.innerHTML=`<strong>${safe(displayName(c))}</strong><div class="fight-image-status">Loading portrait…</div>`;
+ loadFightPortrait(c,side);updateFightButton();
+ $('fightResults').classList.add('hidden');
+}
+async function loadFightPortrait(c,side){
+ const preview=$('fightPreview'+side),token=c.name;
+ const show=url=>{if($('fightCharacter'+side).value!==token)return;preview.innerHTML=`<strong>${safe(displayName(c))}</strong><img alt="${safe(displayName(c))}" referrerpolicy="no-referrer">`;const img=preview.querySelector('img');img.src=url;img.onerror=()=>{if($('fightCharacter'+side).value===token)preview.innerHTML=`<strong>${safe(displayName(c))}</strong><div class="fight-preview-placeholder">Portrait unavailable.</div>`}};
+ if(fightImageCache.has(c.name)){const url=fightImageCache.get(c.name);if(url)show(url);else preview.innerHTML=`<strong>${safe(displayName(c))}</strong><div class="fight-preview-placeholder">Portrait unavailable.</div>`;return}
+ try{
+  const pagePath=new URL(c.url).pathname.split('/wiki/')[1];if(!pagePath)throw new Error('No source page');
+  let title=decodeURIComponent(pagePath.replace(/_/g,' '));if(normalizeName(title)==='frankcastleearth616')title='Francis Castle (Earth-616)';let url='';
+  if(normalizeName(title)==='danielrandearth616')url='https://static.wikia.nocookie.net/marveldatabase/images/6/6d/Deadly_Hands_of_K%27un-Lun_Vol_1_1_Undead_Iron_Fist_Variant_Textless.jpg/revision/latest?cb=20260529163019';
+  else{
+   const api='https://marvel.fandom.com/api.php?'+new URLSearchParams({action:'query',prop:'pageimages',piprop:'thumbnail|original',pithumbsize:'1000',pilicense:'any',titles:title,redirects:'1',format:'json',origin:'*'});
+   const response=await fetch(api);if(!response.ok)throw new Error('Image request failed');
+   const data=await response.json(),page=Object.values(data?.query?.pages||{})[0];url=page?.original?.source||page?.thumbnail?.source||'';
+   if(/no[_-]?image|missing[_-]?image|placeholder|default[_-]?avatar/i.test(url))url='';
+  }
+  fightImageCache.set(c.name,url);if(url)show(url);else if($('fightCharacter'+side).value===token)preview.innerHTML=`<strong>${safe(displayName(c))}</strong><div class="fight-preview-placeholder">Portrait unavailable.</div>`;
+ }catch(e){fightImageCache.set(c.name,'');if($('fightCharacter'+side).value===token)preview.innerHTML=`<strong>${safe(displayName(c))}</strong><div class="fight-preview-placeholder">Portrait unavailable.</div>`;console.warn('Fight portrait lookup failed',c.name,e)}
+}
+function updateFightButton(){const a=$('fightCharacter1').value,b=$('fightCharacter2').value;$('fightButton').disabled=!a||!b||a===b;$('fightHint').textContent=a&&b&&a===b?'Choose two different characters.':a&&b?'Ready to fight.':'Select two different characters.'}
+function fightResult(){
+ const a=characters.find(c=>c.name===$('fightCharacter1').value),b=characters.find(c=>c.name===$('fightCharacter2').value);
+ if(!a||!b||a===b)return;
+ const score=(c,key)=>val(c,key,'max'),totalA=total(a,'max'),totalB=total(b,'max');
+ const comparisonsA=FIGHT_ADVANTAGES.map(x=>{const ownScore=score(a,x.key),opponentScore=score(b,x.beats),difference=ownScore-opponentScore;return {own:x.key,opponent:x.beats,ownScore,opponentScore,points:difference>=3?2:difference>=0?1:0}});
+ const comparisonsB=FIGHT_ADVANTAGES.map(x=>{const ownScore=score(b,x.key),opponentScore=score(a,x.beats),difference=ownScore-opponentScore;return {own:x.key,opponent:x.beats,ownScore,opponentScore,points:difference>=3?2:difference>=0?1:0}});
+ const pointsA=comparisonsA.reduce((sum,x)=>sum+x.points,0),pointsB=comparisonsB.reduce((sum,x)=>sum+x.points,0);
+ const sortedA=STATS.map(x=>score(a,x.key)).sort((x,y)=>y-x),sortedB=STATS.map(x=>score(b,x.key)).sort((x,y)=>y-x);
+ const tieSteps=[{label:'Matchup points',a:pointsA,b:pointsB},{label:'Total Power Grid',a:totalA,b:totalB},{label:'Highest attribute',a:sortedA[0],b:sortedB[0]},{label:'Second-highest attribute',a:sortedA[1],b:sortedB[1]},{label:'Third-highest attribute',a:sortedA[2],b:sortedB[2]}];
+ let winner=null,deciding='';for(const step of tieSteps){if(step.a!==step.b){winner=step.a>step.b?a:b;deciding=step.label;break}}
+ let coin=null;if(!winner){coin=Math.random()<.5?'Character 1':'Character 2';winner=coin==='Character 1'?a:b;deciding='Coin flip'}
+ const winnerIsA=winner===a;
+ $('fightPreview1').classList.toggle('winner',winnerIsA);
+ $('fightPreview2').classList.toggle('winner',!winnerIsA);
+ const rows=items=>items.map((x,i)=>`<tr><td>${i+1}</td><td><strong>${safe(fightStatLabel(x.own))}</strong></td><td>${safe(fightStatLabel(x.opponent))}</td><td>${x.ownScore} vs. ${x.opponentScore}</td><td class="${x.points?'point':'no-point'}">${x.points?'✓ +'+x.points:'— 0'}</td></tr>`).join('');
+ const tiebreakMarkup=pointsA===pointsB?(()=>{
+  const firstDifference=tieSteps.findIndex((x,i)=>i>0&&x.a!==x.b);
+  const usedSteps=firstDifference>=0?tieSteps.slice(1,firstDifference+1):tieSteps.slice(1);
+  const items=usedSteps.map((x,i)=>{const decisive=firstDifference===i+1;return `<li><strong>${i+1}. ${safe(x.label)}${decisive?' — decisive':''}:</strong> ${safe(displayName(a))} ${x.a} · ${safe(displayName(b))} ${x.b}${decisive?' — '+safe(displayName(winner))+' wins':''}</li>`}).join('');
+  return `<div class="fight-work"><h3>Tiebreakers used</h3><div class="fight-tiebreak-card fight-tiebreak-summary"><ol class="fight-tiebreak-steps">${items}</ol>${coin?'<p class="fight-method">All numeric tiebreakers were tied. The coin flip selected '+safe(displayName(winner))+'.</p>':''}</div></div>`;
+ })():'';
+ const outcome=pointsA===pointsB?`${safe(displayName(winner))} defeats ${safe(displayName(winnerIsA?b:a))} through tie breaker`:`${safe(displayName(winner))} defeats ${safe(displayName(winnerIsA?b:a))} ${Math.max(pointsA,pointsB)} - ${Math.min(pointsA,pointsB)}`;
+ $('fightResults').classList.remove('hidden');
+ $('fightResults').innerHTML=`<div class="fight-verdict">
+  <h3 class="fight-winner-announcement">${outcome}</h3>
+ </div>
+ <details class="panel fight-details"><summary>Fight Details</summary>
+  <div class="fight-work"><h3>Individual attribute comparisons</h3><p>Each character independently earns 1 point when their attribute equals or exceeds the opposing attribute it has an advantage over, or 2 points when it is at least 3 points higher.</p><div class="fight-side-grid"><div class="fight-side"><h4>${safe(displayName(a))}</h4><div class="fight-table-wrap"><table class="fight-table"><thead><tr><th>#</th><th>Own attribute</th><th>Opponent stat</th><th>Scores</th><th>Point</th></tr></thead><tbody>${rows(comparisonsA)}</tbody></table></div><p class="fight-side-score">${pointsA} / 12 points</p></div><div class="fight-side"><h4>${safe(displayName(b))}</h4><div class="fight-table-wrap"><table class="fight-table"><thead><tr><th>#</th><th>Own attribute</th><th>Opponent stat</th><th>Scores</th><th>Point</th></tr></thead><tbody>${rows(comparisonsB)}</tbody></table></div><p class="fight-side-score">${pointsB} / 12 points</p></div></div></div>
+  <div class="fight-work"><h3>Power Grid scores used</h3><p>These are the six maximum recorded ratings used for the matchup.</p><div class="fight-side-grid"><div class="fight-side"><h4>${safe(displayName(a))}</h4><div class="fight-table-wrap"><table class="fight-table"><thead><tr><th>Attribute</th><th>Rating</th></tr></thead><tbody>${STATS.map(x=>{const lo=val(a,x.key,'min'),hi=val(a,x.key,'max');return `<tr><td>${safe(x.label)}</td><td>${lo===hi?hi:lo+'–'+hi+' (max '+hi+' used)'}</td></tr>`}).join('')}<tr class="fight-total"><td>Total</td><td>${totalA} / 42</td></tr></tbody></table></div></div><div class="fight-side"><h4>${safe(displayName(b))}</h4><div class="fight-table-wrap"><table class="fight-table"><thead><tr><th>Attribute</th><th>Rating</th></tr></thead><tbody>${STATS.map(x=>{const lo=val(b,x.key,'min'),hi=val(b,x.key,'max');return `<tr><td>${safe(x.label)}</td><td>${lo===hi?hi:lo+'–'+hi+' (max '+hi+' used)'}</td></tr>`}).join('')}<tr class="fight-total"><td>Total</td><td>${totalB} / 42</td></tr></tbody></table></div></div></div></div>
+  ${tiebreakMarkup}
+  <p class="fight-method">Method: all six attributes are checked independently for each character (12 comparisons total). A score equal to or 1–2 points higher earns 1 point; a score at least 3 points higher earns 2 points. If matchup points tie, tiebreakers are applied in order: total Power Grid score, then highest, second-highest, and third-highest individual attribute. A coin flip is used only if all numeric comparisons tie. Where the source lists a rating range, Fight uses the maximum recorded value for comparisons and tiebreakers.</p>
+ </details>`;
+}
+const fightTestImageCache=new Map();
+let fightTestPool=[],fightTestUsed=new Set(),fightTestScore=0,fightTestCurrent=[],fightTestCarry=null,fightTestCarryWins=0,fightTestBusy=false,fightTestImageToken=0;
+const fightTestChart=['1-2','1-3','1-4,8','1-5,8-9','1-6,8-10,15','1-11,15-16','1-12,15-17,22','1-4,8-9','1-5,8-10','1-6,8-11,15','1-12,15-16','1-13,15-17,22','1-18,22-23','1-19,22-24,29','1-4,8-9','1-5,8-10','1-6,8-11,15','1-12,15-16','1-13,15-17,22','1-18,22-23','1-19,22-24,29','1-13,15-18,22-23','1-19,22-24','1-20,22-25,29','1-26,29-30','1-27,29-31,36','1-32,36-37','1-33,36-38,43','1-20,22-25,29-30','1-26,29-31','1-27,29-32,36','1-33,36-37','1-34,36-38,43','1-39,43-44','1-40,43-45','1-27,29-32,36-37','1-33,36-38','1-34,36-39,43','1-40,43-44','1-41,43-45','1-46','1-47','1-34,36-39,43-44','1-40,43-45','1-41,43-46','1-47','1-48','1-49','1-49'];
+const fightTestDefeats=fightTestChart.map(rule=>{const set=new Set();rule.split(',').forEach(part=>{const [lo,hi]=part.split('-').map(Number);for(let n=lo;n<=(hi||lo);n++)set.add(n)});return set});
+function fightTestGameWinner(a,b){
+ const v=(c,k)=>Number(c['max '+k]||0),total=c=>STATS.reduce((sum,st)=>sum+v(c,st.key),0);
+ const combatStat=(c,k)=>v(c,k)+(v(c,'Energy_Projection')===7&&['Strength','Durability','Speed'].includes(k)?Math.min(2,7-v(c,k)):0);
+ const combatProf=(c,k)=>(combatStat(c,k)-1)*7+v(c,'Fighting_Skills');
+ const as=combatStat(a,'Strength'),ad=combatStat(a,'Durability'),bs=combatStat(b,'Strength'),bd=combatStat(b,'Durability'),ai=combatStat(a,'Intelligence'),bi=combatStat(b,'Intelligence'),av=combatStat(a,'Speed'),bv=combatStat(b,'Speed'),ae=v(a,'Energy_Projection'),be=v(b,'Energy_Projection');
+ const compare=(x,y,keys)=>{for(const k of keys)if(combatStat(x,k)!==combatStat(y,k))return combatStat(x,k)>combatStat(y,k)?'A':'B';return 'tie'};
+ const intel=compare(a,b,['Intelligence','Fighting_Skills','Strength','Durability']),speed=compare(a,b,['Speed','Strength','Fighting_Skills','Durability']);
+ const chartA=fightTestDefeats[combatProf(a,'Strength')-1]?.has(combatProf(b,'Durability')),chartB=fightTestDefeats[combatProf(b,'Strength')-1]?.has(combatProf(a,'Durability'));
+ const pA=chartA?(as>=bd+2&&v(a,'Fighting_Skills')>v(b,'Fighting_Skills')?2:1):0,pB=chartB?(bs>=ad+2&&v(b,'Fighting_Skills')>v(a,'Fighting_Skills')?2:1):0;
+ let ew='tie',ep=0;
+ if(ae===7&&be!==7){ew='A';ep=2}else if(be===7&&ae!==7){ew='B';ep=2}else if([5,6].includes(ae)&&[1,2].includes(be)){ew='A';ep=2}else if([5,6].includes(be)&&[1,2].includes(ae)){ew='B';ep=2}else if(ae===be){ew=compare(a,b,['Strength','Durability','Speed']);ep=ew==='tie'?0:1}else if(ae>be&&!(ae>=3&&ae<=6&&be>=3&&be<=6)){ew='A';ep=1}else if(be>ae&&!(be>=3&&be<=6&&ae>=3&&ae<=6)){ew='B';ep=1}else{ew=compare(a,b,['Strength','Durability','Speed']);ep=ew==='tie'?0:1}
+ const award=d=>Math.abs(d)>=3?2:1;
+ const A=[as>=bd?award(as-bd):0,ad>bs?award(ad-bs):0,intel==='A'?(ai===bi?1:award(ai-bi)):0,speed==='A'?(av===bv?1:award(av-bv)):0,ew==='A'?ep:0,pA].reduce((x,y)=>x+y,0);
+ const B=[bs>=ad?award(bs-ad):0,bd>as?award(bd-as):0,intel==='B'?(ai===bi?1:award(bi-ai)):0,speed==='B'?(av===bv?1:award(bv-av)):0,ew==='B'?ep:0,pB].reduce((x,y)=>x+y,0);
+ if(A!==B)return A>B?'A':'B';
+ const x=STATS.map(st=>combatStat(a,st.key)).sort((m,n)=>n-m),y=STATS.map(st=>combatStat(b,st.key)).sort((m,n)=>n-m);
+ const ties=[[total(a),total(b)],[x[0],y[0]],[x[1],y[1]],[x[2],y[2]]];
+ for(const [left,right] of ties)if(left!==right)return left>right?'A':'B';
+ return Math.random()<.5?'A':'B';
+}
+function fightTestBreakdown(a,b,winner){
+ const label=c=>currentAliasFor(c)||baseName(c.name);
+ const v=(c,k)=>Number(c['max '+k]||0),total=c=>STATS.reduce((sum,st)=>sum+v(c,st.key),0);
+ const combatStat=(c,k)=>v(c,k)+(v(c,'Energy_Projection')===7&&['Strength','Durability','Speed'].includes(k)?Math.min(2,7-v(c,k)):0);
+ const combatProf=(c,k)=>(combatStat(c,k)-1)*7+v(c,'Fighting_Skills');
+ const compare=(x,y,keys)=>{for(const k of keys)if(combatStat(x,k)!==combatStat(y,k))return {side:combatStat(x,k)>combatStat(y,k)?'A':'B',reason:k+' breaks the tie'};return {side:'tie',reason:'All listed tiebreakers are tied'}};
+ const award=d=>Math.abs(d)>=3?2:1,rows=[],scores={A:0,B:0};
+ const add=(label,pa,pb,detail)=>{scores.A+=pa;scores.B+=pb;rows.push({label,pa,pb,detail})};
+ const as=combatStat(a,'Strength'),ad=combatStat(a,'Durability'),bs=combatStat(b,'Strength'),bd=combatStat(b,'Durability');
+ const sA=as>=bd?award(as-bd):0,sB=bs>=ad?award(bs-ad):0;
+ add('Strength vs. Durability',sA,sB,label(a)+': Strength '+as+' vs. '+label(b)+': Durability '+bd+'; '+label(b)+': Strength '+bs+' vs. '+label(a)+': Durability '+ad+'. Each side is scored independently.');
+ const dA=ad>bs?award(ad-bs):0,dB=bd>as?award(bd-as):0;
+ add('Durability vs. Strength',dA,dB,label(a)+': Durability '+ad+' vs. '+label(b)+': Strength '+bs+'; '+label(b)+': Durability '+bd+' vs. '+label(a)+': Strength '+as+'. Each side is scored independently.');
+ const intel=compare(a,b,['Intelligence','Fighting_Skills','Strength','Durability']),ai=combatStat(a,'Intelligence'),bi=combatStat(b,'Intelligence');
+ add('Intelligence',intel.side==='A'?(ai===bi?1:award(ai-bi)):0,intel.side==='B'?(ai===bi?1:award(bi-ai)):0,'Intelligence '+ai+'–'+bi+(ai===bi?'; tied, so compare Fighting Skills, then Strength, then Durability':'; higher Intelligence wins'));
+ const speed=compare(a,b,['Speed','Strength','Fighting_Skills','Durability']),av=combatStat(a,'Speed'),bv=combatStat(b,'Speed');
+ add('Speed',speed.side==='A'?(av===bv?1:award(av-bv)):0,speed.side==='B'?(av===bv?1:award(bv-av)):0,'Speed '+av+'–'+bv+(av===bv?'; tied, so compare Strength, then Fighting Skills, then Durability':' ; higher Speed wins'));
+ const ae=v(a,'Energy_Projection'),be=v(b,'Energy_Projection');let ew='tie',ep=0,ed='';
+ if(ae===7&&be!==7){ew='A';ep=2;ed='7 Energy Projection earns +2'}else if(be===7&&ae!==7){ew='B';ep=2;ed='7 Energy Projection earns +2'}else if([5,6].includes(ae)&&[1,2].includes(be)){ew='A';ep=2;ed='5–6 beats 1–2 for +2'}else if([5,6].includes(be)&&[1,2].includes(ae)){ew='B';ep=2;ed='5–6 beats 1–2 for +2'}else if(ae===be){const t=compare(a,b,['Strength','Durability','Speed']);ew=t.side;ep=ew==='tie'?0:1;ed='Equal Energy Projection; compare Strength, then Durability, then Speed'}else if(ae>be&&!(ae>=3&&ae<=6&&be>=3&&be<=6)){ew='A';ep=1;ed='Higher Energy Projection'}else if(be>ae&&!(be>=3&&be<=6&&ae>=3&&ae<=6)){ew='B';ep=1;ed='Higher Energy Projection'}else{const t=compare(a,b,['Strength','Durability','Speed']);ew=t.side;ep=ew==='tie'?0:1;ed='Energy Projection ratings 3–6; compare Strength, then Durability, then Speed'}
+ add('Energy Projection',ew==='A'?ep:0,ew==='B'?ep:0,'Energy Projection '+ae+'–'+be+'; '+ed);
+ const ca=fightTestDefeats[combatProf(a,'Strength')-1]?.has(combatProf(b,'Durability')),cb=fightTestDefeats[combatProf(b,'Strength')-1]?.has(combatProf(a,'Durability'));
+ const pa=ca?(as>=bd+2&&v(a,'Fighting_Skills')>v(b,'Fighting_Skills')?2:1):0,pb=cb?(bs>=ad+2&&v(b,'Fighting_Skills')>v(a,'Fighting_Skills')?2:1):0;
+ add('Strength / Durability matchup chart',pa,pb,pa||pb?'Chart result: '+label(a)+' earns '+pa+'; '+label(b)+' earns '+pb+' point(s).':'Neither character wins a matchup in the chart.');
+ const scoreLine='Matchup points: '+label(a)+' '+scores.A+' – '+scores.B+' '+label(b);
+ let tieText='';
+ if(scores.A===scores.B){
+  const x=STATS.map(st=>combatStat(a,st.key)).sort((m,n)=>n-m),y=STATS.map(st=>combatStat(b,st.key)).sort((m,n)=>n-m);
+  const ties=[['Total Power Grid',total(a),total(b)],['Highest attribute',x[0],y[0]],['Second-highest attribute',x[1],y[1]],['Third-highest attribute',x[2],y[2]]];
+  const decided=ties.find(t=>t[1]!==t[2]);
+  tieText=decided?'Tiebreaker: '+decided[0]+' ('+decided[1]+'–'+decided[2]+') decides the winner.':'All numeric tiebreakers tied; the game used its random final tie-break.';
+ }
+ const statMarkup=(c)=>'<section class="fight-test-attribute-side"><h3>'+safe(displayName(c))+'</h3><table><tbody>'+STATS.map(st=>'<tr><th>'+safe(st.label)+'</th><td>'+v(c,st.key)+'</td></tr>').join('')+'<tr class="fight-test-attribute-total"><th>Total Power</th><td>'+total(c)+' / 42</td></tr></tbody></table></section>';
+ const more=rows.map(r=>{const aWon=r.pa>0,bWon=r.pb>0;const result=aWon&&bWon?'Both score: '+r.pa+' / '+r.pb:aWon?label(a)+' · +'+r.pa:bWon?label(b)+' · +'+r.pb:'No points';const cls=aWon&&winner===a||bWon&&winner===b?'breakdown-win':aWon||bWon?'breakdown-loss':'';return '<div class="breakdown-row"><span>'+safe(r.label)+'</span><span class="breakdown-result '+cls+'">'+safe(result)+'</span><span class="breakdown-detail">'+safe(r.detail)+'</span></div>'}).join('')+'<div class="breakdown-row breakdown-total"><span>'+safe(scoreLine)+'</span><span class="breakdown-result">'+(winner===a?'Winner: '+safe(label(a)):'Winner: '+safe(label(b)))+'</span></div>'+(tieText?'<p class="breakdown-detail">'+safe(tieText)+'</p>':'');
+ return '<div class="fight-test-attribute-grid">'+statMarkup(a)+statMarkup(b)+'</div><button type="button" class="btn fight-test-more-button" id="fightTestMoreInfo" aria-expanded="false">More info</button><div class="fight-test-more-info hidden" id="fightTestMoreInfoPanel"><h3>How matchups are determined</h3>'+more+'<p class="breakdown-detail">Each matchup checks six scoring categories. Strength vs. Durability and Durability vs. Strength are scored independently, so both characters can earn points in the same category. A 1–2 point advantage earns 1 point; a 3+ point advantage earns 2. Energy Projection has special rules for ratings 7 and 5–6 vs. 1–2. The Strength/Durability chart is also checked.</p>'+(tieText?'<p class="breakdown-detail">'+safe(tieText)+'</p>':'')+'</div>';
+}
+async function initFightTestPool(){
+ const urls=['https://raw.githubusercontent.com/Johnnlds/marvel-power-ratings/main/proposed-popular-600.csv','./proposed-popular-600.csv'];let csv='';
+ for(const url of urls){try{const response=await fetch(url,{cache:'no-store'});if(response.ok){csv=await response.text();if(csv.trim())break}}catch(e){}}
+ if(!csv)throw new Error('Could not load the game character list.');
+ const names=new Set(csv.split(/\r?\n/).slice(1).map(line=>{const m=line.match(/^\d+,(?:"((?:[^"]|"")*)"|([^,]*))(?:,|$)/);return m?(m[1]??m[2]).replace(/""/g,'"').trim():''}).filter(Boolean));
+ fightTestPool=characters.filter(c=>names.has(c.name)&&/\(Earth-616\)\s*$/.test(c.name)&&STATS.every(st=>val(c,st.key,'max')>=1&&val(c,st.key,'max')<=7));
+ if(fightTestPool.length<3)throw new Error('Not enough eligible Earth-616 characters in the game pool.');
+}
+function fightTestDraw(exclude=[]){
+ let available=fightTestPool.filter(c=>!fightTestUsed.has(c.name)&&!exclude.includes(c.name));
+ if(available.length<1){fightTestUsed.clear();available=fightTestPool.filter(c=>!exclude.includes(c.name))}
+ const picked=available[Math.floor(Math.random()*available.length)];
+ if(picked)fightTestUsed.add(picked.name);
+ return picked;
+}
+function fightTestStartPair(){
+ fightTestBusy=false;fightTestCarry=null;fightTestCarryWins=0;
+ const a=fightTestDraw(),b=fightTestDraw(a?[a.name]:[]);
+ if(!a||!b){$('fightTestCards').innerHTML='<p class="fight-guess-loading">Unable to draw two characters.</p>';return}
+ fightTestCurrent=[a,b];fightTestRenderPair();
+}
+function fightTestRenderPair(){
+ const board=$('fightTestCards');board.innerHTML=fightTestCurrent.map((c,i)=>'<button type="button" class="fight-guess-card" data-fight-guess="'+i+'" aria-label="Pick '+safe(displayName(c))+'"><img alt="" data-fight-portrait="'+safe(c.name)+'"><span class="fight-guess-name">'+safe(displayName(c))+'</span></button>').join('');
+ $('fightTestScore').textContent='Score: '+fightTestScore;$('fightTestHint').textContent='Which character wins?';
+ fightTestCurrent.forEach(c=>fightTestLoadPortrait(c));
+}
+async function fightTestLoadPortrait(c,forceGallery=false){
+ const card=Array.from($('fightTestCards').querySelectorAll('.fight-guess-card')).find(el=>el.querySelector('img')?.dataset.fightPortrait===c.name);
+ if(!card)return '';const img=card.querySelector('img');
+ const set=url=>{if(url&&img.isConnected){img.referrerPolicy='no-referrer';img.src=url;img.onerror=async()=>{if(!img.isConnected)return;if(!img.dataset.galleryFallback){img.dataset.galleryFallback='1';const fallback=await fightTestLoadPortrait(c,true);if(fallback&&fallback!==url&&img.isConnected){img.src=fallback;return}}img.alt='Portrait unavailable';img.removeAttribute('src')}}};
+ if(!forceGallery&&fightTestImageCache.get(c.name)){set(fightTestImageCache.get(c.name));return fightTestImageCache.get(c.name)}
+ const api=async params=>{const response=await fetch('https://marvel.fandom.com/api.php?'+new URLSearchParams({...params,action:'query',format:'json',origin:'*'}),{cache:'no-store',credentials:'omit',headers:{Accept:'application/json'}});if(!response.ok)throw new Error('Fandom image request failed ('+response.status+')');return response.json()};
+ const usable=url=>url&&!/(no[_-]?image|missing[_-]?image|placeholder|default[_-]?avatar|logo|wordmark)/i.test(url);
+ try{
+  const pagePath=new URL(c.url).pathname.split('/wiki/')[1];if(!pagePath)throw new Error('No source page');
+  let title=decodeURIComponent(pagePath.replace(/_/g,' '));if(normalizeName(title)==='frankcastleearth616')title='Francis Castle (Earth-616)';
+  let url='';
+  if(normalizeName(title)==='danielrandearth616')url='https://static.wikia.nocookie.net/marveldatabase/images/6/6d/Deadly_Hands_of_K%27un-Lun_Vol_1_1_Undead_Iron_Fist_Variant_Textless.jpg/revision/latest?cb=20260529163019';
+  else{
+   const data=forceGallery?null:await api({prop:'pageimages',piprop:'thumbnail|original',pithumbsize:'1000',pilicense:'any',titles:title,redirects:'1'});
+   const page=data?Object.values(data?.query?.pages||{})[0]:null;url=page?.original?.source||page?.thumbnail?.source||'';
+   if(forceGallery||!usable(url)){
+    const files=await api({prop:'images',imlimit:'50',titles:page?.title||title,redirects:'1'}),list=Object.values(files?.query?.pages||{})[0]?.images||[];
+    const words=c.name.toLowerCase().replace(/\(earth-[^)]+\)/g,'').split(/[^a-z0-9]+/).filter(w=>w.length>2&&!['the','and','earth'].includes(w));
+    const candidates=list.filter(x=>!/(logo|wordmark|icon|symbol|banner|header|cover|comic|issue|map|flag|team.?logo)/i.test(x.title));
+    candidates.sort((a,b)=>words.reduce((n,w)=>n+(b.title.toLowerCase().includes(w)?3:0),0)-words.reduce((n,w)=>n+(a.title.toLowerCase().includes(w)?3:0),0));
+    const batch=candidates.slice(0,30);
+    if(batch.length){const info=await api({prop:'imageinfo',iiprop:'url',iiurlwidth:'1000',titles:batch.map(x=>x.title).join('|')});const pages=Object.values(info?.query?.pages||{});const images=pages.map(p=>({image:p.imageinfo?.[0],title:p.title||''})).filter(x=>x.image);const scored=images.map(item=>({image:item.image,score:words.reduce((n,w)=>n+(item.title.toLowerCase().includes(w)?3:0),0)})).sort((a,b)=>b.score-a.score);const best=scored.find(x=>usable(x.image.thumburl||x.image.url));url=best?.image.thumburl||best?.image.url||''}
+   }
+  }
+  if(usable(url)){fightTestImageCache.set(c.name,url);set(url);return url}
+  return '';
+ }catch(e){console.warn('Portrait lookup failed for '+c.name,e);return ''}
+}
+function fightTestLose(){
+ fightTestBusy=true;$('fightTestFinalScore').textContent=String(fightTestScore);
+ const a=fightTestCurrent[0],b=fightTestCurrent[1],winner=fightTestGameWinner(a,b)==='A'?a:b;
+ $('fightTestBreakdown').innerHTML=fightTestBreakdown(a,b,winner);
+ $('fightTestLoss').classList.remove('hidden');$('fightTestRestart').focus();
+}
+function fightTestPick(index){
+ if(fightTestBusy)return;const chosen=fightTestCurrent[index],other=fightTestCurrent[1-index];if(!chosen||!other)return;
+ fightTestBusy=true;const winner=fightTestGameWinner(fightTestCurrent[0],fightTestCurrent[1])==='A'?fightTestCurrent[0]:fightTestCurrent[1];
+ if(chosen!==winner){fightTestLose();return}
+ fightTestScore++;const card=$('fightTestCards').querySelector('[data-fight-guess="'+index+'"]');if(card)card.classList.add('correct');
+ $('fightTestScore').textContent='Score: '+fightTestScore;$('fightTestHint').textContent='Correct!';
+ const wasCarry=!!fightTestCarry&&winner.name===fightTestCarry.name;
+ const streak=wasCarry?fightTestCarryWins+1:1;
+ window.setTimeout(()=>{
+  if(streak>=2){
+   // After two consecutive wins, retire only the winning character; keep the latest challenger.
+   const replacement=fightTestDraw([other.name]);
+   fightTestCarry=null;fightTestCarryWins=0;
+   if(!replacement){fightTestStartPair();return}
+   fightTestCurrent=[other,replacement];fightTestBusy=false;fightTestRenderPair();
+  }else{
+   fightTestCarry=winner;fightTestCarryWins=streak;
+   const challenger=fightTestDraw([winner.name]);
+   if(!challenger){fightTestStartPair();return}
+   fightTestCurrent=[winner,challenger];fightTestBusy=false;fightTestRenderPair();
+  }
+ },650);
+}
+function fightTestRestart(){
+ fightTestUsed.clear();fightTestScore=0;fightTestBusy=false;fightTestCurrent=[];fightTestCarry=null;fightTestCarryWins=0;$('fightTestLoss').classList.add('hidden');fightTestStartPair();
+}
+function switchTab(tab){document.querySelectorAll('nav button[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===tab));$('nav').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('nav button[data-tab]').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
+$('navToggle').addEventListener('click',()=>$('nav').classList.toggle('open'));
+['1','2'].forEach(side=>{
+ $('fightTrigger'+side).addEventListener('click',()=>openFightCombo(side,$('fightPanel'+side).classList.contains('hidden')));
+ $('fightComboSearch'+side).addEventListener('input',()=>renderFightCombo(side));
+ $('fightComboOptions'+side).addEventListener('click',event=>{const option=event.target.closest('[data-fight-combo-select]');if(!option)return;const select=$('fightCharacter'+side);select.value=option.dataset.character;select.dispatchEvent(new Event('change',{bubbles:true}));openFightCombo(side,false)});
+ $('fightCharacter'+side).addEventListener('change',()=>{const name=$('fightCharacter'+side).value;if(name)chooseFightCharacter(side,name);else{$('fightPreview'+side).innerHTML='<div class="fight-preview-placeholder">Select a character to see their portrait.</div>';updateFightButton();$('fightResults').classList.add('hidden')}});
+});
+document.addEventListener('click',event=>{['1','2'].forEach(side=>{if(!$('fightPanel'+side).parentElement.contains(event.target))openFightCombo(side,false)})});
+$('fightButton').addEventListener('click',fightResult);
+$('fight616Only').addEventListener('click',()=>{const button=$('fight616Only'),active=button.getAttribute('aria-pressed')!=='true';button.setAttribute('aria-pressed',String(active));button.classList.toggle('primary',active);fightOptions();$('fightResults').classList.add('hidden')});
+$('fightTestCards').addEventListener('click',event=>{const card=event.target.closest('[data-fight-guess]');if(card)fightTestPick(Number(card.dataset.fightGuess))});
+$('fightTestRestart').addEventListener('click',fightTestRestart);
+$('fightTestBreakdown').addEventListener('click',event=>{if(event.target.closest('#fightTestMoreInfo')){const panel=$('fightTestMoreInfoPanel'),button=$('fightTestMoreInfo');const opening=panel.classList.contains('hidden');panel.classList.toggle('hidden',!opening);button.setAttribute('aria-expanded',String(opening));button.textContent=opening?'Less info':'More info'}});
+$('discoverTotalMode').addEventListener('click',updateTotalMode);$('compareTotalMode').addEventListener('click',updateTotalMode);$('clearKept').addEventListener('click',clearKept);saveKept();let searchDebounce; $('search').addEventListener('input',()=>{clearTimeout(searchDebounce);searchDebounce=setTimeout(applySearch,90)});$('sort').addEventListener('change',applySearch);$('earth616Only').addEventListener('click',()=>{const button=$('earth616Only'),active=button.getAttribute('aria-pressed')!=='true';button.setAttribute('aria-pressed',String(active));button.classList.toggle('primary',active);applySearch()});
+$('prevPage').addEventListener('click',()=>{if(page>1){page--;renderCards();window.scrollTo({top:$('discover').offsetTop-80,behavior:'smooth'})}});
+$('nextPage').addEventListener('click',()=>{if(page<Math.ceil(filtered.length/PAGE_SIZE)){page++;renderCards();window.scrollTo({top:$('discover').offsetTop-80,behavior:'smooth'})}});
+$('compareSearch').addEventListener('input',renderCompareSuggestions);$('compareSearch').addEventListener('focus',renderCompareSuggestions);$('compareSuggestions').addEventListener('click',e=>{const button=e.target.closest('[data-add-compare]');if(button)addCompareCharacter(button.dataset.addCompare)});$('compareSelected').addEventListener('click',e=>{const button=e.target.closest('[data-remove-compare]');if(button)removeCompareCharacter(button.dataset.removeCompare)});$('clearCompare').addEventListener('click',()=>{compareNames.splice(0,compareNames.length);renderCompare()});document.addEventListener('click',e=>{if(!e.target.closest('.compare-search-wrap'))$('compareSuggestions').classList.add('hidden')});
+$('cards').addEventListener('click',e=>{const pin=e.target.closest('[data-pin]');if(pin){e.preventDefault();e.stopPropagation();toggleKept(pin.dataset.pin);return}const el=e.target.closest('[data-profile]');if(el){const c=characters.find(c=>c.name===el.dataset.profile);if(c)openProfile(c)}});
+$('cards').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-profile]')){e.preventDefault();const c=characters.find(c=>c.name===e.target.dataset.profile);if(c)openProfile(c)}});
+
+$('closeProfile').addEventListener('click',closeProfile);$('profileOverlay').addEventListener('click',e=>{if(e.target===$('profileOverlay'))closeProfile()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeProfile()});
+$('compareThis').addEventListener('click',()=>{if(!activeCharacter)return;switchTab('compare');if(!compareNames.includes(activeCharacter.name)){if(compareNames.length>=10)compareNames.pop();compareNames.unshift(activeCharacter.name)}renderCompare();closeProfile()});
+async function loadDataset(){const urls=['https://raw.githubusercontent.com/Johnnlds/marvel-power-ratings/main/marvel-powers-summary.json','https://cdn.jsdelivr.net/gh/Johnnlds/marvel-power-ratings@main/marvel-powers-summary.json',DATA_URL];let lastError;for(const url of urls){const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),20000);try{const response=await fetch(url,{signal:controller.signal,cache:'no-store',headers:{Accept:'application/json'}});if(!response.ok)throw new Error(`Dataset request failed (${response.status}) at ${url}`);const body=await response.text();if(/^\s*</.test(body))throw new Error(`Expected JSON but received HTML from ${url}. The file path may be returning a GitHub Pages error page.`);let rows;try{rows=JSON.parse(body)}catch(parseError){throw new Error(`Invalid JSON from ${url}: ${parseError.message}. Response begins: ${body.slice(0,100).replace(/\s+/g,' ')}`)}if(!Array.isArray(rows)||!rows.length||!rows[0].name||!('max Strength' in rows[0]))throw new Error(`The JSON from ${url} did not contain the expected character columns.`);return rows.map(r=>{const c={name:r.name,url:r.url||''};for(const s of STATS){c[`min ${s.key}`]=Number(r[`min ${s.key}`])||0;c[`max ${s.key}`]=Number(r[`max ${s.key}`])||0}return c}).filter(c=>c.name)}catch(err){lastError=err;console.error('Dataset source failed:',url,err)}finally{clearTimeout(timeout)}}throw lastError||new Error('All dataset sources failed')}
+async function init(){loadAliasIndex();try{const data=await loadDataset();characters=data;await initFightTestPool();characters=fightTestPool.slice();fightOptions();const totalCharsEl=$('totalChars');if(totalCharsEl)totalCharsEl.textContent=characters.length.toLocaleString();characters.forEach(c=>searchText(c));applySearch();const iron=characters.find(c=>normalizeName(baseName(c.name))==='iron man')||characters.find(c=>normalizeName(c.name).startsWith('iron man'));const thor=characters.find(c=>normalizeName(baseName(c.name))==='thor')||characters.find(c=>normalizeName(c.name).startsWith('thor'));if(iron)compareNames.push(iron.name);if(thor&&thor.name!==iron?.name)compareNames.push(thor.name);renderCompare();fightTestRestart()}catch(err){console.error(err);$('cards').innerHTML=`<div class="empty">Couldn't load the game character roster.<br><br><span class="muted">Check your internet connection and reload. If the issue continues, try again later.</span><br><br><button class="btn primary" type="button" onclick="location.reload()">Try again</button></div>`;$('discoverCount').textContent='Roster unavailable'}}
+init();
+})();
+</script>
+</body>
+</html>
