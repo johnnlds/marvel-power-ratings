@@ -29,6 +29,26 @@
 .drafted-item{min-height:44px}
 .drafted-item .mini{display:none}
 @media(max-width:600px){.drafted-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Larger draft portraits */
+.draft-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.draft-card{padding:14px}
+.draft-card .draft-portrait .card-portrait{height:clamp(240px,30vw,330px)}
+.draft-card .battle-name{font-size:clamp(17px,2vw,22px);margin:12px 0 5px}
+.draft-picked{max-width:460px}
+.draft-picked .draft-portrait .card-portrait{height:300px}
+@media(max-width:700px){
+ .draft-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .draft-card{padding:8px}
+ .draft-card .draft-portrait .card-portrait{height:clamp(170px,42vw,240px)}
+ .draft-picked .draft-portrait .card-portrait{height:260px}
+}
+@media(max-width:390px){
+ .draft-grid{grid-template-columns:1fr}
+ .draft-card{display:block;text-align:center}
+ .draft-card .draft-portrait .card-portrait{height:250px}
+ .draft-card .battle-name{margin:10px 0 4px}
+}
 </style></head><body>
 <header><div class="wrap top"><a class="brand" href="index.html">MARVEL POWER GRIDS</a><nav><a href="index.html">Discover</a><a href="discover-2.html">Discover 2.0</a><a href="index.html#fightTest">Fight Test</a><a href="movie-ranking.html">Movie Ranking</a><a class="active" href="game.html">Daily Gauntlet</a></nav></div></header>
 <main class="wrap"><div class="head"><div><div class="eyebrow">Earth-616 · Daily Challenge</div><h1>Daily Gauntlet</h1><p>Draft six character cards. Pick an attribute each battle. Survive an endless gauntlet.</p></div><div class="scorebar"><div class="metric"><small>Draft progress</small><strong id="progressMetric">0/6</strong></div><div class="metric"><small>Deck</small><strong id="powerMetric">—</strong></div><div class="metric"><small>Battle</small><strong id="bossMetric">1</strong></div></div></div>
